@@ -1,0 +1,13 @@
+# MATLAB
+*.asv
+*.m~
+*.mex*
+slprj/
+codegen/
+*.autosave
+
+# Du lieu IQ lon tu USRP
+data/raw/*
+!data/raw/.gitkeep
+*.dat
+*.bin
