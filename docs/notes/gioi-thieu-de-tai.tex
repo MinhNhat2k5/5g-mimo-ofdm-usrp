@@ -1,0 +1,129 @@
+% Giới thiệu đề tài cho cả nhóm. Biên dịch: xelatex gioi-thieu-de-tai.tex
+% Vì sao xelatex: cần fontspec để hiển thị đúng tiếng Việt bằng font Windows.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\term}[1]{\textbf{\color{blue!60!black}#1}}
+
+\title{Giới thiệu đề tài\\[4pt]\large Thực hiện hệ thống MIMO-OFDM theo chuẩn 5G trên bo mạch USRP (Wicomlab)}
+\author{ET4240E -- Truyền thông vô tuyến}
+\date{12/2026}
+
+\begin{document}
+\maketitle
+
+\section{Đề tài làm gì, nói trong một câu}
+Nhóm viết chương trình MATLAB \textbf{gửi dữ liệu qua sóng vô tuyến} từ anten này sang anten khác,
+\textbf{theo đúng cách điện thoại 5G làm}, rồi chạy trên \textbf{thiết bị vô tuyến thật} là USRP.
+
+Hình dung: tự chế một ``điện thoại 5G mini''. Máy phát biến dữ liệu thành sóng, máy thu bắt sóng và lấy lại đúng dữ liệu đó.
+
+\section{Giải nghĩa từng chữ trong tên đề tài}
+
+\subsection*{Hệ thống thông tin vô tuyến}
+Gồm 3 phần:
+\begin{verbatim}
+[Máy phát] --sóng--> [Kênh truyền: không khí, tường, nhiễu] --sóng--> [Máy thu]
+dữ liệu -> sóng                                                  sóng -> dữ liệu
+\end{verbatim}
+Kênh truyền làm méo tín hiệu: sóng dội vào tường, bị yếu đi, bị nhiễu cộng vào.
+Phần khó nhất của đề tài là máy thu \textbf{sửa lại} những méo này.
+
+\subsection*{OFDM (Orthogonal Frequency Division Multiplexing)}
+Chia băng tần thành \textbf{hàng trăm kênh nhỏ} gọi là \term{sóng mang con} (subcarrier).
+Mỗi sóng mang con chở một ít dữ liệu, tất cả phát cùng lúc.
+\begin{itemize}[nosep]
+  \item Ví dụ: thay vì một xe tải lớn chở hết hàng trên một làn đường, ta dùng 288 xe máy chạy song song trên 288 làn hẹp.
+        Một làn gặp ổ gà thì chỉ một xe bị ảnh hưởng, việc sửa cũng dễ hơn.
+  \item Trong MATLAB, OFDM chủ yếu là phép \term{IFFT} ở máy phát và \term{FFT} ở máy thu.
+\end{itemize}
+
+\subsection*{MIMO (Multiple Input Multiple Output)}
+Dùng \textbf{nhiều anten phát và nhiều anten thu}. Đề tài dùng 2x2: 2 anten phát, 2 anten thu.
+\begin{itemize}[nosep]
+  \item Lợi ích: phát \textbf{2 luồng dữ liệu khác nhau cùng lúc, trên cùng tần số}, nên tốc độ gấp đôi.
+  \item Khó khăn: hai luồng trộn lẫn trong không khí. Máy thu phải \textbf{tách} chúng ra bằng phép toán ma trận.
+\end{itemize}
+
+\subsection*{MIMO-OFDM}
+Kết hợp cả hai: có hàng trăm sóng mang con, và trên mỗi sóng mang con lại có 2 luồng MIMO.
+Wi-Fi, 4G và 5G đều làm như vậy.
+
+\subsection*{Theo chuẩn 5G (5G NR -- New Radio, của tổ chức 3GPP)}
+Nhóm không tự đặt thông số mà lấy theo 5G:
+\begin{itemize}[nosep]
+  \item khoảng cách giữa các sóng mang con: 15 kHz, 30 kHz, \dots;
+  \item một khung chia thành các \term{slot}, mỗi slot có 14 \term{symbol};
+  \item vị trí đặt tín hiệu dẫn đường \term{DMRS};
+  \item cách xếp dữ liệu lên lưới thời gian $\times$ tần số (\term{resource grid}).
+\end{itemize}
+
+\subsection*{USRP N210}
+Thiết bị vô tuyến điều khiển bằng phần mềm (\term{SDR}, Software Defined Radio) của hãng Ettus.
+Nó chỉ lo phần ``phát sóng'' và ``thu sóng''; mọi xử lý đều do MATLAB trên máy tính làm.
+N210 có 1 kênh phát và 1 kênh thu.
+
+\subsection*{Wicomlab}
+Phòng thí nghiệm thông tin vô tuyến ở trường, nơi có bo USRP.
+
+\section{Chuỗi xử lý nhóm sẽ viết}
+
+\subsection*{Máy phát (người A)}
+\begin{verbatim}
+bit 0/1 -> điều chế QAM -> xếp lên lưới 5G + chèn DMRS -> IFFT (OFDM)
+        -> thêm CP -> gửi ra USRP
+\end{verbatim}
+\begin{itemize}[nosep]
+  \item \term{QAM/QPSK}: gom vài bit thành một ``điểm'' trên mặt phẳng.
+        QPSK có 4 điểm, mỗi điểm chở 2 bit. 16QAM có 16 điểm, mỗi điểm chở 4 bit.
+  \item \term{DMRS}: các ô trên lưới chứa giá trị \textbf{biết trước}, giống ``biển báo''.
+        Máy thu so giá trị nhận được với giá trị biết trước để biết kênh đã làm méo tín hiệu thế nào.
+  \item \term{CP (Cyclic Prefix)}: chép đoạn cuối của mỗi symbol lên đầu symbol.
+        Đoạn này làm ``vùng đệm'', chống tiếng vọng do sóng dội vào tường.
+\end{itemize}
+
+\subsection*{Máy thu (người B, C)}
+\begin{verbatim}
+thu từ USRP -> đồng bộ (tìm điểm bắt đầu) -> bù CFO -> bỏ CP -> FFT
+  -> ước lượng kênh từ DMRS -> cân bằng ZF/MMSE -> giải QAM -> bit
+\end{verbatim}
+\begin{itemize}[nosep]
+  \item \term{Đồng bộ}: máy thu không biết khung bắt đầu ở mẫu thứ mấy.
+        Nó dò một đoạn mở đầu biết trước, gọi là \term{preamble}.
+  \item \term{CFO} (Carrier Frequency Offset): tần số dao động ở máy phát và máy thu lệch nhau một chút,
+        làm các điểm QAM bị \textbf{xoay tròn}. Cần ước lượng độ lệch rồi bù lại.
+  \item \term{Ước lượng kênh}: dùng DMRS để tính ma trận kênh $\mathbf{H}$, mô tả kênh làm méo tín hiệu thế nào.
+  \item \term{ZF / MMSE}: hai cách ``đảo ngược'' $\mathbf{H}$ để tách 2 luồng MIMO.
+        ZF (Zero Forcing) đơn giản nhưng khuếch đại nhiễu.
+        MMSE tính cả nhiễu nên tốt hơn khi tín hiệu yếu.
+\end{itemize}
+
+\subsection*{Đo kết quả}
+\begin{itemize}[nosep]
+  \item \term{Chòm sao} (constellation): vẽ các điểm thu được. Cụm điểm càng gọn thì truyền càng tốt.
+  \item \term{BER} (Bit Error Rate): tỉ lệ bit sai.
+  \item \term{EVM}: độ lệch trung bình của các điểm so với vị trí đúng.
+  \item \term{SNR}: tỉ số công suất tín hiệu trên nhiễu. SNR càng cao thì BER càng thấp.
+\end{itemize}
+
+\section{Vì sao làm mô phỏng trước}
+Trong mô phỏng, khối ``kênh truyền'' là một hàm MATLAB tự cộng nhiễu, tiếng vọng và CFO.
+Khi có bo, thay hàm đó bằng USRP thật. Máy phát và máy thu giữ nguyên,
+rồi so kết quả mô phỏng với kết quả đo thật. Đó là phần ``đối chiếu'' với phần cứng.
+
+\section{Thứ tự nên đọc trong giáo trình}
+Thư mục \texttt{references/slides/}:
+\begin{enumerate}[nosep]
+  \item \texttt{Wireless communoication - Chapter5 - OFDM-lecture12.pdf} (OFDM)
+  \item \texttt{wireless communication chapter 3 ZF-lecture6.pdf} và \texttt{...mmse-lecture7.pdf} (tách luồng MIMO)
+  \item \texttt{Time and spactial signal processing-mimo-channel-lecture4.pdf} (kênh MIMO)
+\end{enumerate}
+
+\end{document}
