@@ -1,0 +1,42 @@
+function p = nrParams(varargin)
+% nrParams  Tham số hệ thống 5G NR dùng chung cho mọi bước.
+%   p = nrParams()                  tham số mặc định (QPSK)
+%   p = nrParams('modOrder', 16)    ghi đè một trường bất kỳ
+% Vì sao gom về một chỗ: mọi hàm đọc từ p, đổi số ở đây là cả hệ thống đổi theo.
+
+% --- Numerology mu = 0 (chuẩn NR, TS 38.211) ---
+p.mu    = 0;
+p.scs   = 15e3 * 2^p.mu;     % khoảng cách sóng mang con (Hz)
+p.Nfft  = 512;               % đủ lớn để chứa 288 sóng mang con + dải bảo vệ
+p.fs    = p.Nfft * p.scs;    % 7.68 MS/s
+
+% --- Lưới tài nguyên ---
+p.nPRB  = 24;                % 1 PRB = 12 sóng mang con
+p.nSC   = 12 * p.nPRB;       % 288 sóng mang con chở dữ liệu (~4.3 MHz)
+p.nSym  = 14;                % normal CP: 14 symbol / slot
+
+% --- Cyclic prefix ---
+% Chuẩn NR ở Nfft = 2048: CP dài 160 mẫu ở symbol 0 và 7 (mỗi nửa ms), còn lại 144.
+% Thu nhỏ theo Nfft/2048 để giữ đúng thời lượng CP.
+heSo     = p.Nfft / 2048;
+p.cpLen  = 144 * heSo * ones(1, p.nSym);
+p.cpLen([1 8]) = 160 * heSo;
+
+% --- Vị trí sóng mang con trong FFT ---
+% Nửa âm ở cuối mảng FFT, nửa dương ở đầu; bỏ ô DC (chỉ số 1) vì trên bo
+% thật ô DC bị rò sóng mang (LO leakage), đặt dữ liệu ở đó sẽ sai.
+nua     = p.nSC / 2;
+p.scIdx = [p.Nfft-nua+1 : p.Nfft, 2 : nua+1].';   % hàng 1 của lưới = tần số thấp nhất
+
+% --- Điều chế ---
+p.modOrder = 4;              % 4 = QPSK, 16 = 16QAM
+
+% --- Ghi đè theo cặp tên/giá trị ---
+for k = 1:2:numel(varargin)
+    ten = varargin{k};
+    if ~isfield(p, ten)
+        error('nrParams:tenSai', 'Không có tham số "%s".', ten);
+    end
+    p.(ten) = varargin{k+1};
+end
+end

@@ -10,3 +10,17 @@ Chi tiết: [ke-hoach-cua-nhat.md](../01_tai-lieu/ke-hoach/ke-hoach-cua-nhat.md)
 | 3 | `buoc-3_zmq/` | ZMQ giữa 2 chương trình | Tự tìm khung trong dòng mẫu |
 | 4 | `buoc-4_usrp-cap/` | N210 + cáp + suy hao 30 dB | EVM < 15% |
 | 5 | `buoc-5_usrp-anten/` | N210 + anten | Bảng đối chiếu mô phỏng vs thực tế |
+
+## Quy ước mỗi thư mục bước
+
+```
+buoc-N_.../
+├── README.md        tóm tắt bước, trỏ vào tai-lieu/
+├── *.m              chỉ code MATLAB (script chạy bước, script vẽ hình)
+└── tai-lieu/        mọi tài liệu, tách riêng khỏi code
+    ├── HUONG-DAN-CHAY.md / .pdf
+    ├── GIAI-THICH-CODE.md / .pdf
+    ├── GIAI-THICH-HINH.md / .pdf
+    └── hinh-minh-hoa/
+```
+Hàm dùng chung vẫn nằm ở `02_mo-phong/`; hình kết quả ở `06_ket-qua/hinh/`.
