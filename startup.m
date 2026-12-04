@@ -1,7 +1,7 @@
-% startup.m - chạy tự động khi MATLAB mở trong thư mục Project/.
-% Vì sao: hàm nằm rải ở sim/ và usrp/, thêm path một lần để gọi ở đâu cũng được.
+% startup.m - MATLAB tự chạy file này khi mở MATLAB tại thư mục gốc project.
+% Vì sao: code nằm ở nhiều thư mục con; thêm path một lần thì gọi hàm ở đâu cũng được.
 root = fileparts(mfilename('fullpath'));
-addpath(genpath(fullfile(root, 'sim')));
-addpath(genpath(fullfile(root, 'usrp')));
-addpath(fullfile(root, 'tests'));
+addpath(genpath(fullfile(root, '02_mo-phong')));
+addpath(genpath(fullfile(root, '03_phan-cung-usrp')));
+addpath(fullfile(root, '04_kiem-thu'));
 fprintf('Project path da nap: %s\n', root);

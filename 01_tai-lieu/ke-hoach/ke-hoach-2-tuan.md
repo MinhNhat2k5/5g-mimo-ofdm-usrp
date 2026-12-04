@@ -18,7 +18,7 @@ Kết quả cuối:
 - Thử kết nối: `findsdru` phải thấy bo (N2xx mặc định IP `192.168.10.2`, đặt card mạng PC `192.168.10.1`).
 - Có cáp SMA + **attenuator 30 dB** để loopback có dây. Không nối TX thẳng vào RX khi chưa có suy hao: có thể hỏng đầu thu.
 
-## 1. Tham số hệ thống (chốt ngày 1, ghi vào `sim/common/nrParams.m`)
+## 1. Tham số hệ thống (chốt ngày 1, ghi vào `02_mo-phong/tham-so/nrParams.m`)
 
 | Tham số | Giá trị | Lý do |
 |---|---|---|
@@ -40,12 +40,12 @@ Kết quả cuối:
 
 | Người | Phụ trách chính | Thư mục |
 |---|---|---|
-| A | Máy phát: bit → QAM → layer mapping → resource grid → OFDM + CP, chèn DMRS, preamble | `sim/tx/` |
-| B | Đồng bộ: dò preamble, ước lượng/bù CFO, cắt khung | `sim/rx/` |
-| C | Ước lượng kênh DMRS, cân bằng ZF/MMSE 2x2, giải điều chế, BER/EVM; mô hình kênh | `sim/rx/`, `sim/channel/` |
-| D | USRP: cài đặt, loopback, script phát/thu, thu IQ; trưởng nhóm báo cáo | `usrp/`, `docs/report/` |
+| A | Máy phát: bit → QAM → layer mapping → resource grid → OFDM + CP, chèn DMRS, preamble | `02_mo-phong/may-phat/` |
+| B | Đồng bộ: dò preamble, ước lượng/bù CFO, cắt khung | `02_mo-phong/may-thu/` |
+| C | Ước lượng kênh DMRS, cân bằng ZF/MMSE 2x2, giải điều chế, BER/EVM; mô hình kênh | `02_mo-phong/may-thu/`, `02_mo-phong/kenh-truyen/` |
+| D | USRP: cài đặt, loopback, script phát/thu, thu IQ; trưởng nhóm báo cáo | `03_phan-cung-usrp/`, `01_tai-lieu/bao-cao/` |
 
-Mỗi người viết test cho phần của mình trong `tests/` **trước** khi viết code (`runtests('tests')`).
+Mỗi người viết test cho phần của mình trong `04_kiem-thu/` **trước** khi viết code (`runtests('04_kiem-thu')`).
 Mỗi tính năng làm trên nhánh riêng, mở Pull Request, một người khác review rồi mới merge vào `main`.
 
 ## 3. Lịch theo ngày
@@ -57,10 +57,10 @@ Mỗi tính năng làm trên nhánh riêng, mở Pull Request, một người kh
 | 1 (03/12) | Chốt bo, tham số, phân công. D cài support package, `findsdru` thấy bo | Cả nhóm | `nrParams.m` có trên `main`; ảnh chụp `findsdru` |
 | 2 (04/12) | A: QAM + OFDM SISO. C: kênh AWGN. D: phát sine 100 kHz, thu lại, thấy phổ | A, C, D | Test OFDM mod→demod không nhiễu cho BER = 0 |
 | 3 (05/12) | SISO end-to-end qua AWGN, vẽ BER theo SNR, so lý thuyết | A, C | Đường BER QPSK sát lý thuyết (sai < 1 dB) |
-| 4 (06/12) | B: preamble Zadoff-Chu, dò thời gian, bù CFO. D: loopback có dây, phát/thu 1 khung OFDM SISO | B, D | Mô phỏng: khử được CFO ±5 kHz. Bo: lưu được IQ vào `data/raw/` |
+| 4 (06/12) | B: preamble Zadoff-Chu, dò thời gian, bù CFO. D: loopback có dây, phát/thu 1 khung OFDM SISO | B, D | Mô phỏng: khử được CFO ±5 kHz. Bo: lưu được IQ vào `05_du-lieu/iq-tho/` |
 | 5 (07/12) | **Mốc 1:** xử lý offline IQ thu từ bo (SISO), ra chòm sao QPSK | B, C, D | Chòm sao QPSK rõ 4 cụm từ dữ liệu thật |
 | 6 (08/12) | A: 2 layer, DMRS 2 port. C: kênh Rayleigh 2x2 / TDL | A, C | Grid 2 anten đúng vị trí DMRS (test so với bảng) |
-| 7 (09/12) | C: ước lượng kênh + ZF/MMSE 2x2. **Mốc 2:** MIMO 2x2 mô phỏng, BER theo SNR | C, A | BER MMSE ≤ ZF; có hình trong `results/figures/` |
+| 7 (09/12) | C: ước lượng kênh + ZF/MMSE 2x2. **Mốc 2:** MIMO 2x2 mô phỏng, BER theo SNR | C, A | BER MMSE ≤ ZF; có hình trong `06_ket-qua/hinh/` |
 
 ### Tuần 2: chạy trên bo thật
 
@@ -71,7 +71,7 @@ Mỗi tính năng làm trên nhánh riêng, mở Pull Request, một người kh
 | 10 (12/12) | MIMO "ảo" bước 2: ghép H 2x2 thật từ 4 lần đo, chạy chuỗi 2x2 (tx → H đo + nhiễu → ZF/MMSE) | C, A | Chòm sao 2 layer tách được dùng kênh thật; so sánh với Rayleigh mô phỏng |
 | 11 (13/12) | **Mốc 3:** thử 16QAM trên bo thật; đo BER/EVM theo gain TX | Cả nhóm | Bảng BER/EVM SISO thật, lưu IQ |
 | 12 (14/12) | Đo đủ số liệu: nhiều vị trí, so ZF/MMSE, so mô phỏng | C, D | Bảng kết quả + hình |
-| 13 (15/12) | Viết báo cáo + slide; script demo chạy 1 lệnh | D (chính), cả nhóm | `usrp/run_demo.m` chạy được; bản nháp báo cáo |
+| 13 (15/12) | Viết báo cáo + slide; script demo chạy 1 lệnh | D (chính), cả nhóm | `03_phan-cung-usrp/run_demo.m` chạy được; bản nháp báo cáo |
 | 14 (16/12) | Dự phòng + tổng duyệt demo | Cả nhóm | Demo chạy 3 lần liên tiếp không lỗi |
 
 ## 4. Rủi ro và phương án dự phòng
@@ -89,5 +89,5 @@ Mỗi tính năng làm trên nhánh riêng, mở Pull Request, một người kh
 
 - Họp 15 phút mỗi tối: hôm nay xong gì, mai làm gì, vướng gì.
 - Không push thẳng `main`; mọi thay đổi qua Pull Request.
-- Không commit IQ lớn (`data/raw/` đã nằm trong `.gitignore`); chia sẻ qua Drive.
+- Không commit IQ lớn (`05_du-lieu/iq-tho/` đã nằm trong `.gitignore`); chia sẻ qua Drive.
 - Hàm nhận và trả tham số qua struct `p` từ `nrParams.m`, không hard-code số.

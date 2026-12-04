@@ -7,7 +7,7 @@ codegen/
 *.autosave
 
 # Du lieu IQ lon tu USRP
-data/raw/*
-!data/raw/.gitkeep
+05_du-lieu/iq-tho/*
+!05_du-lieu/iq-tho/.gitkeep
 *.dat
 *.bin
