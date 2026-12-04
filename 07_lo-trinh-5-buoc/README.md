@@ -21,6 +21,7 @@ buoc-N_.../
     ├── HUONG-DAN-CHAY.md / .pdf
     ├── GIAI-THICH-CODE.md / .pdf
     ├── GIAI-THICH-HINH.md / .pdf
+    ├── GIAI-THICH-TEST.md / .pdf
     └── hinh-minh-hoa/
 ```
 Hàm dùng chung vẫn nằm ở `02_mo-phong/`; hình kết quả ở `06_ket-qua/hinh/`.

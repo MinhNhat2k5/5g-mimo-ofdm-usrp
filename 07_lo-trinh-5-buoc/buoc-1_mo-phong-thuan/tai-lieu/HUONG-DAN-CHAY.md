@@ -59,6 +59,7 @@ Thư mục bước chỉ chứa **code MATLAB**. Mọi tài liệu nằm riêng 
 | `HUONG-DAN-CHAY.md` / `.pdf` | Tài liệu này |
 | `GIAI-THICH-CODE.md` / `.pdf` | Giải thích từng file code |
 | `GIAI-THICH-HINH.md` / `.pdf` | Giải thích 3 hình kết quả và 7 hình minh hoạ |
+| `GIAI-THICH-TEST.md` / `.pdf` | Giải thích chi tiết 16 test và thí nghiệm cài lỗi |
 | `hinh-minh-hoa/` | 7 hình minh hoạ do `ve_hinh_minh_hoa.m` tạo |
 
 ### File test và kết quả
@@ -120,6 +121,8 @@ cd 'E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project'
 ---
 
 ## 4. Test: kiểm tra cái gì, vì sao tin được
+
+Giải thích chi tiết từng test, kèm thí nghiệm cài lỗi để chứng minh test có tác dụng: [GIAI-THICH-TEST.md](GIAI-THICH-TEST.md).
 
 ### 4.1. Test là gì
 
