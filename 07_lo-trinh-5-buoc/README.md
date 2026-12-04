@@ -1,0 +1,12 @@
+# 07 – Lộ trình 5 bước (kế hoạch của Nhật)
+
+Script chạy từng bước. Máy phát/máy thu lấy từ `02_mo-phong/`, mỗi bước chỉ thay khối ở giữa.
+Chi tiết: [ke-hoach-cua-nhat.md](../01_tai-lieu/ke-hoach/ke-hoach-cua-nhat.md).
+
+| Bước | Thư mục | Khối ở giữa | Đạt khi |
+|---|---|---|---|
+| 1 | `buoc-1_mo-phong-thuan/` | Nối thẳng | BER = 0 |
+| 2 | `buoc-2_mo-phong-co-loi/` | Hàm kênh: AWGN, đa đường, lệch thời gian, CFO, giới hạn ±1 | BER sát lý thuyết |
+| 3 | `buoc-3_zmq/` | ZMQ giữa 2 chương trình | Tự tìm khung trong dòng mẫu |
+| 4 | `buoc-4_usrp-cap/` | N210 + cáp + suy hao 30 dB | EVM < 15% |
+| 5 | `buoc-5_usrp-anten/` | N210 + anten | Bảng đối chiếu mô phỏng vs thực tế |
