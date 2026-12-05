@@ -53,3 +53,46 @@ end
 snrDo = 10*log10(mean(abs(gTx(:)).^2) / mean(abs(loi).^2));
 verifyEqual(tc, snrDo, snr, 'AbsTol', 0.3);
 end
+
+% ===== Bước 2b: kênh đa đường TDL (testplan_buoc2b T1-T4) =====
+
+function k = cauHinhTDL()
+p = nrParams();
+k = struct('fs', p.fs, 'tdl', struct('loai', 'TDL-C', 'traiTre', 100e-9));
+end
+
+function testTDLCoTacDung(tc)        % T1
+p = nrParams();
+tx = tinHieuMau(p);
+rx = kenhTruyen(tx, cauHinhTDL());
+verifySize(tc, rx, size(tx));
+verifyGreaterThan(tc, norm(rx - tx), 0.1 * norm(tx));
+end
+
+function testTDLCongSuat(tc)         % T2
+p = nrParams();
+tx = tinHieuMau(p);
+pRa = zeros(200,1);
+for i = 1:200
+    pRa(i) = mean(abs(kenhTruyen(tx, cauHinhTDL())).^2);
+end
+verifyEqual(tc, mean(pRa), mean(abs(tx).^2), 'RelTol', 0.1);
+end
+
+function testTDLMoiLanKhac(tc)       % T3
+p = nrParams();
+tx = tinHieuMau(p);
+verifyNotEqual(tc, kenhTruyen(tx, cauHinhTDL()), kenhTruyen(tx, cauHinhTDL()));
+end
+
+function testTDLKhongThemTre(tc)     % T4
+p = nrParams();
+tx = tinHieuMau(p);
+for i = 1:20
+    rx = kenhTruyen(tx, cauHinhTDL());
+    [c, lag] = xcorr(rx, tx, 20);
+    [~, iMax] = max(abs(c));
+    verifyGreaterThanOrEqual(tc, lag(iMax), 0);
+    verifyLessThanOrEqual(tc, lag(iMax), 7);
+end
+end

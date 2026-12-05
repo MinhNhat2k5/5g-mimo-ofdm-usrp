@@ -28,6 +28,10 @@ p.cpLen([1 8]) = 160 * heSo;
 nua     = p.nSC / 2;
 p.scIdx = [p.Nfft-nua+1 : p.Nfft, 2 : nua+1].';   % hàng 1 của lưới = tần số thấp nhất
 
+% --- Cửa sổ FFT ở máy thu ---
+% Số mẫu lùi cửa sổ FFT vào trong CP. Bước 1: 0. Từ bước 2b (có ước lượng kênh) đặt 8 trong themDMRS.
+p.luiFFT = 0;
+
 % --- Điều chế ---
 p.modOrder = 4;              % 4 = QPSK, 16 = 16QAM
 

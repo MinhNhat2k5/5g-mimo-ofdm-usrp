@@ -6,7 +6,8 @@ grid = zeros(p.nSC, p.nSym);
 dau = 0;
 for l = 1:p.nSym
     dau = dau + p.cpLen(l);                 % bỏ CP
-    s = rx(dau+1 : dau+p.Nfft);
+    lui = 0; if isfield(p, 'luiFFT'), lui = p.luiFFT; end
+    s = rx(dau+1-lui : dau+p.Nfft-lui);     % đọc sớm lui mẫu (nằm trong CP)
     X = fft(s) / sqrt(p.Nfft);              % cùng hệ số với ofdmMod để khử nhau
     grid(:, l) = X(p.scIdx);                % chỉ lấy ô chở dữ liệu
     dau = dau + p.Nfft;

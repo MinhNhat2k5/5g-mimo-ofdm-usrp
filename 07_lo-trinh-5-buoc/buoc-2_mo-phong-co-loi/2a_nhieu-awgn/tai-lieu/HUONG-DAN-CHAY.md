@@ -34,7 +34,7 @@ Máy phát và máy thu **giữ nguyên 100%** như bước 1. Chỉ có một t
 | File | Mới hay cũ | Để làm gì |
 |---|---|---|
 | `02_mo-phong/kenh-truyen/kenhTruyen.m` | **Mới** | Hàm kênh: cộng nhiễu AWGN theo SNR. Các bước 2b–2f sẽ thêm lỗi vào hàm này |
-| `07_lo-trinh-5-buoc/buoc-2_mo-phong-co-loi/chay_buoc2a.m` | **Mới** | Quét SNR 0–20 dB, đo BER, vẽ 2 hình |
+| `07_lo-trinh-5-buoc/buoc-2_mo-phong-co-loi/2a_nhieu-awgn/chay_buoc2a.m` | **Mới** | Quét SNR 0–20 dB, đo BER, vẽ 2 hình |
 | `04_kiem-thu/testplan_buoc2a.md` | **Mới** | Yêu cầu và danh sách test, viết trước code |
 | `04_kiem-thu/test_kenh.m` | **Mới** | 5 test cho hàm kênh |
 | `04_kiem-thu/test_chuoi_buoc2a.m` | **Mới** | 3 test BER toàn chuỗi |
@@ -50,13 +50,13 @@ Trong MATLAB:
 cd 'E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project'
 startup
 runtests('04_kiem-thu')                                         % phải ra 24 Passed
-run('07_lo-trinh-5-buoc/buoc-2_mo-phong-co-loi/chay_buoc2a.m')   % mất khoảng 1–2 phút
+run('07_lo-trinh-5-buoc/buoc-2_mo-phong-co-loi/2a_nhieu-awgn/chay_buoc2a.m')   % mất khoảng 1–2 phút
 ```
 
 Từ PowerShell:
 ```powershell
 cd 'E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project'
-& 'D:\APP\MATLAB\R2025a\R2025a\bin\matlab.exe' -batch "startup; runtests('04_kiem-thu'); run('07_lo-trinh-5-buoc/buoc-2_mo-phong-co-loi/chay_buoc2a.m')"
+& 'D:\APP\MATLAB\R2025a\R2025a\bin\matlab.exe' -batch "startup; runtests('04_kiem-thu'); run('07_lo-trinh-5-buoc/buoc-2_mo-phong-co-loi/2a_nhieu-awgn/chay_buoc2a.m')"
 ```
 
 Script dùng `rng(2)` nên mỗi lần chạy ra đúng cùng một kết quả.

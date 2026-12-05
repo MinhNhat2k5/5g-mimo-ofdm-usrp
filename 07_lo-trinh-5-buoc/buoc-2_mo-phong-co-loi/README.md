@@ -4,11 +4,11 @@ Thay `rx = tx` của bước 1 bằng `rx = kenhTruyen(tx, k)` (`02_mo-phong/ken
 
 | Bước nhỏ | Lỗi thêm vào kênh | Khối sửa ở máy thu | Script | Tài liệu | Trạng thái |
 |---|---|---|---|---|---|
-| 2a | Nhiễu AWGN (`k.snrdB`) | (không cần) | `chay_buoc2a.m` | `tai-lieu/2a_nhieu-awgn/` | **Xong** 05/12/2026: 24/24 test, BER khớp lý thuyết |
-| 2b | Đa đường | DMRS (đúng chuẩn NR) + ước lượng kênh + cân bằng | | | Chưa làm |
+| 2a | Nhiễu AWGN (`k.snrdB`) | (không cần) | `2a_nhieu-awgn/chay_buoc2a.m` | `2a_nhieu-awgn/tai-lieu/` | **Xong** 05/12/2026: BER khớp lý thuyết AWGN |
+| 2b | Đa đường TDL-C 100 ns (`k.tdl`) | DMRS chuẩn NR + ước lượng LS + cân bằng ZF | `2b_da-duong-dmrs/chay_buoc2b.m` | `2b_da-duong-dmrs/tai-lieu/` | **Xong** 05/12/2026, chờ duyệt: biết kênh khớp Rayleigh, LS tổn thất ~3 dB |
 | 2c | Lệch thời gian | Preamble + đồng bộ | | | Chưa làm |
 | 2d | CFO | Ước lượng + bù CFO | | | Chưa làm |
 | 2e | Giới hạn biên độ ±1 | Chuẩn hoá biên độ ở máy phát | | | Chưa làm |
 | 2f | MIMO 2x2 | DMRS 2 cổng, ZF / MMSE | | | Chưa làm |
 
-Mỗi bước nhỏ có thư mục tài liệu riêng trong `tai-lieu/`, gồm `HUONG-DAN-CHAY`, `GIAI-THICH-CODE`, `GIAI-THICH-HINH`, `GIAI-THICH-TEST`, `NGUON-GOC-THAM-SO`. Đọc `HUONG-DAN-CHAY.md` trước.
+Mỗi bước nhỏ là một thư mục riêng (`2a_...`, `2b_...`), chứa script chạy và `tai-lieu/` gồm `HUONG-DAN-CHAY`, `GIAI-THICH-CODE`, `GIAI-THICH-HINH`, `GIAI-THICH-TEST`, `NGUON-GOC-THAM-SO`. Đọc `HUONG-DAN-CHAY.md` trước.

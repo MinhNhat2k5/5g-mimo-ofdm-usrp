@@ -5,7 +5,7 @@
 clear; close all;
 
 % --- Nạp path ---
-goc = fileparts(fileparts(fileparts(mfilename('fullpath'))));
+goc = fileparts(fileparts(fileparts(fileparts(mfilename('fullpath')))));   % lùi 4 cấp về gốc project
 run(fullfile(goc, 'startup.m'));
 thuMucHinh = fullfile(goc, '06_ket-qua', 'hinh');
 rng(2);                                  % cố định số ngẫu nhiên: chạy lại ra đúng kết quả cũ
