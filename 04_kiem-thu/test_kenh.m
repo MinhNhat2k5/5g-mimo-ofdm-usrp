@@ -96,3 +96,16 @@ for i = 1:20
     verifyLessThanOrEqual(tc, lag(iMax), 7);
 end
 end
+
+% ===== Bước 2c: lệch thời gian (testplan_buoc2c R1) =====
+
+function testTreMau(tc)              % R1
+p = nrParams();
+tx = tinHieuMau(p);
+for d = [0 1 137]
+    rx = kenhTruyen(tx, struct('treMau', d));
+    verifyEqual(tc, numel(rx), numel(tx) + d);
+    verifyEqual(tc, rx(1:d), zeros(d, 1));
+    verifyEqual(tc, rx(d+1:end), tx);
+end
+end

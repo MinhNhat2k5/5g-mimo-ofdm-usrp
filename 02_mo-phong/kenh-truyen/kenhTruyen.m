@@ -6,6 +6,7 @@ function [rx, tt] = kenhTruyen(tx, k)
 %        k.snrdB : SNR (dB) theo Es/N0 trên mỗi sóng mang con. Inf = không nhiễu.   (2a)
 %        k.tdl   : struct('loai','TDL-C','traiTre',100e-9) bật kênh đa đường 3GPP.  (2b)
 %        k.fs    : tốc độ lấy mẫu (Hz), cần khi bật k.tdl.
+%        k.treMau: số mẫu khung đến muộn (số nguyên >= 0).                        (2c)
 %   tt : thông tin kênh thật (chỉ mô phỏng mới có), ví dụ tt.cir = đáp ứng xung.
 % Vì sao vào/ra là mẫu IQ: để bước 4 thay hàm này bằng bo USRP mà không sửa máy phát/thu.
 % Thứ tự áp dụng giống thực tế: đa đường -> (trễ, CFO: bước 2c, 2d) -> nhiễu ở máy thu.
@@ -16,6 +17,12 @@ tt = struct('cir', 1, 'n0', 0);       % mặc định: kênh lý tưởng, đáp
 % --- Đa đường TDL (bước 2b) ---
 if isfield(k, 'tdl')
     [rx, tt] = quaKenhTDL(rx, k);
+end
+
+% --- Lệch thời gian (bước 2c) ---
+if isfield(k, 'treMau') && k.treMau > 0
+    % Máy thu bắt đầu ghi trước khi khung tới: chèn treMau mẫu 0 ở đầu.
+    rx = [zeros(k.treMau, size(rx, 2)); rx];
 end
 
 % --- Nhiễu AWGN (bước 2a) ---
