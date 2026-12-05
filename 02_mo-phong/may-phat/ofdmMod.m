@@ -1,5 +1,12 @@
 function x = ofdmMod(grid, p)
 % ofdmMod  Lưới tài nguyên -> mẫu IQ miền thời gian (IFFT + thêm CP), từng symbol.
+%   grid [nSC x nSym x nLop] -> x [nMau x nLop] (MIMO bước 2f: mỗi anten một cột).
+if size(grid, 3) > 1
+    % Mỗi anten điều chế lưới của lớp mình, độc lập, nên gọi lại chính hàm cho từng lớp.
+    x = zeros(p.nSym*p.Nfft + sum(p.cpLen), size(grid, 3));
+    for i = 1:size(grid, 3), x(:, i) = ofdmMod(grid(:, :, i), p); end
+    return
+end
 x = zeros(p.nSym*p.Nfft + sum(p.cpLen), 1);
 dau = 0;
 for l = 1:p.nSym

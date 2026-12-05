@@ -1,6 +1,12 @@
 function grid = ofdmDemod(rx, p)
 % ofdmDemod  Mẫu IQ -> lưới tài nguyên nSC x nSym (bỏ CP + FFT). Ngược với ofdmMod.
 % Giả sử rx bắt đầu đúng ở mẫu đầu slot (bước 2 sẽ thêm khối đồng bộ để tìm điểm này).
+%   rx [nMau x nRx] -> grid [nSC x nSym x nRx] (MIMO bước 2f: mỗi anten thu một lưới).
+if ~isvector(rx)
+    grid = zeros(p.nSC, p.nSym, size(rx, 2));
+    for r = 1:size(rx, 2), grid(:, :, r) = ofdmDemod(rx(:, r), p); end
+    return
+end
 rx = rx(:);
 grid = zeros(p.nSC, p.nSym);
 dau = 0;
