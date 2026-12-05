@@ -18,5 +18,6 @@
 | S1 | `test_dongbo.m` | Không nhiễu, không đa đường, d ngẫu nhiên 0..2000: vị trí tìm được = d + 549, cả 20 lần | Đồng bộ đúng tuyệt đối |
 | S2 | | AWGN 0 dB, không đa đường: đúng tuyệt đối cả 50 lần | Độ lợi tương quan ≈ 27 dB |
 | S3 | | TDL-C + AWGN 10 dB: sai lệch trong −8..7 mẫu, cả 100 lần | Đỉnh tại tia mạnh nhất |
+| K1 | `test_dongbo.m` | `catKhung` khi bản ghi hết trước khi đủ 1 slot: vẫn trả 7680 mẫu, phần có thật giữ nguyên, phần thiếu đệm 0 | Đồng bộ bắt nhầm (muộn hơn lùi FFT) không được làm dừng chương trình |
 | E1 | `test_chuoi_buoc2c.m` | TDL + trễ ngẫu nhiên, không nhiễu, QPSK: BER = 0 | Đồng bộ + ước lượng kênh đủ chính xác |
 | E2 | | TDL + trễ + SNR 20 dB, QPSK, cùng chuỗi ngẫu nhiên: BER khi tự đồng bộ ≤ 1.05 × BER khi biết vị trí thật | Đồng bộ không làm tệ thêm |

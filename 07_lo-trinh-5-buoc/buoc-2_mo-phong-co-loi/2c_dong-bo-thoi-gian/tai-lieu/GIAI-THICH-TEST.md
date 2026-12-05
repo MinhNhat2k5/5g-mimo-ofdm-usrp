@@ -1,8 +1,8 @@
-# Giải thích 8 test mới của bước 2c
+# Giải thích 9 test mới của bước 2c
 
 Yêu cầu gốc: `04_kiem-thu/testplan_buoc2c.md`. Cách đọc file test và các lệnh `verify...`: `buoc-1_mo-phong-thuan/tai-lieu/GIAI-THICH-TEST.md`, phần 1.
 
-`runtests('04_kiem-thu')` chạy **46 test**: 24 của bước 1 và 2a, 14 của 2b, 8 của 2c. Tất cả qua (05/12/2026).
+`runtests('04_kiem-thu')` chạy **47 test**: 24 của bước 1 và 2a, 14 của 2b, 9 của 2c. Tất cả qua (05/12/2026).
 
 | Mã | Test | Kiểm tra |
 |---|---|---|
@@ -12,6 +12,7 @@ Yêu cầu gốc: `04_kiem-thu/testplan_buoc2c.md`. Cách đọc file test và c
 | S1 | `test_dongbo/testKhongNhieu` | Không nhiễu, không đa đường: đúng tuyệt đối 20/20 lần |
 | S2 | `test_dongbo/testNhieu0dB` | AWGN 0 dB: đúng tuyệt đối 50/50 lần |
 | S3 | `test_dongbo/testDaDuong` | TDL-C 10 dB: sai lệch trong −8..7, 100/100 lần |
+| K1 | `test_dongbo/testCatKhungThieuMau` | Bản ghi thiếu mẫu: `catKhung` vẫn trả 7680 mẫu, đệm 0 |
 | E1 | `test_chuoi_buoc2c/testKhongNhieu` | TDL + trễ, không nhiễu, QPSK: BER = 0 |
 | E2 | `test_chuoi_buoc2c/testSoVoiBietViTri` | 20 dB: BER tự đồng bộ ≤ 1.05 × BER biết vị trí |
 
@@ -57,6 +58,15 @@ TDL-C 10 dB, 100 lần, sai lệch phải trong **−8..7**.
 **Vì sao không đòi đúng tuyệt đối:** đa đường làm đỉnh rơi vào tia mạnh nhất (GIAI-THICH-HINH, hình 2). Lệch trong −8..7 vô hại vì cửa sổ FFT vẫn nằm trong CP (GIAI-THICH-CODE mục 7).
 
 **Lịch sử:** bản đầu đòi 0..7, dựa trên suy luận "đỉnh không thể rơi trước tia đầu". Chạy 1000 lần thì thấy lệch −1, −2 (do bộ lọc nội suy của kênh). Test vẫn qua nhờ seed `rng(32)` tình cờ không gặp trường hợp đó. Nhật chốt đổi thành −8..7 ngày 05/12/2026, để test không phụ thuộc may rủi của seed.
+
+### K1 – `testCatKhungThieuMau`
+```matlab
+slot = catKhung(ones(100, 1), 50, p);
+verifyEqual(tc, size(slot), [7680 1]);
+verifyEqual(tc, slot(1:51), ones(51, 1));
+verifyEqual(tc, slot(52:end), zeros(7629, 1));
+```
+Bản ghi 100 mẫu toàn 1, cắt từ mẫu 50: chỉ còn 51 mẫu thật (50..100). Kết quả phải đủ 7680 mẫu, 51 mẫu đầu giữ nguyên, 7629 mẫu sau là 0. Mô phỏng trường hợp đồng bộ bắt nhầm sát cuối bản ghi: chương trình không được dừng. Thêm sau thí nghiệm cài lỗi (Nhật đồng ý ngày 05/12/2026), vì lỗi M9 lọt qua mọi test cũ.
 
 ---
 
@@ -104,14 +114,11 @@ Cài 9 lỗi vào **bản sao** code, mỗi lần một lỗi, đặt bản sao 
 | M6 | Bỏ hệ số biên độ 0.75 | `taoPreamble.m` | P1 |
 | M7 | CP lấy 36 mẫu đầu thay vì cuối | `taoPreamble.m` | P1 |
 | M8 | Chèn mẫu 0 ở cuối thay vì đầu | `kenhTruyen.m` | R1, S1, S2, S3 |
-| M9 | Bỏ đệm 0 trong `catKhung` | `catKhung.m` | **không test nào** |
+| M9 | Bỏ đệm 0 trong `catKhung` | `catKhung.m` | K1 |
 
 ### Rút ra gì
 
-- **8/9 lỗi bị bắt.**
+- **Cả 9 lỗi đều bị bắt** (lần chạy đầu 8/9; M9 lọt, nên thêm K1).
 - **M1 (lệch 1 mẫu) chỉ bị S1, S2 bắt.** S3 không bắt vì −1 nằm trong −8..7; E1, E2 không bắt vì lệch 1 mẫu thật sự vô hại. Đây là lý do cần test không đa đường đòi đúng tuyệt đối: chỉ ở đó mới thấy lỗi tính chỉ số.
 - **M5, M6, M7 chỉ bị P1 bắt.** Đồng bộ vẫn chạy tốt với các lỗi này (M5: tương quan với [z; conj(z)] vẫn ra đỉnh vì máy thu tạo cùng preamble lỗi). Nhưng chúng phá yêu cầu khác: M5 làm 2d không đo được CFO, M6 làm preamble mạnh hơn dữ liệu, M7 làm CP không còn tác dụng. Yêu cầu thiết kế không kiểm được bằng BER.
-- **M9 không bị bắt, và đó là đúng với các test hiện có.** `rx` hết ngay sau slot, nên đồng bộ muộn Δ mẫu thì `catKhung` thiếu Δ mẫu ở cuối. Nhưng `ofdmDemod` đọc sớm 8 mẫu (`luiFFT`), nên 8 mẫu cuối slot không bao giờ được đọc. Trong test, Δ tối đa vài mẫu (≤ 7), nên thiếu mẫu cũng không sao. Đệm 0 chỉ cần khi đồng bộ muộn hơn 8 mẫu, tức là khi **bắt nhầm** (như 2 lần ở 0 dB trong `chay_buoc2c.m`): không đệm thì `ofdmDemod` lỗi chỉ số và script dừng. Chưa có test nào cho trường hợp này (xem mục dưới).
-
-### Lỗ hổng còn lại
-Không test nào gọi `catKhung` với `viTri` gần cuối bản ghi. Cách lấp: thêm một test, ví dụ `catKhung(ones(100,1), 50, p)` phải trả 7680 mẫu, 51 mẫu đầu là 1, phần sau là 0. **Chưa thêm, chờ Nhật quyết.**
+- **M9 chỉ bị K1 bắt.** Trước khi có K1, không test nào bắt được. `rx` hết ngay sau slot, nên đồng bộ muộn Δ mẫu thì `catKhung` thiếu Δ mẫu ở cuối. Nhưng `ofdmDemod` đọc sớm 8 mẫu (`luiFFT`), nên 8 mẫu cuối slot không bao giờ được đọc. Trong test, Δ tối đa vài mẫu (≤ 7), nên thiếu mẫu cũng không sao. Đệm 0 chỉ cần khi đồng bộ muộn hơn 8 mẫu, tức là khi **bắt nhầm** (như 2 lần ở 0 dB trong `chay_buoc2c.m`): không đệm thì `ofdmDemod` lỗi chỉ số và script dừng. Các test đồng bộ không tạo ra trường hợp này, nên cần K1 gọi thẳng `catKhung`.

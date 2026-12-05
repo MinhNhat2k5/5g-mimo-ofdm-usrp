@@ -109,3 +109,33 @@ for d = [0 1 137]
     verifyEqual(tc, rx(d+1:end), tx);
 end
 end
+
+% ===== Bước 2d: lệch tần số (testplan_buoc2d R2) =====
+
+function testCFO(tc)                 % R2
+p = nrParams();
+tx = tinHieuMau(p);
+n = (0:numel(tx)-1).';
+for f = [0 -14e3 2.5e3]
+    rx = kenhTruyen(tx, struct('cfoHz', f, 'fs', p.fs));
+    verifyEqual(tc, rx, tx .* exp(1j*2*pi*f*n/p.fs), 'AbsTol', 1e-12);
+end
+end
+
+% ===== Bước 2e: giới hạn DAC (testplan_buoc2e A1, A2) =====
+
+function testCatDAC(tc)              % A1
+tx = [0.3+0.4j; 1.5-0.3j; -2+3j; -0.99-1.01j; 1+1j];
+rx = kenhTruyen(tx, struct('catDAC', true));
+verifyEqual(tc, rx, [0.3+0.4j; 1-0.3j; -1+1j; -0.99-1j; 1+1j]);
+end
+
+function testCatDACTruocKenh(tc)     % A2
+p = nrParams();
+tx = 3 * tinHieuMau(p);                       % đủ lớn để chắc chắn bị cắt
+k = cauHinhTDL(); k.catDAC = true;
+rng(55); rx = kenhTruyen(tx, k);
+txCat = complex(min(max(real(tx), -1), 1), min(max(imag(tx), -1), 1));
+rng(55); rxMong = kenhTruyen(txCat, cauHinhTDL());
+verifyEqual(tc, rx, rxMong, 'AbsTol', 1e-12);
+end

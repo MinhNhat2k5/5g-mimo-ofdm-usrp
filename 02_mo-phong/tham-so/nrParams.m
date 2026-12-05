@@ -35,6 +35,12 @@ p.luiFFT = 0;
 % --- Điều chế ---
 p.modOrder = 4;              % 4 = QPSK, 16 = 16QAM
 
+% --- Biên độ phát (bước 2e) ---
+% DAC của bo chỉ nhận |I|, |Q| <= 1. Khung chưa co có đỉnh I/Q tới 3.20 (đo 5000 khung 16QAM),
+% Co 0.30 thì không bao giờ cắt nhưng mất 10.5 dB SNR; qua TDL-C BER lại tốt hơn khi co ít.
+% Nhật chốt 0.5: chỉ ~0.03% mẫu bị cắt (méo không đáng kể), mất 6.0 dB. Chỉ dùng khi gọi chuanHoaPhat.
+p.gPhat = 0.5;
+
 % --- Ghi đè theo cặp tên/giá trị ---
 for k = 1:2:numel(varargin)
     ten = varargin{k};

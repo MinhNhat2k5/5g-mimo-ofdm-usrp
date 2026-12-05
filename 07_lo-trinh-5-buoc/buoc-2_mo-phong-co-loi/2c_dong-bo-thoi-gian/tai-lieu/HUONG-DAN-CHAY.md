@@ -1,11 +1,11 @@
 # Hướng dẫn chạy bước 2c – Lệch thời gian, preamble Zadoff-Chu, đồng bộ
 
-Đã chạy thử ngày 05/12/2026 trên MATLAB R2025a: 46/46 test qua. BER khi máy thu tự đồng bộ trùng với BER khi biết trước vị trí khung, ở mọi SNR từ 0 đến 30 dB.
+Đã chạy thử ngày 05/12/2026 trên MATLAB R2025a: 47/47 test qua. BER khi máy thu tự đồng bộ trùng với BER khi biết trước vị trí khung, ở mọi SNR từ 0 đến 30 dB.
 
 Tài liệu khác của bước 2c, cùng thư mục:
 - [GIAI-THICH-CODE.md](GIAI-THICH-CODE.md): preamble, đồng bộ, cắt khung, trễ trong kênh.
 - [GIAI-THICH-HINH.md](GIAI-THICH-HINH.md): đọc 3 hình kết quả.
-- [GIAI-THICH-TEST.md](GIAI-THICH-TEST.md): 8 test mới và thí nghiệm cài lỗi.
+- [GIAI-THICH-TEST.md](GIAI-THICH-TEST.md): 9 test mới và thí nghiệm cài lỗi.
 - [NGUON-GOC-THAM-SO.md](NGUON-GOC-THAM-SO.md): L = 256, u = 25, biên độ 0.75, CP 36... lấy từ đâu.
 
 ---
@@ -64,7 +64,7 @@ bit → QAM → chenDMRS → OFDM ─┐                                        
 ```matlab
 cd 'E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project'
 startup
-runtests('04_kiem-thu')                                                                  % 46 test, tất cả phải qua
+runtests('04_kiem-thu')                                                                  % 47 test, tất cả phải qua
 run('07_lo-trinh-5-buoc/buoc-2_mo-phong-co-loi/2c_dong-bo-thoi-gian/chay_buoc2c.m')        % khoảng 3 phút
 ```
 
@@ -104,7 +104,7 @@ Giải thích chi tiết: [GIAI-THICH-HINH.md](GIAI-THICH-HINH.md).
 
 | Yêu cầu | Kết quả |
 |---|---|
-| Tất cả test qua | Đạt: 46/46 |
+| Tất cả test qua | Đạt: 47/47 |
 | Không đa đường: tìm đúng tuyệt đối, kể cả SNR 0 dB | Đạt: test S1, S2 |
 | Có đa đường: sai lệch trong −8..7 mẫu | Đạt ở 10 và 20 dB; ở 0 dB có 2/1000 lần bắt nhầm |
 | BER tự đồng bộ không tệ hơn biết vị trí | Đạt: hình 3 |

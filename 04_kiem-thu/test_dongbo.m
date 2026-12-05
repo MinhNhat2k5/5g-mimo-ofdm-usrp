@@ -1,5 +1,5 @@
 function tests = test_dongbo
-% Test preamble Zadoff-Chu và đồng bộ thời gian, bước 2c (testplan_buoc2c P1, P2, S1-S3).
+% Test preamble Zadoff-Chu và đồng bộ thời gian, bước 2c (testplan_buoc2c P1, P2, S1-S3, K1).
 tests = functiontests(localfunctions);
 end
 
@@ -58,4 +58,13 @@ for i = 1:100
     verifyGreaterThanOrEqual(tc, lech, -p.luiFFT);
     verifyLessThanOrEqual(tc, lech, 7);
 end
+end
+
+function testCatKhungThieuMau(tc)    % K1
+% Bản ghi chỉ còn 51 mẫu sau viTri: giống đồng bộ bắt nhầm sát cuối bản ghi.
+p = themDMRS(nrParams(), 1);
+slot = catKhung(ones(100, 1), 50, p);
+verifyEqual(tc, size(slot), [7680 1]);
+verifyEqual(tc, slot(1:51), ones(51, 1));
+verifyEqual(tc, slot(52:end), zeros(7629, 1));
 end
