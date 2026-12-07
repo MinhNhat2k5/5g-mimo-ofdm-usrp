@@ -38,7 +38,9 @@ end
 if isfield(k, 'cfoHz') && k.cfoHz ~= 0
     % Dao động máy thu lệch f Hz so với máy phát: tín hiệu sau trộn tần quay pha 2*pi*f*t.
     % n tính từ mẫu đầu bản ghi (gốc pha tuỳ ý, máy thu không biết, nên không ảnh hưởng).
-    n = (0:size(rx, 1)-1).';
+    % k.n0 (bước 3): chỉ số mẫu đầu của đoạn này trong dòng liên tục, để pha nối liền giữa các gói.
+    n0 = 0; if isfield(k, 'n0'), n0 = k.n0; end
+    n = n0 + (0:size(rx, 1)-1).';
     rx = rx .* exp(1j*2*pi*k.cfoHz*n/k.fs);
 end
 

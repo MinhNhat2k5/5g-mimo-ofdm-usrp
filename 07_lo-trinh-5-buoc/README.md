@@ -7,9 +7,9 @@ Chi tiết: [ke-hoach-cua-nhat.md](../01_tai-lieu/ke-hoach/ke-hoach-cua-nhat.md)
 |---|---|---|---|
 | 1 | `buoc-1_mo-phong-thuan/` | Nối thẳng | BER = 0 |
 | 2 | `buoc-2_mo-phong-co-loi/` | Hàm kênh: AWGN, đa đường, lệch thời gian, CFO, giới hạn ±1 | BER sát lý thuyết |
-| 3 | `buoc-3_zmq/` | ZMQ giữa 2 chương trình | Tự tìm khung trong dòng mẫu |
-| 4 | `buoc-4_usrp-cap/` | N210 + cáp + suy hao 30 dB | EVM < 15% |
-| 5 | `buoc-5_usrp-anten/` | N210 + anten | Bảng đối chiếu mô phỏng vs thực tế |
+| 3 | `buoc-3_zmq/` | ZMQ giữa 2 chương trình MATLAB (Windows) | Tự tìm khung trong dòng mẫu: **xong 07/12/2026**, 30/30 slot |
+| 4 | `buoc-4_usrp-cap/` | N210 + cáp + suy hao 30 dB (Ubuntu + GNU Radio, file fc32) | EVM < 15% |
+| 5 | `buoc-5_usrp-anten/` | N210 + anten (Ubuntu + GNU Radio; 1 bo: MIMO "ảo" ghép 4 bản ghi) | Bảng đối chiếu mô phỏng vs thực tế |
 
 ## Quy ước mỗi thư mục bước
 

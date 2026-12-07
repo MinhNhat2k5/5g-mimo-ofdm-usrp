@@ -88,3 +88,9 @@ Quyết định đã chốt (đừng hỏi lại): S3 −8..7; 2d chọn Schmidl
 
 - Nhật vắng, cho Claude tự quyết theo đề xuất và push. Các quyết định tự làm: bỏ dốc pha luiFFT trong ước lượng 2x2 (sai số 1.14% → 0.017%); ngưỡng M5 0.2%; hình chòm sao ở 35 dB. Xem `04_kiem-thu/testplan_buoc2f.md`, mục "Thay đổi".
 - Vấn đề mở 2f: phát preamble cả 2 anten cho CFO tốt hơn (RMS 181 so với 272 Hz) – xem lại nếu cần; MMSE cần ước lượng σ² trên bo thật; lỗi cài L8 (CPE chỉ lớp 1) không test nào bắt (chỉ khác độ chính xác).
+
+## 9. Bước 3 (07/12/2026)
+
+- Xong, chờ duyệt, **chưa commit**. 81/81 test. ZMQ PUB/SUB giữa 2 MATLAB trên Windows; kênh AWGN + CFO ở máy phát (`k.n0` cho CFO liên tục); `layKhungTuDong` (cửa sổ nKhung + 547). Chạy thật 30/30 slot.
+- Python 3.11.9 (nuget PSF) ở `%LOCALAPPDATA%\Programs\Python311` + pyzmq 27.3.0; `startup.m` tự đặt `pyenv`.
+- Phần cứng (bước 4–5): **1 bo N210**, điều khiển bằng **GNU Radio trên Ubuntu** (Ubuntu không có MATLAB). MATLAB (Windows) ghi file fc32 khung phát + giải offline file thu. Tốc độ mẫu bo: **100/13 ≈ 7.6923 MS/s** (Nhật chốt; giữ nguyên mẫu, chỉ đổi p.fs). MIMO trên bo: "ảo", ghép 4 bản ghi.
