@@ -38,7 +38,7 @@ Viết 10/12/2026 cho session Claude trên máy Ubuntu. **Đọc hết file này
 | File phát | `tx.dat`: 10 ms lặng + 20 khung [preamble ZC 548 mẫu; slot 7680 mẫu], QPSK, 241 483 mẫu ≈ 1.9 MB |
 | File thu | `rx.dat`: ghi từ RX2, khoảng 2 000 000 mẫu |
 
-`tx.dat` **không có trên git** (`.gitignore` chặn `*.dat`). Nhật chép từ Windows `Project/05_du-lieu/iq-tho/tx.dat` sang Ubuntu bằng USB. `tx_ref.mat` ở lại Windows (máy thu cần).
+`tx.dat` và `tx_ref.mat` **có trên git** ở `05_du-lieu/iq-tho/` (ngoại lệ trong `.gitignore`): clone nhánh là có. File thu `rx*.dat` (~16 MB/lần) vẫn bị `.gitignore` chặn: chép về Windows bằng USB/mạng, không commit.
 
 ## 5. Việc cần làm trên Ubuntu
 
