@@ -11,3 +11,8 @@ codegen/
 !05_du-lieu/iq-tho/.gitkeep
 *.dat
 *.bin
+
+# Ngoại lệ: file phát của bước 4 cần sang Ubuntu (nhỏ, ~1.9 MB) và tham chiếu cho máy thu.
+# File thu rx*.dat (~16 MB/lần) vẫn không đưa lên git.
+!05_du-lieu/iq-tho/tx.dat
+!05_du-lieu/iq-tho/tx_ref.mat
