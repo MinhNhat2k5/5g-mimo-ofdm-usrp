@@ -6,6 +6,8 @@ Hai hình trong `06_ket-qua/hinh/`, vẽ bằng `chay_buoc2f.m` ngày 05/12/2026
 
 ## Hình 1 – `buoc2f_ber-zf-mmse.png`: BER theo SNR, SISO vs MIMO
 
+![](../../../../06_ket-qua/hinh/buoc2f_ber-zf-mmse.png)
+
 **Trục:** ngang là "SNR khi g = 1" (SNR thật thấp hơn 6.0 dB, như 2e); dọc là BER 16QAM (thang log). Mỗi điểm 100 slot qua toàn chuỗi: chuẩn hoá + DAC + TDL-C + trễ + CFO ±14 kHz.
 
 | SNR (dB) | SISO ZF | MIMO ZF | MIMO MMSE |
@@ -24,6 +26,8 @@ Hai hình trong `06_ket-qua/hinh/`, vẽ bằng `chay_buoc2f.m` ngày 05/12/2026
 4. **Đường không dốc như AWGN:** fade Rayleigh, không mã kênh; mỗi 10 dB BER giảm chừng 3–10 lần.
 
 ## Hình 2 – `buoc2f_chom-sao-zf-mmse.png`: chòm sao lớp 1, ZF vs MMSE
+
+![](../../../../06_ket-qua/hinh/buoc2f_chom-sao-zf-mmse.png)
 
 Một slot, TDL-C 2x2, SNR 35 dB (SNR thật 29 dB), vị trí khung biết trước. Mỗi chấm là một ô dữ liệu lớp 1 sau cân bằng.
 
