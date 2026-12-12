@@ -113,10 +113,10 @@ MIMO MMSE  SNR 30 dB: BER 2.21e-02
 
 1. **Ước lượng kênh 2x2 kém SISO khoảng 6 lần** (sai số 0.017% so với 0.003% khi không nhiễu): lấy trung bình 2 ô coi kênh phẳng trên 2 sóng mang con. Vẫn nhỏ hơn nhiễu rất nhiều (−38 dB).
 2. **Phải bỏ dốc pha do lùi FFT trước khi lấy trung bình.** Không bỏ thì sai số 1.14% (lớn hơn 68 lần), vì lùi 8 mẫu làm pha quay ~0.2 rad trên cặp ô. Đây là lỗi tìm ra khi viết 2f (testplan, mục "Thay đổi").
-3. **Preamble chỉ ở anten 1 không phải cách tốt nhất:** phát cả 2 anten thì CFO chính xác hơn (bài tự thử 2). Giữ vì tổng công suất preamble bằng SISO và code đồng bộ không đổi.
+3. **Preamble chỉ ở anten 1 không phải cách tốt nhất:** phát cả 2 anten thì CFO chính xác hơn (bài tự thử 2). Bước 2f giữ một anten để các kết quả đã đo không đổi; bước 4 phát ở cả hai anten (`p.preambleMoiAnten = true`).
 4. **MMSE cần biết σ².** Mô phỏng biết chính xác; bo thật phải ước lượng (ví dụ từ phần dư ở ô DMRS). σ² sai 10 lần thì MMSE kém hơn cả ZF (bài tự thử 3).
 5. **Không tiền mã hoá, không phản hồi kênh.** Lớp i luôn ra anten i. Khi kênh gần suy biến (hai anten giống nhau), cả hai lớp cùng hỏng.
-6. **Bo thật chỉ có 1 kênh RF** (N210): MIMO 2x2 thật chưa làm được ở bước 4–5; để sau.
+6. **Một bo N210 chỉ phát được 1 luồng.** Từ 12/12/2026 có hai bo, MIMO 2x2 thật làm ở [bước 4](../../../buoc-4_usrp-cap/tai-lieu/HUONG-DAN-CHAY.md), dùng lại máy phát và máy thu của 2f.
 
 ## 7. Tự thử để hiểu
 

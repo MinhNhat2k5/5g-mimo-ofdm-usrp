@@ -93,7 +93,7 @@ Hệ quả: thu được **2 luồng cùng lúc**, phát chỉ **1 luồng phứ
 
 | Mục | Giá trị | Trạng thái |
 |---|---|---|
-| Tốc độ mẫu | 100e6/13 ≈ 7.6923 MS/s | Chốt (HANDOFF) |
-| Tần số `fc` | 2.45 GHz trong script/flowgraph hiện tại | **Sai với card Basic**, phải đổi (cáp: vài MHz–vài chục MHz; anten VERT400: 144 MHz) |
-| Anten trong script (`TX/RX`, `RX2`) | | **Không tồn tại** trên card Basic, phải bỏ / chọn subdev (`A:A`, `A:B`, `A:AB`) |
+| Tốc độ mẫu | 100e6/12 ≈ 8.333 MS/s | Chốt 12/12/2026, thay 100e6/13 ([lý do](../../07_lo-trinh-5-buoc/buoc-4_usrp-cap/tai-lieu/NGUON-GOC-THAM-SO.md)) |
+| Tần số | Phát 144 MHz, thu đặt 44 MHz | Chốt; đã có trong `phat_thu_mimo.py`. Script và flowgraph `loopback` cũ để 2.45 GHz, **không dùng được** |
+| Subdev | `A:A` cả phát và thu | **Giả định**, kiểm ở bước A1 rồi ghi kết quả vào đây. Card Basic không có tên anten `TX/RX`, `RX2` |
 | Gain TX/RX | | **Không có tác dụng** (không có gain analog); chỉnh biên độ bằng file phát và gain số ADC |

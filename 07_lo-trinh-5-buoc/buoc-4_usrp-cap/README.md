@@ -1,47 +1,25 @@
-# Bước 4 – USRP N210, loopback cáp
+# Bước 4 – MIMO 2x2 cho hai bo N210
 
-`TX/RX` → attenuator 30 dB → `RX2`. **Không nối thẳng khi chưa có suy hao: có thể hỏng đầu thu.**
-Đạt khi chòm sao QPSK rõ, EVM < 15%.
+Phần mềm phát, thu cho hai bo N210 card Basic TX/RX và kiểm từng bo bằng cáp. Đo qua anten thuộc [bước 5](../buoc-5_usrp-anten/README.md).
 
-**Trạng thái (10/12/2026):** đã có script ra/vào file (bước 4a, 87/87 test). Chạy thử khứ hồi qua file với "bo giả" (suy hao, CFO 2 kHz, SNR 19 dB, ghi trễ): 19/20 khung, BER 0, EVM ≈ 15%. **Chưa chạy trên bo thật.**
+**Không nối thẳng RF1 sang RF2 khi chưa có suy hao 30 dB: có thể hỏng đầu thu.**
 
-## Phân công máy
+**Trạng thái (12/12/2026):** phần mềm xong, 126/126 test MATLAB và 9/9 test kiểm lệnh của script qua. **Chưa chạy với GNU Radio thật, chưa phát trên bo.**
 
-| Máy | Làm gì |
+Đọc trước: [tai-lieu/HUONG-DAN-CHAY.md](tai-lieu/HUONG-DAN-CHAY.md).
+
+| Tài liệu | Nội dung |
 |---|---|
-| Windows (MATLAB) | `ghi_tx_file.m` tạo `tx.dat` + `tx_ref.mat`; `thu_file.m` giải `rx.dat` |
-| Ubuntu (GNU Radio + UHD) | Phát `tx.dat` lên bo, ghi `rx.dat` từ bo |
+| [GIAI-THICH-CODE](tai-lieu/GIAI-THICH-CODE.md) | Máy phát, script hai bo, máy thu |
+| [GIAI-THICH-HINH](tai-lieu/GIAI-THICH-HINH.md) | SNR cần thiết, ZF so với MMSE |
+| [GIAI-THICH-TEST](tai-lieu/GIAI-THICH-TEST.md) | Test 4b–4e |
+| [NGUON-GOC-THAM-SO](tai-lieu/NGUON-GOC-THAM-SO.md) | Mỗi con số lấy từ đâu |
+| [Kế hoạch](../../01_tai-lieu/ke-hoach/KE-HOACH-MIMO-2BO.md) | Các bước A, B, C và rủi ro |
 
-## Các bước
-
-1. **Windows**, MATLAB ở thư mục `Project`:
-   ```matlab
-   run('07_lo-trinh-5-buoc/buoc-4_usrp-cap/ghi_tx_file.m')
-   ```
-   Ra `05_du-lieu/iq-tho/tx.dat` (20 khung QPSK, 10 ms lặng đầu, ~1.9 MB) và `tx_ref.mat`. Chép `tx.dat` sang Ubuntu.
-2. **Ubuntu**: `uhd_find_devices` thấy bo (N210 mặc định IP 192.168.10.2, card mạng PC đặt 192.168.10.1).
-3. **Nối cáp qua suy hao 30 dB** (TX/RX → suy hao → RX2).
-4. **GNU Radio**, một flowgraph, `samp_rate = 100e6/13` (N210 chỉ chạy 100 MHz/N; mẫu giữ nguyên, không resample):
-   - Phát: `File Source` (`tx.dat`, kiểu complex, **Repeat = Yes**) → `UHD: USRP Sink` (antenna TX/RX, tần số ví dụ 2.45 GHz, gain thấp trước).
-   - Thu: `UHD: USRP Source` (antenna **RX2**, cùng tần số) → `Head` (ví dụ 2 000 000 mẫu ≈ 0.26 s) → `File Sink` (`rx.dat`, kiểu complex, Unbuffered = Off).
-   - Chạy; theo dõi terminal: chữ `U` (underflow) hoặc `O` (overflow) là mất mẫu, cần giảm tải máy.
-5. Chép `rx.dat` về `05_du-lieu/iq-tho/` trên Windows, chạy:
-   ```matlab
-   run('07_lo-trinh-5-buoc/buoc-4_usrp-cap/thu_file.m')
-   ```
-   In: tỉ lệ mẫu chạm biên ADC, bit lỗi và EVM từng slot, BER/EVM tổng; lưu `06_ket-qua/hinh/buoc4_chom-sao-bo.png`.
-
-## Chỉnh gain
-
-| `thu_file.m` báo | Làm gì |
-|---|---|
-| Cảnh báo ADC bão hoà (> 0.1% mẫu chạm biên) | Giảm gain RX (hoặc TX) |
-| RMS rất nhỏ (< 0.001), không tìm được khung | Tăng gain TX/RX từng bước 5 dB |
-| EVM cao (> 15%), không bão hoà | Tăng gain đến khi EVM hết giảm hoặc bắt đầu bão hoà |
-
-## Ghi chú
-
-- Ô DC đã bỏ trống trong lưới (rò LO của N210 không đè lên dữ liệu); không cần `lo_off`.
-- Phát và thu cùng một bo nên CFO ≈ 0; khối bù CFO vẫn chạy, không hại.
-- `taoDongPhat` cắt I, Q ở ±1 trước khi ghi (khung seed 1: 2 giá trị/khung, như DAC ở 2e).
-- Đây là SISO. MIMO 2x2 với 1 bo: xem `01_tai-lieu/ke-hoach/de-xuat-nang-cap-may-phat.md` mục 2.
+| File | Chạy ở | Làm gì |
+|---|---|---|
+| `ghi_tx_mimo.m` | Windows | Ghi `tx0.dat`, `tx1.dat`, `mimo_ref.mat` |
+| `../../03_phan-cung-usrp/phat_thu_mimo.py` | Ubuntu | Phát và thu đồng bộ, hai bo hoặc một bo |
+| `thu_mimo.m` | Windows | Giải hai luồng, in BER, EVM, `cond(H)`, SNR |
+| `khao_sat_mimo.m` | Windows | Mô phỏng SNR cần thiết |
+| `ghi_tx_file.m`, `thu_file.m` | Windows | Bản SISO (bước 4a), để kiểm từng bo |

@@ -16,3 +16,7 @@ codegen/
 # File thu rx*.dat (~16 MB/lần) vẫn không đưa lên git.
 !05_du-lieu/iq-tho/tx.dat
 !05_du-lieu/iq-tho/tx_ref.mat
+# Bước 4b: file phát MIMO cho hai bo.
+!05_du-lieu/iq-tho/tx0.dat
+!05_du-lieu/iq-tho/tx1.dat
+!05_du-lieu/iq-tho/mimo_ref.mat

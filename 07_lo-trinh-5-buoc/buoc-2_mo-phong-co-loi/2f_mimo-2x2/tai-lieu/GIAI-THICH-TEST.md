@@ -8,7 +8,7 @@ Yêu cầu gốc: `04_kiem-thu/testplan_buoc2f.md` (cuối file có mục "Thay 
 |---|---|---|
 | D5 | `test_mimo/testDMRS2Cong` | DMRS 2 cổng: cùng ô, symbol 3, OCC [+1, −1], nData = 3744 |
 | M1 | `test_mimo/testOFDM2Anten` | OFDM mỗi anten một cột; khứ hồi 2 anten đúng |
-| M2 | `test_mimo/testTaoKhung` | Preamble chỉ anten 1, slot chia √2; SISO như cũ |
+| M2 | `test_mimo/testTaoKhung` | Preamble chỉ anten 1 (mặc định; preamble hai anten kiểm ở test T1–T3 của bước 4), slot chia √2; SISO như cũ |
 | M3 | `test_mimo/testCongSuat` | Tổng công suất 2 anten = SISO (±2%) |
 | M4 | `test_mimo/testUocLuongPhang` | Kênh phẳng 2x2: ước lượng đúng tuyệt đối cả 4 hệ số |
 | M5 | `test_mimo/testUocLuongTDL` | TDL-C 2x2 không nhiễu: sai số < 0.2% |

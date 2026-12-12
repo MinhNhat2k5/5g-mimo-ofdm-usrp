@@ -1,84 +1,95 @@
-# Đề xuất nâng cấp máy phát (Hưng làm) – MIMO 2x2 và phát trên bo N210 thật
+# Việc của Hưng: nâng cấp máy phát MIMO 2x2
 
-Người viết: Nhật (phần cứng), 10/12/2026. Gửi: Hưng (máy phát), Thành (máy thu).
-Gốc: máy phát của Nhật (bước 2e–2f: `qamMod`, `themDMRS`, `chenDMRS`, `taoKhung`, `chuanHoaPhat`), Hưng đã làm theo.
+Người viết: Nhật, 12/12/2026. Thay bản ngày 10/12 (viết cho card 2,45 GHz và một bo, nay không còn đúng; bản cũ xem trong lịch sử git).
 
-**Mục tiêu:** từ chuỗi mô phỏng, ra được **file IQ** mà GNU Radio phát lên bo N210, cho cả SISO và MIMO 2x2, và máy thu (bản của Thành, nâng cấp theo `de-xuat-nang-cap-may-thu.md`) giải được.
-**Nguyên tắc:** đơn giản, dùng hàm thư viện khi hợp lý; không viết lại phần đang chạy đúng.
-**Gợi ý nhanh:** P1 + P7 (PDSCH và OFDM bằng 5G Toolbox) chính là những gì `generateNrTx.m` của Thành đã làm; Hưng có thể gọi lại hàm đó, rồi giữ phần của Nhật cho preamble (`taoPreamble`), biên độ cố định (`chuanHoaPhat`) và ghi file (`goiIQ`).
+**Máy phát hiện tại đã chạy được.** Các việc dưới đây làm nó tốt hơn, không việc nào chặn lần phát thử đầu tiên.
+Mọi số đo trong file này là **mô phỏng**, chưa có số đo từ bo.
 
----
+## 1. Bối cảnh
 
-## 0. Vì sao chưa phát được ngay
+- Hệ MIMO 2x2 thật: hai bo N210 phát hai luồng khác nhau cùng lúc, ở 144 MHz, qua anten VERT400. Xem [KE-HOACH-MIMO-2BO.md](KE-HOACH-MIMO-2BO.md).
+- Cả nhóm dùng **chuỗi của Nhật** trong `02_mo-phong/`. Không trộn với chuỗi 5G Toolbox của Thành: hai chuỗi đặt sóng mang con ở ô DC khác nhau.
+- Card Basic TX **không có khuếch đại**, nên công suất phát là điểm yếu nhất của hệ. Việc H1 và H2 nhằm vào đó.
 
-| Thiếu | Hậu quả |
+## 2. Đọc code theo thứ tự
+
+| # | File | Làm gì |
+|---|---|---|
+| 1 | `07_lo-trinh-5-buoc/buoc-4_usrp-cap/ghi_tx_mimo.m` | Toàn bộ máy phát, đọc từ trên xuống |
+| 2 | `02_mo-phong/tham-so/nrParams.m`, `themDMRS.m` | Thông số, vị trí và giá trị DMRS |
+| 3 | `02_mo-phong/may-phat/qamMod.m`, `chenDMRS.m` | Bit → QAM → đặt lên lưới |
+| 4 | `02_mo-phong/may-phat/taoKhung.m` | OFDM, ghép preamble ở hai anten |
+| 5 | `02_mo-phong/may-phat/chuanHoaPhat.m`, `taoDongPhat.m` | Nhân biên độ, lặp khung, cắt ở ±1 |
+| 6 | `04_kiem-thu/testplan_buoc4b.md`, `test_phat_mimo.m` | Yêu cầu và 12 test |
+
+Chạy thử trước khi sửa, ở thư mục `Project`: `startup; runtests('04_kiem-thu')`, phải qua 126/126.
+
+## 3. Không được tự đổi
+
+Đổi một trong các mục này thì máy thu không giải được. Muốn đổi phải báo Nhật và Thành trước.
+
+| Mục | Giá trị |
 |---|---|
-| Không có bước ghi file | GNU Radio không có gì để phát |
-| Không xáo trộn bit, ánh xạ QPSK bằng `qammod` (không theo NR) | Máy thu chuẩn NR (`nrPDSCHDecode` của Thành) giải ra sai ~50% bit |
-| Không lưu tham chiếu (bit gốc, cấu hình) | Máy thu không tính được BER/EVM |
-| Preamble chỉ ở anten 1 | **MIMO "ảo" với 1 bo không căn được bản ghi của anten 2** (xem P5) |
-| Chưa chốt tốc độ mẫu với bo | N210 không chạy được 7.68 MS/s |
+| Lưới | 24 PRB, FFT 512, 14 symbol, bỏ ô DC |
+| DMRS | 2 cổng 1000/1001, type 1, symbol 3 |
+| Preamble | 548 mẫu, giống nhau ở cả hai anten |
+| Thứ tự bit | Nửa đầu là luồng 1, nửa sau là luồng 2 |
+| File | `complex64`, `tx0.dat` cho bo 1, `tx1.dat` cho bo 2, dài bằng nhau |
+| Đoạn lặng đầu | 76 923 mẫu. Đổi thì phải đổi `--bo-lang` của `phat_thu_mimo.py` |
+| Tốc độ mẫu | 100e6/12, không resample |
+| Tham chiếu | `mimo_ref.mat` có `p`, `bits`, `modOrder`, `nLap`, `nLang` |
 
-## 1. Bảng đề xuất
+## 4. Việc phải làm
 
-| # | Ưu tiên | Đề xuất | Cách làm (ưu tiên thư viện) |
+### H1. Tăng biên độ phát (làm trước, dễ nhất)
+
+**Vì sao:** `taoKhung` chia mỗi anten cho √2 để so công bằng với SISO trong mô phỏng. Trên bo thật mỗi anten có DAC riêng, nên ta đang bỏ phí công suất.
+
+**Đo trước** (60 khung, H = [1 0.5; 0.4 1], nhiễu cố định ứng với SNR 25 dB khi g = 0,5; QPSK và 16QAM cho kết quả gần như nhau):
+
+| `gPhat` | Mẫu bị cắt | EVM chỉ do cắt | EVM khi có nhiễu |
 |---|---|---|---|
-| P1 | **Bắt buộc** | **Ký hiệu PDSCH đúng chuẩn NR**, khớp máy thu của Thành | Thay `qamMod(bits)` bằng **`nrPDSCH(carrier, pdsch, bits)`**: tự xáo trộn bit, ánh xạ QPSK/16QAM chuẩn NR, chia lớp (1 hoặc 2). Chỉ số ô dùng **`nrPDSCHIndices`**, DMRS dùng **`nrPDSCHDMRS` / `nrPDSCHDMRSIndices`** (đã có trong `themDMRS`). Cấu hình dùng chung với máy thu: 24 PRB, DMRS type 1, pos2, `NumCDMGroupsWithoutData = 2` (chốt cho cả SISO và MIMO; bản của Thành đang để 1 cho SISO, phải đổi theo) |
-| P2 | **Bắt buộc** | **Ghi file IQ cho GNU Radio** | Script `ghi_tx_file.m`: khung lặp N lần (ví dụ 20), ghi **complex64/fc32** bằng `goiIQ` (bước 3) hoặc `write_complex64` (của Thành, cùng định dạng). SISO: `tx.dat`. MIMO: **`tx0.dat`, `tx1.dat`** (mỗi anten một file, cùng độ dài, cùng thời điểm bắt đầu) |
-| P3 | **Bắt buộc** | **Tốc độ mẫu 100e6/13 ≈ 7.692 MS/s**, không resample | Không đổi mẫu nào; trong GNU Radio đặt `samp_rate = 100e6/13`. Khoảng cách sóng mang con thành 15.024 kHz (lệch 0.16%, không ảnh hưởng giải) |
-| P4 | **Bắt buộc** | **Lưu tham chiếu** cho máy thu | Cùng lúc ghi file, lưu `tx_ref.mat` (SISO) / `mimo_ref.mat` (MIMO): `carrier`, `pdsch`, bit gốc, ký hiệu PDSCH, chỉ số, hệ số biên độ, số lần lặp, tốc độ mẫu |
-| P5 | **Bắt buộc cho MIMO** | **Preamble ở cả hai file** khi chạy MIMO "ảo" | Với 1 bo, `tx0.dat` và `tx1.dat` được phát **ở hai lần khác nhau**; máy thu căn từng bản ghi bằng preamble rồi mới cộng. Bản ghi của anten 2 phải có preamble riêng. Phát cả hai anten không gây hại: bước 2f đo được phát preamble cả 2 anten còn cho CFO chính xác hơn (RMS 181 so với 272 Hz). Thêm tuỳ chọn `p.preambleMoiAnten = true` trong `taoKhung` |
-| P6 | **Bắt buộc** | **Biên độ cố định**, |I|, |Q| ≤ 1 | Hệ số co **cố định** g, không chia theo đỉnh từng khung (công suất mọi khung như nhau để SNR đo được có nghĩa). **Phải đo lại g** cho đầu ra `nrOFDMModulate` (P7): thang biên độ khác `ofdmMod` (đo một slot: RMS 0.032), nên g = 0.5 của bước 2e không dùng thẳng được. Cách đo như 2e: vài nghìn khung, lấy đỉnh |I|, |Q| lớn nhất, chọn g để gần như không cắt. Script kiểm: báo lỗi nếu file có mẫu vượt ±1 |
-| P7 | **Bắt buộc** | **OFDM bằng `nrOFDMModulate`**, khớp `nrOFDMDemodulate` của máy thu Thành | Lưới 5G Toolbox **có dữ liệu ở ô DC** (đo: biên độ ô DC 0.78, như ô khác), mà N210 rò LO ở DC. Xử lý ở phần cứng: đặt **`lo_off` ≈ 2–5 MHz** trong khối UHD (Sink và Source) của GNU Radio (đề xuất U1 của máy thu). Không dùng `ofdmMod` của Nhật ở đây: nó bỏ ô DC nên vị trí sóng mang con lệch với `nrOFDMDemodulate` |
-| P8 | Nên có | Khoảng lặng đầu file | Thêm ~10 ms mẫu 0 đầu file: bo/GNU Radio cần thời gian ổn định, máy thu bỏ đoạn đầu dễ hơn |
-| P9 | Tuỳ chọn | PT-RS để máy thu bù pha (nếu máy thu làm đề xuất U4b) | `pdsch.EnablePTRS = 1`; `nrPDSCHPTRS` / `nrPDSCHPTRSIndices` chèn vào lưới |
-| P10 | Sau | Mã kênh LDPC | `nrDLSCH` trước `nrPDSCH`; máy thu dùng `nrDLSCHDecoder`. Để sau khi BER thô đã ổn |
+| 0,5 (hiện tại) | 0% | 0,0% | 11,1% |
+| **0,707** | 0,014% | 0,3% | **7,8%** |
+| 0,85 | 0,14% | 1,2% | 6,6% |
+| 1,0 | 0,66% | 2,9% | 6,2% |
+| 1,2 | 2,3% | 6,3% | 7,8% |
 
-## 2. MIMO 2x2: phát thế nào với 1 bo
+**Làm:** trong `ghi_tx_mimo.m`, truyền `'gPhat', 1/sqrt(2)` vào `nrParams`. **Không** sửa `taoKhung.m` và giá trị mặc định trong `nrParams.m`, vì các bước cũ dùng chúng.
+Chọn 0,707 vì tăng đúng 3 dB mà mẫu bị cắt vẫn dưới ngưỡng 0,1% của nhóm. Giá trị 0,85 tốt hơn một chút nhưng vượt ngưỡng; muốn dùng thì cả nhóm quyết.
 
-Một N210 chỉ có **1 kênh phát**, nên không phát `tx0` và `tx1` **cùng lúc** được. Hai cách:
+**Đạt khi:** `tx0.dat`, `tx1.dat` mới có RMS cao hơn bản cũ 3,0 ± 0,1 dB, mẫu bị cắt < 0,1%, mọi test qua.
 
-**A. MIMO "ảo" (làm được ngay với 1 bo)** – 4 lần ghi, mỗi lần một cặp (anten phát t, vị trí anten thu r):
+**Lưu ý:** khi chạy bo, biên độ ra còn nhân với `--bien-do` (mặc định 0,1). Lợi ích của H1 chỉ dùng hết khi `--bien-do` đã lên 1. Lần thử đầu cứ tăng `--bien-do` trước.
 
-| Lần | Phát file | Anten thu đặt ở | Ghi ra |
-|---|---|---|---|
-| 1 | `tx0.dat` | B1 | `rx_t0_r0.dat` |
-| 2 | `tx0.dat` | B2 | `rx_t0_r1.dat` |
-| 3 | `tx1.dat` | B1 | `rx_t1_r0.dat` |
-| 4 | `tx1.dat` | B2 | `rx_t1_r1.dat` |
+### H2. Giảm đỉnh tín hiệu (PAPR)
 
-Đổi "anten phát" bằng cách dời anten phát sang vị trí A2 (cách A1 ≥ nửa bước sóng, ~6 cm ở 2.45 GHz). Máy thu căn từng bản ghi theo preamble (P5), cộng: `rx_r = rx_t0_r + rx_t1_r`, rồi giải như MIMO thật. Điều kiện: **không đổi tần số, gain giữa 4 lần ghi; phòng đứng yên**. Giới hạn ghi vào báo cáo: nhiễu cộng 2 lần (+3 dB), không phải thời gian thực.
+**Vì sao:** OFDM có đỉnh cao hơn trung bình nhiều lần. Hạ được đỉnh thì tăng được `gPhat` mà không bị cắt nhiều.
 
-**B. MIMO thật (cần thêm phần cứng)** – mượn bo N210 thứ hai + cáp MIMO/nguồn 10 MHz + PPS chung, hoặc USRP B210 (2 kênh): GNU Radio phát `tx0.dat` và `tx1.dat` đồng thời trên 2 kênh. File của P2 dùng nguyên.
+**Làm:** thử cách đơn giản trước: cắt đỉnh rồi lọc bỏ phần phổ tràn ra ngoài 288 sóng mang con (clipping and filtering), lặp 2–3 lần. Viết thành hàm riêng `02_mo-phong/may-phat/giamPAPR.m`, chỉ áp lên phần slot, **không** đụng vào preamble và không làm đổi ô DMRS.
 
-Máy phát làm theo P1–P6 thì **dùng được cho cả A và B**, không phải sửa lại.
+**Đạt khi:** so với H1 ở cùng mức nhiễu, EVM khi có nhiễu thấp hơn 7,8%, và mẫu bị cắt < 0,1%. Không đạt thì bỏ việc này, giữ H1; đó vẫn là một kết quả để viết báo cáo.
 
-## 3. Thứ tự làm đề xuất
+### H3. Bộ file 16QAM riêng
 
-1. P1 + P4 (đúng chuẩn, có tham chiếu) → kiểm bằng máy thu của Thành, không qua bo: BER = 0.
-2. P2 + P3 + P6 + P8 (ra file) → Nhật phát loopback cáp SISO.
-3. P5 → MIMO ảo qua anten.
-4. P9, P10 nếu còn thời gian.
+**Vì sao:** hiện đổi `modOrder = 16` sẽ ghi đè bộ QPSK.
 
-## 4. Test cần viết trước (theo quy ước nhóm)
+**Làm:** thêm biến `hauTo` (mặc định rỗng) để ghi `tx0_16qam.dat`, `tx1_16qam.dat`, `mimo_ref_16qam.mat`. Báo Thành để `thu_mimo.m` đọc được tên tham chiếu tương ứng.
 
-| ID | Kiểm tra |
-|---|---|
-| F1 | Ký hiệu từ P1 qua `nrPDSCHDecode` (không kênh) ra đúng bit, SISO và 2 lớp |
-| F2 | `tx.dat` đọc lại (`read_complex64`) = khung lặp N lần + khoảng lặng, sai số float32 |
-| F3 | Mọi mẫu trong file có |I|, |Q| ≤ 1; công suất mọi khung bằng nhau |
-| F4 | MIMO: `tx0.dat`, `tx1.dat` cùng độ dài; mỗi file có preamble ở cùng vị trí (P5); lưới lớp 1 chỉ ở `tx0`, lớp 2 chỉ ở `tx1` |
-| F5 | `nrOFDMDemodulate` của tín hiệu phát (không kênh) trả đúng lưới đã đặt (khớp máy thu của Thành) |
-| F6 | Toàn chuỗi mô phỏng MIMO ảo: 4 "bản ghi" qua kênh 2x2 với trễ/pha khác nhau → căn → cộng → máy thu của Thành: BER = 0 khi không nhiễu |
+**Đạt khi:** tạo hai bộ liên tiếp, bộ QPSK không đổi một byte nào.
 
-## 5. Hợp đồng giao tiếp với phần cứng (Nhật) và máy thu (Thành)
+### H4. Mã kênh LDPC (làm cùng Thành, sau cùng)
 
-| Mục | Giá trị chốt |
-|---|---|
-| Định dạng file | complex64 / fc32: float32 I, Q xen kẽ, little-endian |
-| Tốc độ mẫu | 100e6/13 MS/s, không resample |
-| Biên độ | g cố định (đo lại cho `nrOFDMModulate`, P6), |I|, |Q| ≤ 1 |
-| Lưới | 24 PRB, FFT 512, CP thường, DMRS type 1 pos2, `NumCDMGroupsWithoutData = 2`; OFDM bằng `nrOFDMModulate` / `nrOFDMDemodulate` (ô DC có dữ liệu, `lo_off` trong GNU Radio) |
-| Khung | [preamble ZC 548 mẫu; slot 7680 mẫu], lặp N lần, 10 ms lặng đầu file |
-| MIMO | `tx0.dat` (anten 1), `tx1.dat` (anten 2), preamble ở cả hai |
-| Tham chiếu | `tx_ref.mat` / `mimo_ref.mat` đi kèm mọi file phát |
+**Vì sao:** BER hiện tại là BER thô. Có mã kênh thì sửa được bit lỗi, gần hệ 5G thật hơn.
+
+**Làm:** dùng `nrDLSCH` của 5G Toolbox tạo từ mã, thay cho bit ngẫu nhiên trước `qamMod`. Lưu bit gốc và cấu hình vào `mimo_ref.mat`. Thống nhất với Thành trước khi viết: tốc độ mã, kích thước khối, thứ tự bit hai luồng.
+
+**Đạt khi:** máy phát của Hưng và máy giải của Thành chạy thông, BER sau giải mã = 0 ở mức SNR mà BER thô còn khoảng 1e-2.
+
+## 5. Cách làm việc
+
+1. Tạo nhánh riêng từ nhánh `Nguyen-Minh-Nhat`.
+2. Mỗi việc: viết testplan và test **trước**, chạy thấy fail, rồi mới viết code.
+3. Chạy lại toàn bộ test. Test cũ hỏng thì tìm nguyên nhân, không sửa test cho qua.
+4. Mỗi việc một commit riêng, rồi mở pull request để Nhật xem.
+5. Không đưa file `tx*.dat` mới lên git khi chưa báo Nhật, vì Ubuntu đang dùng bộ hiện tại để kiểm bo.

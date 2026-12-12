@@ -1,7 +1,7 @@
 # Kế hoạch của Nhật: 5 bước từ mô phỏng đến bo thật
 
-Bổ sung cho [ke-hoach-2-tuan.md](ke-hoach-2-tuan.md) (bản đó giữ nguyên).
-Thời gian: 04/12/2026 – 16/12/2026. Phần cứng: 1 bo USRP N210 (chưa có, bước 4–5 chờ bo).
+Cập nhật 12/12/2026 theo hướng hai bo, MIMO 2x2 thật. **Không đặt hạn theo ngày:** xong bước trước mới sang bước sau.
+Bổ sung cho [kế hoạch chung](ke-hoach-2-tuan.md). Phần cứng: hai bo N210 card Basic TX/RX, cáp MIMO, bốn anten VERT400.
 
 ## Ý chính
 
@@ -13,21 +13,21 @@ máy phát ──IQ──> [ khối ở giữa ] ──IQ──> máy thu
                  B1: nối thẳng
                  B2: hàm kênh có lỗi giống bo
                  B3: ZMQ (2 chương trình riêng)
-                 B4: USRP + cáp + suy hao 30 dB
-                 B5: USRP + anten
+                 B4: hai bo N210, kiểm từng bo qua cáp + suy hao 30 dB
+                 B5: hai bo N210 + 4 anten, MIMO 2x2 thật
 ```
 
 Code chạy từng bước nằm ở `07_lo-trinh-5-buoc/buoc-N_.../`.
 
 ## Các bước
 
-### Bước 1 – Mô phỏng thuần, kênh lý tưởng (04/12 – 05/12)
+### Bước 1 – Mô phỏng thuần, kênh lý tưởng – **xong**
 - Viết `nrParams.m`, QAM, OFDM (IFFT + CP), giải OFDM, giải QAM. SISO trước.
 - Test trước: điều chế → giải điều chế không qua kênh phải ra đúng bit.
 - **Đạt khi:** BER = 0.
 
-### Bước 2 – Mô phỏng có lỗi giống bo thật (06/12 – 09/12)
-Thêm lần lượt, mỗi lỗi một ngày-nửa ngày, mỗi lỗi kèm khối sửa ở máy thu:
+### Bước 2 – Mô phỏng có lỗi giống bo thật – **xong**
+Thêm lần lượt từng lỗi, mỗi lỗi kèm khối sửa ở máy thu:
 
 | Thứ tự | Lỗi thêm vào kênh | Khối sửa ở máy thu |
 |---|---|---|
@@ -41,24 +41,34 @@ Thêm lần lượt, mỗi lỗi một ngày-nửa ngày, mỗi lỗi kèm khố
 - **Đạt khi:** BER theo SNR sát lý thuyết; chòm sao gọn khi bật đủ 2a–2e.
 - Bước lâu nhất. Xong bước này thì bo thật chủ yếu là chỉnh thông số.
 
-### Bước 3 – Mô phỏng qua ZMQ, "bo ảo" (10/12 – 11/12)
+### Bước 3 – Mô phỏng qua ZMQ, "bo ảo" – **xong**
 - Tách thành 2 chương trình MATLAB: `phat_zmq.m` gửi IQ, `thu_zmq.m` nhận IQ, qua ZeroMQ (gọi `pyzmq` từ MATLAB bằng `py.zmq`).
 - Máy phát gửi khung lặp liên tục, chia gói; máy thu nhận dòng mẫu, tự tìm khung.
 - Cần: Python + `pip install pyzmq`, MATLAB nhận Python (`pyenv`).
 - **Đạt khi:** máy thu giải đúng khung trong dòng mẫu liên tục, kể cả khi bật máy thu sau máy phát.
-- Thiếu thời gian: bỏ bước này, đi thẳng bước 4.
 
-### Bước 4 – Bo thật, loopback cáp (12/12 – 13/12, khi có bo)
-- Nối `TX/RX` → attenuator 30 dB → `RX2`. **Không nối thẳng khi chưa có suy hao.**
-- Thứ tự: `findsdru` thấy bo → phát sine, xem phổ → phát 1 khung OFDM, lưu IQ vào `05_du-lieu/iq-tho/` → giải offline bằng máy thu bước 2.
-- **Đạt khi:** chòm sao QPSK rõ, EVM < 15%.
+### Bước 4 – Phần mềm hai bo và kiểm từng bo bằng cáp – **đang làm**
 
-### Bước 5 – Bo thật, qua anten + đối chiếu (14/12 – 15/12)
-- Thay cáp bằng 2 anten (cách ≥ 1 m). Thử 16QAM. MIMO "ảo": đo 4 kênh h11, h12, h21, h22 rồi ghép H 2x2.
-- **Đối chiếu:** đặt SNR ở bước 2 bằng SNR đo được trên bo, so BER/EVM, so chòm sao. Đây là kết quả chính của báo cáo.
-- **Đạt khi:** có bảng so sánh mô phỏng vs thực tế + hình trong `06_ket-qua/hinh/`.
+| Việc | Đạt khi | Trạng thái |
+|---|---|---|
+| Máy phát 2 luồng, máy thu 2 luồng, khảo sát SNR | Test qua | Xong, 126/126 test MATLAB |
+| Script `phat_thu_mimo.py` | Test qua, kể cả 3 test cần GNU Radio thật | 9 test kiểm lệnh qua; **3 test chưa chạy**, cần Ubuntu |
+| Chạy thử bằng bo giả trên Ubuntu | `thu_mimo.m` ra BER = 0 ở cả hai luồng | Chưa làm |
+| Sóng sin qua cáp, từng bo | Thấy vạch; biết RF1, RF2 ứng với subdev nào | Chưa làm |
+| Đổi IP bo 2, nối cáp MIMO | UHD thấy cả hai bo, bo 2 khoá nhịp | Chưa làm |
 
-### 16/12 – Dự phòng, báo cáo, tổng duyệt demo
+**Không nối thẳng RF1 sang RF2 khi chưa có suy hao 30 dB.**
 
-## Nếu chưa có bo đến 12/12
-Làm kỹ bước 2–3, thêm lỗi giả lập phần cứng (DC offset, lệch IQ) vào kênh; bước 4–5 làm ngay khi có bo.
+### Bước 5 – Hai bo qua anten, 144 MHz – chưa làm
+
+1. Sóng sin qua anten: vạch cao hơn nền ≥ 20 dB.
+2. SISO từng bo: EVM < 15%.
+3. Đo kênh 2x2, rồi **MIMO 2x2 thật**: EVM < 15% ở cả hai luồng.
+4. Đo nhiều khoảng cách và cách đặt anten, thử 16QAM.
+5. **Đối chiếu:** so với mô phỏng ở cùng SNR và `cond(H)`. Đây là kết quả chính của báo cáo.
+
+**Đạt khi:** có bảng so sánh mô phỏng và thực tế, cùng hình trong `06_ket-qua/hinh/`.
+
+Lệnh từng bước: [HUONG-DAN-CHAY.md](../../07_lo-trinh-5-buoc/buoc-4_usrp-cap/tai-lieu/HUONG-DAN-CHAY.md). Rủi ro và dự phòng: [KE-HOACH-MIMO-2BO.md](KE-HOACH-MIMO-2BO.md).
+
+### Sau cùng – Báo cáo, slide, tổng duyệt demo

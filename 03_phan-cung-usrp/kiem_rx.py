@@ -8,7 +8,7 @@ import argparse, os
 import numpy as np
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FS = 100e6 / 13          # tốc độ mẫu bo đã chốt
+FS = 100e6 / 12          # tốc độ mẫu bo đã chốt
 N_LANG = 76923           # số mẫu 0 đầu tx.dat (10 ms), ghi_tx_file.m
 L_PRE = 548              # preamble ZC [CP36; z; z], taoPreamble.m
 NGUONG_BH = 1e-3         # như thu_file.m: > 0.1% mẫu chạm biên là bão hoà
@@ -76,7 +76,7 @@ def phan_tich(x, tx):
 
 LOI_KHUYEN = {
     'bao_hoa': 'ADC bão hoà: giảm gain RX (hoặc TX) 5 dB rồi ghi lại.',
-    'khong_co_khung': 'Không thấy khung: kiểm bên phát có chạy, cùng fc, cáp/suy hao, samp_rate = 100e6/13; '
+    'khong_co_khung': 'Không thấy khung: kiểm bên phát có chạy, cùng fc, cáp/suy hao, samp_rate = 100e6/12; '
                       'rồi tăng gain TX/RX từng 5 dB.',
     'yeu': 'Tín hiệu yếu (RMS < 0.001): tăng gain TX/RX từng 5 dB.',
     'tot': 'Ổn: chép file sang Windows chạy thu_file.m. Nếu EVM > 15% mà chưa bão hoà thì tăng gain tiếp.',
@@ -89,7 +89,7 @@ def main():
     ap.add_argument('--tx', default=os.path.join(GOC, '05_du-lieu', 'iq-tho', 'tx.dat'))
     a = ap.parse_args()
     kq = phan_tich(doc_file(a.file), np.fromfile(a.tx, dtype=np.complex64))
-    print(f'{os.path.basename(a.file)}: {kq["so_mau"]} mẫu ({kq["so_mau"] / FS * 1e3:.1f} ms ở 100/13 MS/s)')
+    print(f'{os.path.basename(a.file)}: {kq["so_mau"]} mẫu ({kq["so_mau"] / FS * 1e3:.1f} ms ở 100/12 MS/s)')
     print(f'RMS {kq["rms"]:.4f}, đỉnh |I|,|Q| {kq["dinh"]:.3f}, mẫu chạm biên {100 * kq["bao_hoa"]:.3f}%')
     print(f'Tìm thấy {kq["so_khung"]} khung, SNR thô ~ {kq["snr_db"]:.1f} dB')
     print('=> ' + LOI_KHUYEN[kq['ket_luan']])

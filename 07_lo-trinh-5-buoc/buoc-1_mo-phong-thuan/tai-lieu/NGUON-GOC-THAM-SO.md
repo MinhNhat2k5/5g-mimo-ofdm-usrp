@@ -62,7 +62,7 @@ fs = Nfft × khoảng cách sóng mang con = 512 × 15 000 = 7 680 000 mẫu/gi�
 ```
 Không ai chọn con số này. Muốn FFT 512 điểm có các ô cách nhau đúng 15 kHz thì bắt buộc lấy mẫu ở 7.68 MHz.
 
-**Lưu ý cho bước 4:** N210 chỉ đặt được tốc độ = 100 MHz chia cho một số nguyên, nên không đặt đúng 7.68 MS/s được. [Kế hoạch 2 tuần](../../../01_tai-lieu/ke-hoach/ke-hoach-2-tuan.md), mục 1b, ghi 2 cách xử lý. Ở bước 1 chưa liên quan.
+**Lưu ý cho bước 4:** N210 chỉ đặt được tốc độ = 100 MHz chia cho một số nguyên, nên không đặt đúng 7.68 MS/s được. [Kế hoạch 2 tuần](../../../01_tai-lieu/ke-hoach/ke-hoach-2-tuan.md), mục 1b, ghi 2 cách xử lý. Nhật chốt 12/12/2026: chạy bo ở 100e6/12 ≈ 8,33 MS/s, giữ nguyên mẫu ([lý do](../../buoc-4_usrp-cap/tai-lieu/NGUON-GOC-THAM-SO.md)). Ở bước 1 chưa liên quan.
 
 ### 3.4. 12 sóng mang con mỗi PRB – A
 

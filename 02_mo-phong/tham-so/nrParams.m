@@ -41,6 +41,11 @@ p.modOrder = 4;              % 4 = QPSK, 16 = 16QAM
 % Nhật chốt 0.5: chỉ ~0.03% mẫu bị cắt (méo không đáng kể), mất 6.0 dB. Chỉ dùng khi gọi chuanHoaPhat.
 p.gPhat = 0.5;
 
+% --- Preamble khi phát nhiều anten (bước 4b) ---
+% false: chỉ anten 1 (bước 2f). true: mọi anten, dùng cho hai bo thật: anten thu 2 có thể ở xa
+% anten phát 1 nên cần nghe được preamble từ anten phát 2. SISO không bị ảnh hưởng.
+p.preambleMoiAnten = false;
+
 % --- Ghi đè theo cặp tên/giá trị ---
 for k = 1:2:numel(varargin)
     ten = varargin{k};

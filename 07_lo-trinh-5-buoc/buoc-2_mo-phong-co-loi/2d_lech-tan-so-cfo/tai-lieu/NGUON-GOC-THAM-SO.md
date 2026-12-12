@@ -23,7 +23,7 @@ Tham số OFDM, SNR, kênh TDL-C, DMRS, preamble giữ nguyên các bước trư
 | Sai số dao động N210 | ±2.5 ppm (TCXO) | A | Thông số Ettus N210. Có thể gắn GPSDO để giảm, lab không có |
 | CFO một bo ở 2.45 GHz | ±6.1 kHz | C | 2.5e-6 × 2.45e9 |
 | CFO hai bo | tới ±12 kHz | C | Hai sai số cộng lại khi khác dấu |
-| Tầm phải chịu | **±14 kHz** | B | Phủ trường hợp hai bo, dự phòng 2 kHz. Đề tài chỉ có 1 bo (phát và thu chung dao động, CFO ≈ 0), nhưng làm cho trường hợp xấu |
+| Tầm phải chịu | **±14 kHz** | B | Phủ trường hợp hai bo, dự phòng 2 kHz. Tính khi dự định dùng 2.45 GHz. Nay chạy 144 MHz với hai bo chung nhịp qua cáp MIMO nên CFO ≈ 0 (không chung nhịp cũng chỉ ±0.36 kHz mỗi bo); giữ ±14 kHz làm dự phòng |
 | Mô hình | rx·exp(j2πf·n/fs), sau trễ, trước nhiễu | A | CFO sinh ở bộ trộn của máy thu |
 | CFO không đổi trong khung | | B | Dao động trôi chậm (giây), một khung chỉ ~1 ms. Nhiễu pha nhanh chưa mô phỏng |
 

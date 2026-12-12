@@ -9,7 +9,7 @@ thuMuc = fullfile(goc, '05_du-lieu', 'iq-tho');
 load(fullfile(thuMuc, 'tx_ref.mat'), 'p', 'bits');
 
 rx = docFileIQ(fullfile(thuMuc, tenFile));
-fprintf('%s: %d mẫu (%.1f ms ở 100/13 MS/s)\n', tenFile, numel(rx), numel(rx)/(100e6/13)*1e3);
+fprintf('%s: %d mẫu (%.1f ms ở 100/12 MS/s)\n', tenFile, numel(rx), numel(rx)/(100e6/12)*1e3);
 
 % Kiểm gain RX trước: ADC bão hoà làm méo mà không có lỗi nào báo.
 bh = tiLeBaoHoa(rx);

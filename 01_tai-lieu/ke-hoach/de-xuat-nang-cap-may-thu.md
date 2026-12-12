@@ -1,58 +1,121 @@
-# Đề xuất nâng cấp máy thu của Thành để chạy trên bo N210 thật
+# Việc của Thành: nâng cấp máy thu MIMO 2x2
 
-Người viết: Nhật (phần cứng), 10/12/2026. Gửi: Thành (máy thu), Hưng (máy phát).
-Phạm vi: máy thu trong `02_mo-phong/tham-chieu-5g-toolbox/` và `03_phan-cung-usrp/thu-phat-file/` (PR #1).
+Người viết: Nhật, 12/12/2026. Thay bản ngày 10/12 (viết cho card 2,45 GHz, một bo, và chuỗi 5G Toolbox; nay không còn đúng; bản cũ xem trong lịch sử git).
 
-**Nguyên tắc:** giữ máy thu **đơn giản**. Bản hiện tại đã dùng thư viện cho hầu hết các khâu (`nrOFDMDemodulate`, `nrChannelEstimate`, `nrExtractResources`, `nrEqualizeMMSE`, `nrPDSCHDecode`, `comm.EVM`); chỉ phần đồng bộ/CFO tự viết. Đề xuất **ưu tiên hàm thư viện khi nó hợp lý hơn**, không thay những phần đang ổn; khi thư viện không có thì thêm vài dòng. Các hàm đã kiểm có trong MATLAB R2025a trên máy Nhật: `nrTimingEstimate`, `nrChannelEstimate`, `nrEqualizeMMSE`, `nrPDSCHDecode`, `nrPDSCHPTRS`, `nrPDSCHPTRSIndices`, `comm.EVM`.
+**Máy thu hiện tại đã chạy được.** Các việc dưới đây làm nó chịu lỗi tốt hơn, không việc nào chặn lần phát thử đầu tiên.
+Mọi số đo trong file này là **mô phỏng**, chưa có số đo từ bo.
 
----
+## 1. Bối cảnh
 
-## 0. Hiện trạng (đã chạy kiểm 10/12/2026)
+- Hệ MIMO 2x2 thật: hai bo N210 phát hai luồng khác nhau cùng lúc, hai bo cùng thu. Xem [KE-HOACH-MIMO-2BO.md](KE-HOACH-MIMO-2BO.md).
+- Cả nhóm dùng **chuỗi của Nhật** trong `02_mo-phong/`. Không đưa tín hiệu này vào máy thu `decodeNrRx`: hai chuỗi đặt sóng mang con ở ô DC khác nhau, và chuỗi này không xáo trộn bit.
+- Phần Thành đã làm (`tham-chieu-5g-toolbox/`) vẫn giữ để tham khảo.
 
-- `test_pipeline_5g_toolbox.m`: **5/5 test qua** (không nhiễu, CFO 1.5 kHz, khứ hồi file complex64).
-- Điểm mạnh, giữ nguyên: chuỗi PDSCH chuẩn NR (`nrPDSCH` / `nrPDSCHDecode` có xáo trộn bit), `nrChannelEstimate` tự ước lượng nhiễu, `nrEqualizeMMSE`, đọc/ghi complex64 đúng định dạng GNU Radio.
-- Điểm chưa sẵn sàng cho bo thật: liệt kê ở mục 1, xếp theo mức ưu tiên.
+## 2. Đọc code theo thứ tự
 
-## 1. Bảng đề xuất
+| # | File | Làm gì |
+|---|---|---|
+| 1 | `07_lo-trinh-5-buoc/buoc-4_usrp-cap/thu_mimo.m` | Đọc hai file, gọi máy thu, in kết quả |
+| 2 | `02_mo-phong/may-thu/giaiDong.m` | Vòng lặp chính: lấy khung → giải → đo |
+| 3 | `layKhungTuDong.m`, `dongBoCFO.m`, `dongBo.m` (cùng thư mục) | Tìm khung, đo và bù CFO |
+| 4 | `ofdmDemod.m`, `uocLuongKenh.m` | FFT, ước lượng ma trận kênh 2x2 từ DMRS |
+| 5 | `canBang.m`, `buPhaCPE.m` | Tách hai luồng bằng ZF, bù pha |
+| 6 | `doSNR.m` | Đo SNR từ các ô FFT trống |
+| 7 | `04_kiem-thu/testplan_buoc4c.md`, `testplan_buoc4d.md` | Yêu cầu, giới hạn và kết quả khảo sát |
 
-| # | Ưu tiên | Vấn đề hiện tại (bằng chứng) | Đề xuất (thư viện) | Thay đổi code |
-|---|---|---|---|---|
-| U1 | **Bắt buộc** | Ô DC chở dữ liệu: đo phổ một symbol của lưới 24 PRB, ô FFT số 0 có biên độ 0.78 (như các ô khác). N210 bị rò LO đúng ở DC → ô đó luôn sai, kéo EVM lên | **Lệch LO trong GNU Radio**: khối UHD đặt tune request `uhd.tune_request(fc, lo_off)` với `lo_off` ≈ 2–5 MHz (ngoài băng 4.3 MHz) ở **cả** Sink và Source. Rò LO rơi ra ngoài băng, máy thu không đổi gì | 0 dòng MATLAB; sửa 2 khối GNU Radio |
-| U2 | **Bắt buộc** | Tốc độ mẫu lệch nhóm: máy thu resample từ 10 hoặc 6.25 MS/s; phần cứng chốt 100/13 ≈ 7.692 MS/s (N210 chỉ chạy 100 MHz/N) | Chạy bo ở **100e6/13**, **bỏ resample**: mẫu vẫn là lưới 512 điểm, chỉ khoảng cách sóng mang con thành 15.024 kHz (lệch 0.16%, không ảnh hưởng giải). Giữ `resample_rx` làm tuỳ chọn | Xoá 1 dòng resample trong `rx_*_file.m`; đặt `samp_rate = 100e6/13` trong GNU Radio |
-| U3 | **Bắt buộc** | `syncAndCfo` chỉ lấy **một** khung, báo lỗi nếu khung thiếu; file thu từ bo dài hàng triệu mẫu, có đoạn đầu chưa ổn định (vài ms đầu sau khi bật) | Dùng **`nrTimingEstimate(carrier, rx, refGrid)`** (5G Toolbox, tương quan với lưới DMRS đã biết) trên **từng cửa sổ** của file; lặp qua mọi khung trọn vẹn, giải hết, báo EVM/BER trung bình và từng khung. Bỏ ~10 ms đầu file | Thay `xcorr` bằng `nrTimingEstimate`; thêm vòng lặp ~10 dòng |
-| U4 | Nên có | CFO ước lượng từ CP của **một** symbol (36 mẫu): tầm ±7.5 kHz, nhạy nhiễu; test chỉ thử 1.5 kHz không nhiễu. Loopback 1 bo: CFO ≈ 0 nên tạm ổn; qua anten / 2 bo thì không | (a) Trung bình tương quan CP trên **cả 14 symbol** (vẫn ±7.5 kHz, giảm nhiễu ~11 dB) – 3 dòng. (b) Phần pha còn dư: bật **PT-RS** ở máy phát (`pdsch.EnablePTRS = 1`) và dùng `nrPDSCHPTRS` / `nrPDSCHPTRSIndices` để bù pha từng symbol – đúng cách chuẩn NR làm | (a) sửa vòng `syncAndCfo`; (b) 1 dòng cấu hình + ~8 dòng bù pha |
-| U5 | Nên có | Biên độ: `exportComplex64Frame` chia theo **đỉnh từng khung** rồi × 0.7. Công suất phát đổi theo khung nên SNR đo không so được giữa các lần | Hệ số **cố định** (ví dụ `0.7 / đỉnh lớn nhất đo trên nhiều khung`), ghi vào `tx_ref.mat`. Máy thu không cần sửa (`nrChannelEstimate` coi hệ số là một phần của kênh) | 2 dòng ở phía phát |
-| U6 | Nên có | Không kiểm **ADC bão hoà** ở máy thu: gain RX cao thì |I|, |Q| chạm 1, chòm sao méo mà không ai biết | Máy thu in tỉ lệ mẫu có max(|I|, |Q|) > 0.9; nếu > 0.1% thì báo "giảm gain RX" | 2 dòng |
-| U7 | Nên có | Chỉ in BER/EVM; bước 5 cần **SNR đo được** để đối chiếu với mô phỏng | Lấy `noiseEst` từ `nrChannelEstimate` (đã có): SNR ≈ 10·log10(mean(|H|²)/noiseEst); in ra cùng EVM | 1 dòng |
-| U8 | Cho MIMO | `rx_mimo_file.m` cần **2 file thu cùng lúc** (`rx0`, `rx1`); 1 bo N210 chỉ thu 1 kênh | **MIMO "ảo"** bằng 4 lần ghi: phát `tx0.dat` (lớp 1, đã có từ `run_mimo_sim`), thu ở vị trí anten B1 rồi B2; tương tự `tx1.dat`. Mỗi bản ghi căn bằng `nrTimingEstimate`, cắt cùng độ dài, rồi **cộng**: `rx_r = rx(tx0,B_r) + rx(tx1,B_r)`. Đưa `[rx_1 rx_2]` vào `decodeNrRx` như cũ (DMRS 2 cổng tự tách kênh; pha lệch giữa các lần ghi chỉ làm đổi H) | Script mới ~25 dòng, dùng lại toàn bộ hàm |
-| U9 | Dọn | `decodeNrRx` đánh giá EVM bằng `comm.EVM` mới mỗi lần; `rx_siso_file.m` đọc nhầm `tx.dat` (ghi chú "đổi thành rx.dat") | Tham số hoá tên file đầu vào; giữ `comm.EVM` (đúng là thư viện) | Vài dòng |
+Chạy thử trước khi sửa, ở thư mục `Project`: `startup; runtests('04_kiem-thu')`, phải qua 126/126.
 
-## 2. Thứ tự làm đề xuất
+## 3. Không được tự đổi
 
-1. **U2 + U1 + U3** trước khi lên bo: không có ba cái này thì lần chạy đầu khó ra kết quả.
-2. Loopback cáp (TX/RX → **suy hao 30 dB** → RX2): kiểm U6 (gain), đo EVM, SNR (U7).
-3. **U4, U5** trước khi qua anten.
-4. **U8** cho phần MIMO của báo cáo.
+Muốn đổi phải báo Nhật và Hưng trước.
 
-## 3. Test cần thêm (viết trước khi sửa, theo quy ước nhóm)
-
-| ID | Kiểm tra |
+| Mục | Giá trị |
 |---|---|
-| T1 | File dài 20 khung + 5000 mẫu rác đầu + khung cuối bị cắt dở: giải đúng ≥ 19 khung, không báo lỗi |
-| T2 | AWGN 10 dB + CFO ±5 kHz (trong tầm CP): BER ≤ 1.5 × BER không CFO |
-| T3 | Không resample, dữ liệu coi là 100/13 MS/s: BER = 0 khi không nhiễu |
-| T4 | MIMO ảo: 4 "bản ghi" mô phỏng (kênh 2x2 ngẫu nhiên, mỗi bản ghi trễ và pha khác nhau) → ghép → BER = 0 khi không nhiễu |
-| T5 | Mẫu thu bị cắt ±1 ở 1% mẫu: máy thu báo cảnh báo gain (U6) |
-| T6 | `noiseEst` → SNR in ra lệch < 1 dB so với SNR đặt trong AWGN 5–25 dB |
+| Lưới, DMRS, preamble | Như file của Hưng: 24 PRB, FFT 512, bỏ ô DC, DMRS symbol 3, preamble 548 mẫu ở cả hai anten |
+| File vào | `rx0.dat` từ bo 1, `rx1.dat` từ bo 2, `complex64`, **cùng một lần ghi** |
+| Kết quả `giaiDong` | `nLoi`, `evm` [nLop x nSlot]; `x`, `condH`, `H`, `snrdB` như hiện tại. Thêm trường mới thì được |
+| SISO | `giaiDong` và `thu_file.m` với một anten vẫn phải chạy như cũ |
 
-## 4. Điều Hưng (máy phát) cần khớp
+## 4. Việc phải làm
 
-Máy thu dùng `tx_ref.mat` (bit gốc, chỉ số PDSCH, DMRS) do máy phát tạo, nên máy phát phải:
-- Dùng chung `nrParams5G` (24 PRB, DMRS type 1, pos2) và lưu `tx_ref.mat` / `mimo_ref.mat` cùng lúc ghi file phát.
-- Ghi file **complex64** ở **100e6/13 MS/s** (U2), hệ số biên độ cố định (U5), |I|, |Q| ≤ 1.
-- MIMO: ghi riêng `tx0.dat`, `tx1.dat` (đã có trong `run_mimo_sim.m`).
+### T1. Bù lệch giờ giữa hai file thu (làm trước, quan trọng nhất)
 
-## 5. Ghi chú
+**Vì sao:** nếu hai bo bắt đầu ghi lệch nhau, phép tách DMRS sai đi. Đo ở SNR 25 dB, H = [1 0.5; 0.4 1]:
 
-- Phần đồng bộ CFO rộng (±14 kHz, Schmidl-Cox) và lấy khung từ dòng liên tục đã có ở chuỗi tự viết (`dongBoCFO`, `layKhungTuDong`, bước 2d và 3). Nếu U4 chưa đủ khi qua anten, có thể ghép preamble + `dongBoCFO` vào trước máy thu của Thành.
-- Cả hai chuỗi chưa có mã kênh LDPC; BER là BER thô. Nếu cần, 5G Toolbox có `nrDLSCH` / `nrDLSCHDecoder` (thêm vào sau cùng).
+| `rx1` trễ hơn `rx0` (mẫu) | EVM hiện tại, luồng 1 / 2 | EVM sau khi căn lại |
+|---|---|---|
+| 0 | 11% / 11% | 11,4% / 11,0% |
+| 3 | 12% / 12% | 11,4% / 10,9% |
+| 10 | 14% / 21% | 11,4% / 10,9% |
+| 30 | 35% / 73% | 11,4% / 10,9% |
+| 60 | hỏng | 11,5% / 10,9% |
+| −30 | 45% / 94% | 11,4% / 10,9% |
+
+**Làm:** hai anten phát cùng một preamble, nên mỗi anten thu tự tìm được vị trí khung. Gọi `dongBo` **riêng cho từng cột** trên đoạn đầu bản ghi, lấy hiệu hai vị trí, cắt bớt đầu của cột đến trễ. Bản thử của Nhật làm đúng như vậy và đo đúng cả 7 mức lệch ở bảng trên.
+Viết thành hàm `02_mo-phong/may-thu/canHaiAnten.m`, gọi trong `thu_mimo.m` trước `giaiDong`, và **in ra số mẫu đã bù** để biết hai bo có thật sự đồng bộ không.
+
+**Ba chỗ phải cẩn thận:**
+- Hiệu vị trí phải đưa về khoảng ±4114 mẫu (nửa khung), vì hai anten có thể bắt vào hai khung khác nhau.
+- `dongBo` chưa bù CFO. Hai bo chung nhịp thì CFO gần 0; để chắc chắn, đo CFO bằng `dongBoCFO` trên cả hai cột rồi bù trước.
+- Nếu preamble mất ở một anten thu (H = [1 −1; 1 1]), vị trí của anten đó là sai. Phải phát hiện bằng đỉnh tương quan ở T3, và khi đó **không bù**, chỉ cảnh báo.
+
+**Đạt khi:** lệch từ −60 đến 60 mẫu, EVM không kém quá 0,5 điểm % so với khi không lệch; test R9 (preamble mất ở một anten) vẫn qua.
+
+### T2. Lọc nhiễu cho ước lượng kênh
+
+**Vì sao:** mỗi hệ số kênh hiện chỉ lấy trung bình trên 2 ô DMRS. Kênh trong phòng đổi chậm theo tần số, nên lấy trung bình trên nhiều cặp ô sẽ bớt nhiễu. Đo ở SNR 25 dB:
+
+| Số cặp lấy trung bình | EVM, kênh phẳng | EVM trung vị, TDL-C 100 ns |
+|---|---|---|
+| 1 (hiện tại) | 11,0% | 17,6% |
+| 3 | 9,9% | 15,8% |
+| **5** | **9,3%** | **15,1%** |
+| 9 | 9,0% | 15,5% |
+| 15 | 8,8% | 19,5% |
+
+**Làm:** trong `uocLuongKenh.m`, phần MIMO, lấy trung bình trượt của `hCap` theo tần số **sau khi đã bỏ dốc pha**, trước khi nội suy. Chọn 5 cặp: lợi khoảng 1,4 dB và vẫn an toàn với kênh đa đường. Cửa sổ quá rộng làm hỏng kênh đa đường, như dòng cuối bảng.
+Bảng trên lấy từ bản thử nhanh (trung bình trượt sau nội suy), nên số của bản chính thức có thể khác một chút.
+
+**Đạt khi:** EVM kênh phẳng ở SNR 25 dB ≤ 9,6%. Test M5 (không nhiễu, TDL-C, sai số < 0,2%) có thể hỏng vì lọc làm mất một chút chi tiết: nếu hỏng thì báo số đo cho Nhật để cùng quyết, **không tự nới ngưỡng**. Cách tránh: thêm tham số chọn số cặp, mặc định 1.
+
+### T3. Loại slot rác
+
+**Vì sao:** nếu bản ghi có khoảng chỉ có nhiễu, `giaiDong` vẫn cắt ra slot và làm BER sai: bản ghi có một khoảng lặng ở giữa cho 6/45 slot rác. Script hiện tại đã tránh được, nhưng một bo dừng phát giữa chừng thì lại bị.
+
+**Làm:** tính đỉnh tương quan chuẩn hoá với preamble (từ 0 đến 1) và bỏ khung có đỉnh thấp. Đo được khoảng cách rất rộng:
+
+| Trường hợp | Đỉnh tương quan |
+|---|---|
+| Có khung, SNR 25 / 15 / 10 / 5 dB (nhỏ nhất trong 100 khung) | 1,00 / 0,97 / 0,90 / 0,74 |
+| Chỉ có nhiễu (lớn nhất trong 200 đoạn) | 0,018 |
+
+Ngưỡng đề xuất: 0,3. Bảng đo với kênh phẳng và không CFO; phải kiểm thêm với TDL-C và CFO 3 kHz trước khi chốt. In ra số khung đã bỏ, không bỏ âm thầm.
+
+**Đạt khi:** bản ghi 3 vòng file có khoảng lặng: không còn slot rác nào. Ở SNR 10 dB không bỏ nhầm khung nào trong 200 khung.
+
+### T4. Giải mã LDPC (làm cùng Hưng, sau cùng)
+
+**Làm:** tính độ tin cậy từng bit (LLR) thay cho quyết định cứng, rồi dùng `nrDLSCHDecoder`. Thống nhất định dạng với Hưng trước, xem việc H4.
+
+**Đạt khi:** BER sau giải mã = 0 ở mức SNR mà BER thô còn khoảng 1e-2.
+
+### Không cần làm: MMSE
+
+Ở SNR mà ZF vừa đạt EVM 15%, BER của ZF chỉ gấp tối đa 1,15 lần MMSE. Xem `testplan_buoc4d.md`.
+
+## 5. Trước khi kết luận máy thu sai
+
+Với bản ghi từ bo, xem theo thứ tự:
+1. Mẫu chạm biên ADC có dưới 0,1% không?
+2. SNR có đủ so với `cond(H)` không? Cần 22,4 dB khi `cond(H)` = 2,63; 32,9 dB khi 10.
+3. Hai file có cùng một lần ghi không?
+4. `mimo_ref.mat` có đúng bộ với file đã phát không?
+
+SNR do `doSNR` báo trên bo có thể cao hơn thật khoảng 1–2 dB (ước tính, do bộ lọc của bo).
+
+## 6. Cách làm việc
+
+1. Tạo nhánh riêng từ nhánh `Nguyen-Minh-Nhat`.
+2. Mỗi việc: viết testplan và test **trước**, chạy thấy fail, rồi mới viết code.
+3. Chạy lại toàn bộ test. Test cũ hỏng thì tìm nguyên nhân, không sửa test cho qua.
+4. Mỗi việc một commit riêng, rồi mở pull request để Nhật xem.

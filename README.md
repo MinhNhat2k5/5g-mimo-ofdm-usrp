@@ -6,7 +6,7 @@ Mục tiêu: viết bằng MATLAB một hệ thống phát/thu dữ liệu kiể
 ## Người mới: đọc theo thứ tự này
 
 1. [Giới thiệu đề tài và thuật ngữ (PDF)](01_tai-lieu/gioi-thieu/gioi-thieu-de-tai.pdf): đề tài làm gì, OFDM/MIMO/DMRS/CFO là gì.
-2. [Kế hoạch 2 tuần](01_tai-lieu/ke-hoach/ke-hoach-2-tuan.md): phân công, lịch từng ngày.
+2. [Kế hoạch chung](01_tai-lieu/ke-hoach/ke-hoach-2-tuan.md): phân công, các mốc và trạng thái.
 3. Phần việc của mình: mở thư mục tương ứng, đọc `README.md` trong đó.
 
 ## Các thư mục (đánh số theo thứ tự làm việc)
