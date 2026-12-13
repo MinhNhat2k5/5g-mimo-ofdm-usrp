@@ -52,6 +52,11 @@ p.preambleMoiAnten = false;
 % loại toàn bộ đoạn nhiễu mà không bỏ nhầm khung thật kể cả khi có đa đường.
 p.nguongPreamble = 0.15;
 
+% --- Lọc nhiễu ước lượng kênh MIMO (T2) ---
+% Số cặp ô DMRS lấy trung bình trượt theo tần số sau khi bỏ dốc pha luiFFT.
+% Mặc định 1 để mọi bước mô phỏng cũ và test M5 giữ nguyên; thu_mimo.m đặt 5 (~1.4 dB lợi SNR).
+p.soCapLoc = 1;
+
 % --- Ghi đè theo cặp tên/giá trị ---
 for k = 1:2:numel(varargin)
     ten = varargin{k};

@@ -8,9 +8,11 @@ goc = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 run(fullfile(goc, 'startup.m'));
 if ~exist('tenFile', 'var'),    tenFile = {'rx0.dat', 'rx1.dat'}; end
 if ~exist('tenRef', 'var'),     tenRef = 'mimo_ref.mat'; end
+if ~exist('soCapLoc', 'var'),   soCapLoc = 5; end
 if ~exist('thuMuc', 'var'),     thuMuc = fullfile(goc, '05_du-lieu', 'iq-tho'); end
 if ~exist('thuMucHinh', 'var'), thuMucHinh = fullfile(goc, '06_ket-qua', 'hinh'); end
 ref = load(fullfile(thuMuc, tenRef), 'p', 'bits');
+ref.p.soCapLoc = soCapLoc;
 
 % 1) Đọc hai file, kiểm mức thu của từng bo trước khi giải.
 rx0 = docFileIQ(fullfile(thuMuc, tenFile{1}));
@@ -38,6 +40,7 @@ else
 end
 
 % 2) Giải mọi slot.
+fprintf('Lọc ước lượng kênh: trung bình trượt %d cặp DMRS.\n', ref.p.soCapLoc);
 kq = giaiDong(rx, ref.p, ref.bits);
 if kq.nBoQua > 0
     fprintf('Đã bỏ qua %d đoạn không có preamble hợp lệ (khoảng lặng/nhiễu).\n', kq.nBoQua);
