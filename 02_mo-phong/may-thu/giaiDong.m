@@ -8,9 +8,10 @@ function kq = giaiDong(rx, p, bits)
 %   kq.condH: [1 x nSlot] trung vị cond(H) theo sóng mang con; gần 1 là dễ tách hai luồng
 %   kq.H    : [nRx x nLop] biên độ rms từng đường kênh của slot cuối, H(r,t): anten phát t -> thu r
 %   kq.snrdB: [nRx x nSlot] SNR đo từ ô FFT trống (xem doSNR)
+%   kq.nBoQua: số đoạn chỉ có nhiễu (không có preamble hợp lệ) đã bị loại bỏ (T3)
 % Dùng lại layKhungTuDong của bước 3: bản ghi chỉ là một "gói" rất dài.
 xGoc = reshape(qamMod(bits, p), p.nData, p.nLop);    % cột i = lớp i
-kq = struct('nLoi', [], 'evm', [], 'x', [], 'condH', [], 'H', [], 'snrdB', []);
+kq = struct('nLoi', [], 'evm', [], 'x', [], 'condH', [], 'H', [], 'snrdB', [], 'nBoQua', 0);
 % Bỏ đoạn lặng đầu bản ghi (10 ms lặng của file phát, hoặc bo ghi trước khi bên phát chạy):
 % đồng bộ trên đoạn chỉ có nhiễu sẽ cắt ra slot rác và có thể nuốt mất khung thật.
 % Khối 1000 mẫu đầu tiên có công suất >= 10% trung vị các khối là nơi tín hiệu bắt đầu.
@@ -21,7 +22,8 @@ dau = find(P >= 0.1 * median(P), 1);
 if isempty(dau), dau = 1; end
 buf = rx((dau - 1)*nK + 1 : end, :);
 while true
-    [slot, buf] = layKhungTuDong(buf, p);
+    [slot, buf, nBo] = layKhungTuDong(buf, p);
+    kq.nBoQua = kq.nBoQua + nBo;
     if isempty(slot), break; end
     Y = ofdmDemod(slot, p);
     H = uocLuongKenh(Y, p);

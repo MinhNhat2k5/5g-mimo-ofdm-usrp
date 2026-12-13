@@ -46,6 +46,12 @@ p.gPhat = 0.5;
 % anten phát 1 nên cần nghe được preamble từ anten phát 2. SISO không bị ảnh hưởng.
 p.preambleMoiAnten = false;
 
+% --- Ngưỡng phát hiện preamble (T3: loại slot rác) ---
+% Đỉnh tương quan chuẩn hoá in [0, 1]. Đo 200 khung CFO +-3 kHz: nhiễu thuần max 0.0250 (1 cột)
+% và 0.0162 (2 cột); kênh TDL-C 100 ns SNR 10 dB min 0.1951. Chọn 0.15 (gấp 6x max nhiễu) để
+% loại toàn bộ đoạn nhiễu mà không bỏ nhầm khung thật kể cả khi có đa đường.
+p.nguongPreamble = 0.15;
+
 % --- Ghi đè theo cặp tên/giá trị ---
 for k = 1:2:numel(varargin)
     ten = varargin{k};

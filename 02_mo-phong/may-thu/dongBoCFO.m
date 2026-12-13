@@ -1,7 +1,8 @@
-function [viTri, cfoHz] = dongBoCFO(rx, p)
+function [viTri, cfoHz, dinh] = dongBoCFO(rx, p)
 % dongBoCFO  Tìm khung và lệch tần số bằng phương pháp Schmidl-Cox (bước 2d).
-%   [viTri, cfoHz] = dongBoCFO(rx, p)
-%   viTri: chỉ số mẫu đầu của slot trong rx (như dongBo); cfoHz: CFO ước lượng (Hz).
+%   [viTri, cfoHz, dinh] = dongBoCFO(rx, p)
+%   viTri: chỉ số mẫu đầu của slot trong rx (như dongBo); cfoHz: CFO ước lượng (Hz);
+%   dinh : đỉnh tương quan chuẩn hoá trong [0, 1] từ dongBo sau khi bù CFO.
 % Vì sao cần: dongBo của 2c tương quan 512 mẫu với preamble; CFO làm các tích quay pha
 % và triệt tiêu nhau (đo: hỏng từ 10 kHz). Ở đây so preamble với CHÍNH NÓ trễ L mẫu:
 % CFO làm mọi tích quay cùng một góc 2*pi*f*L/fs, nên không triệt tiêu, và góc đó cho ra f.
@@ -27,5 +28,9 @@ cfoHz = angle(P(nDinh)) * p.fs / (2*pi*L);
 
 % 3) Bù CFO rồi tìm vị trí chính xác bằng tương quan với preamble đã biết (như 2c).
 %    Sau bù chỉ còn CFO dư vài chục Hz, dongBo không còn bị triệt tiêu.
-viTri = dongBo(buCFO(rx, cfoHz, p.fs), p);
+if nargout > 2
+    [viTri, dinh] = dongBo(buCFO(rx, cfoHz, p.fs), p);
+else
+    viTri = dongBo(buCFO(rx, cfoHz, p.fs), p);
+end
 end

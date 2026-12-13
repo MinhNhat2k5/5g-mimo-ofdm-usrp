@@ -17,6 +17,9 @@ fprintf('Mẫu chạm biên ADC: %.3f%%, RMS %.4f\n', 100*bh, rms(rx));
 if bh > 1e-3, warning('ADC bão hoà (%.2f%% mẫu): giảm gain RX hoặc gain TX.', 100*bh); end
 
 kq = giaiDong(rx, p, bits);
+if kq.nBoQua > 0
+    fprintf('Đã bỏ qua %d đoạn không có preamble hợp lệ (khoảng lặng/nhiễu).\n', kq.nBoQua);
+end
 if isempty(kq.nLoi)
     fprintf('Không tìm được khung nào: kiểm tra bên phát có chạy, samp_rate, tần số, gain.\n');
     return
