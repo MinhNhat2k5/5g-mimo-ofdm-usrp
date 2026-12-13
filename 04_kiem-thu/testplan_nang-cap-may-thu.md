@@ -65,9 +65,23 @@ Không thay đổi lưới 24 PRB, FFT 512, bỏ DC, DMRS symbol 3, preamble 548
 - `07_lo-trinh-5-buoc/buoc-4_usrp-cap/thu_mimo.m` (gọi `canHaiAnten`, `soCapLoc=5`, in `nBoQua`, hỗ trợ `tenRef`)
 - `07_lo-trinh-5-buoc/buoc-4_usrp-cap/thu_file.m` (in `nBoQua` nếu > 0)
 
-## Kết quả đo thật (sẽ cập nhật sau khi chạy khảo sát)
+## Kết quả đo thật (chạy `khao_sat_nang_cap_may_thu.m` ngày 13/12/2026)
 
-- Đang chờ cài đặt và chạy `khao_sat_nang_cap_may_thu.m`.
+- **T1 (SNR 25 dB, H = [1 0.5; 0.4 1], CFO 3 kHz):**
+  - Lệch −60 / −30 / −10 / 0 / +10 / +30 / +60 mẫu: trước căn EVM luồng 1 \| 2 lần lượt là `790,8% | 1548,2%`, `44,5% | 93,1%`, `14,9% | 23,2%`, `11,2% | 10,8%`, `13,7% | 20,6%`, `35,5% | 73,1%`, `504,0% | 1009,8%`.
+  - Sau `canHaiAnten`: đo đúng cả 9/9 mức lệch, EVM trở về `11,2% | 10,8%` ở mọi mức lệch (đạt ≤ 0,5 điểm % so với 0 mẫu).
+- **T2 (SNR 25 dB, 100 slot):**
+  - `soCapLoc = 1`: Phẳng TB 11,07%, TDL-C trung vị 15,90%, M5 0,0248%.
+  - `soCapLoc = 3`: Phẳng TB 9,68%, TDL-C trung vị 13,89%, M5 0,0285%.
+  - `soCapLoc = 5` (chọn): Phẳng TB **9,26%** (đạt ≤ 9,6%), TDL-C trung vị **13,48%**, M5 **0,0499%** (< 0,2%).
+  - `soCapLoc = 9`: Phẳng TB 8,94%, TDL-C trung vị 14,35%, M5 0,2369%.
+  - `soCapLoc = 15`: Phẳng TB 8,77%, TDL-C trung vị 18,84%, M5 1,2312%.
+- **T3 (200 khung/nhóm, CFO ±3 kHz):**
+  - Phẳng 25 / 15 / 10 / 5 dB: min `dinh` = 0,9965 / 0,9659 / 0,9007 / 0,7371.
+  - TDL-C 15 / 10 dB: min `dinh` = 0,2095 / 0,1779.
+  - Chỉ có nhiễu (2 cột): max `dinh` = 0,0182.
+  - Bản ghi 3 vòng xen 2 khoảng lặng 40 000 mẫu: trước T3 sinh 6/19 slot rác lỗi nặng; sau T3 còn 0/14 slot lỗi nặng (bỏ qua 8 đoạn).
+- Hình lưu tại `06_ket-qua/hinh/`: `so-do-khoi-may-thu-mimo.png`, `nangcap_t1_bu-lech-gio.png`, `nangcap_t2_loc-kenh.png`, `nangcap_t3_loai-slot-rac.png`.
 
 ## Thay đổi
 
