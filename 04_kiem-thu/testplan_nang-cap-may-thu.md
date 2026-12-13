@@ -72,3 +72,4 @@ Không thay đổi lưới 24 PRB, FFT 512, bỏ DC, DMRS symbol 3, preamble 548
 ## Thay đổi
 
 - 13/12/2026: Đo TDL-C 100 ns + CFO ±3 kHz ở SNR 10 dB cho min `dinh` = 0,1951 (nhiễu thuần max = 0,0250), nên chốt `nguongPreamble = 0.15` thay cho 0,3 (đo không đa đường trong đề xuất).
+- 13/12/2026: Sửa 3 chi tiết viết nhầm trong test mới (không nới yêu cầu): C2 dịch `nKhung - 25` làm khung sau của `rx2` trễ hơn `+25` mẫu chứ không phải `-25`; C5 tăng `nLap` từ 10 lên 12 khung để đủ 8 slot trọn vẹn sau khi cắt 30 mẫu đầu + 30 mẫu cuối; L2 nhân thêm `p.gPhat` và dốc pha `luiFFT` vì đầu vào qua `chuanHoaPhat` và `ofdmDemod`.

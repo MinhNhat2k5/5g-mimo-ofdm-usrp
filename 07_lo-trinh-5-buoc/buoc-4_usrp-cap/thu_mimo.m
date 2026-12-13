@@ -7,9 +7,10 @@
 goc = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 run(fullfile(goc, 'startup.m'));
 if ~exist('tenFile', 'var'),    tenFile = {'rx0.dat', 'rx1.dat'}; end
+if ~exist('tenRef', 'var'),     tenRef = 'mimo_ref.mat'; end
 if ~exist('thuMuc', 'var'),     thuMuc = fullfile(goc, '05_du-lieu', 'iq-tho'); end
 if ~exist('thuMucHinh', 'var'), thuMucHinh = fullfile(goc, '06_ket-qua', 'hinh'); end
-ref = load(fullfile(thuMuc, 'mimo_ref.mat'), 'p', 'bits');
+ref = load(fullfile(thuMuc, tenRef), 'p', 'bits');
 
 % 1) Đọc hai file, kiểm mức thu của từng bo trước khi giải.
 rx0 = docFileIQ(fullfile(thuMuc, tenFile{1}));
@@ -26,6 +27,14 @@ for r = 1:2
     if bh > 1e-3
         warning('thu_mimo:baoHoa', '%s: ADC bão hoà (%.2f%% mẫu), giảm mức thu.', tenFile{r}, 100*bh);
     end
+end
+
+% 1b) Căn thời gian giữa hai bo nếu bị lệch (T1).
+[rx, lechMau] = canHaiAnten(rx, ref.p);
+if lechMau ~= 0
+    fprintf('Đã bù lệch giữa hai bo: %d mẫu (%.2f us ở 100/12 MS/s)\n', lechMau, lechMau/(100e6/12)*1e6);
+else
+    fprintf('Hai bo đồng bộ (lệch 0 mẫu).\n');
 end
 
 % 2) Giải mọi slot.

@@ -144,7 +144,7 @@ nKhung = numel(taoPreamble(p)) + p.nSym*p.Nfft + sum(p.cpLen);
 dDich = nKhung - 25;
 rxLech = [rxGoc(1:end-dDich, 1), rxGoc(1+dDich:end, 2)];
 [rxCan, lechDo] = canHaiAnten(rxLech, p);
-verifyEqual(tc, lechDo, -25);
+verifyEqual(tc, lechDo, 25);
 kq = giaiDong(rxCan, p, bits);
 verifyGreaterThanOrEqual(tc, size(kq.nLoi, 2), 6);
 verifyEqual(tc, kq.nLoi, zeros(2, size(kq.nLoi, 2)));
@@ -187,7 +187,7 @@ function testThuMimoScriptLech30Mau(tc)      % C5
 rng(215);
 f = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
 thuMuc = f.Folder;
-chayPhatTmp(thuMuc, 10, 5000);
+chayPhatTmp(thuMuc, 12, 5000);
 x = [docFileIQ(fullfile(thuMuc, 'tx0.dat')), docFileIQ(fullfile(thuMuc, 'tx1.dat'))];
 rx = kenhTruyen(0.02 * x * Hchuan().', struct('fs', nrParams().fs, 'cfoHz', 3e3));
 rx0 = rx(31:end, 1);
@@ -214,9 +214,11 @@ p.soCapLoc = 5;
 G = complex(randn(2), randn(2));
 Y = ofdmDemod(khung(549:end, :) * G.', p);
 H = uocLuongKenh(Y, p);
+doc = exp(-1j*2*pi*(p.scIdx - 1)*p.luiFFT/p.Nfft);
 for r = 1:2
     for t = 1:2
-        verifyEqual(tc, H(:, :, r, t), G(r, t)/sqrt(2) * ones(p.nSC, p.nSym), 'AbsTol', 1e-10);
+        HkyVong = repmat(p.gPhat * (G(r, t)/sqrt(2)) * doc, 1, p.nSym);
+        verifyEqual(tc, H(:, :, r, t), HkyVong, 'AbsTol', 1e-10);
     end
 end
 end
