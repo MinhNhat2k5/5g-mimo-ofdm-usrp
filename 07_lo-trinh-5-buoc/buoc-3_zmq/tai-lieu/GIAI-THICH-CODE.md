@@ -47,25 +47,25 @@ CFO nhân mẫu thứ n với exp(j2πf·n/fs). Ở bước 2, mỗi lần gọi
 
 ## 5. `layKhungTuDong`: lấy khung từ dòng
 
-Đây là khối mới quan trọng nhất. Đầu vào là `buf`: các mẫu đã nhận nhưng chưa dùng.
+Đây là khối mới quan trọng nhất. Đầu vào là `buf`: các mẫu đã nhận nhưng chưa dùng, mỗi cột một anten thu. Bước 3 có 1 cột; từ bước 4c (12/12/2026) hàm nhận nhiều cột và cắt mọi cột ở cùng một vị trí.
 
 ```matlab
 nKhung = 548 + 7680;                      % preamble + slot
-if numel(buf) < 2*nKhung, return; end     % chưa đủ: chờ
-cuaSo = buf(1 : 2*nKhung - nSlot - 1);    % = nKhung + 547 mẫu
+if size(buf, 1) < 2*nKhung, return; end   % chưa đủ: chờ. Đếm hàng, vì numel đếm gấp số anten
+cuaSo = buf(1 : 2*nKhung - nSlot - 1, :); % = nKhung + 547 mẫu
 [viTri, fHat] = dongBoCFO(cuaSo, p);
 ```
 - **Vì sao cửa sổ dài nKhung + 547:** khung lặp với chu kỳ nKhung, nên trong mọi đoạn dài nKhung + 547 có **đúng một** preamble (548 mẫu) nằm trọn. Cửa sổ dài hơn có thể chứa hai preamble giống hệt, `dongBoCFO` chọn bất kỳ cái nào và có khi bỏ qua một khung (lỗi tìm ra nhờ test Z4, ghi ở testplan).
 - **Vì sao đợi buf đủ 2 khung:** preamble bắt đầu muộn nhất ở mẫu nKhung, slot của nó kết thúc muộn nhất ở mẫu 2·nKhung − 1. Có đủ 2 khung thì slot chắc chắn đã về.
 
 ```matlab
-doan = buCFO(buf(1 : viTri + nSlot - 1), fHat, p.fs);
-slot = doan(viTri : end);
-conLai = buf(viTri + nSlot : end);
+doan = buCFO(buf(1 : viTri + nSlot - 1, :), fHat, p.fs);
+slot = doan(viTri : end, :);
+conLai = buf(viTri + nSlot : end, :);
 ```
 - Bù CFO từ đầu buf tới hết slot, cắt slot 7680 mẫu.
 - `conLai`: bỏ mọi mẫu tới hết slot vừa lấy; phần sau là đầu khung kế tiếp, giữ cho lần gọi sau.
-- Nhánh "slot chưa đủ" (`viTri + nSlot - 1 > numel(buf)`) chỉ xảy ra khi đồng bộ bắt nhầm (nhiễu lớn); khi đó giữ từ đầu preamble lại và chờ.
+- Nhánh "slot chưa đủ" (`viTri + nSlot - 1 > size(buf, 1)`) chỉ xảy ra khi đồng bộ bắt nhầm (nhiễu lớn); khi đó giữ từ đầu preamble lại và chờ.
 
 ## 6. `startup.m`
 

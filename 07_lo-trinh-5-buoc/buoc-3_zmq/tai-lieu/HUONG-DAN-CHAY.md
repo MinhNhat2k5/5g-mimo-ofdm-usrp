@@ -59,7 +59,7 @@ run('07_lo-trinh-5-buoc/buoc-3_zmq/thu_zmq.m')       % dừng sau 30 slot
 ```
 Đổi tham số bằng cách đặt biến trước khi `run`, ví dụ `snrdB = 10; cfoHz = -12e3; run(...)`.
 
-Test: `runtests('04_kiem-thu')`, 81 test.
+Test: `runtests('04_kiem-thu')`. Lúc xong bước 3 có 81 test; từ bước 4d là 126 test.
 
 ## 5. Kết quả đúng phải thấy
 

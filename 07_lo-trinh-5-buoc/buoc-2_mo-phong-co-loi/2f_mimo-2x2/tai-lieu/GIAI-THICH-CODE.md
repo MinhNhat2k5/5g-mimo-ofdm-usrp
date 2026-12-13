@@ -34,11 +34,17 @@ Mỗi anten là một máy phát OFDM riêng, nên gọi lại chính hàm cho t
 
 ### 2.4. `taoKhung` (mới)
 ```matlab
-tx = [pre, zeros(numel(pre), nLop-1);
+if p.preambleMoiAnten                                  % bước 4b, hai bo thật
+    dauKhung = repmat(pre, 1, nLop) / sqrt(nLop);
+else                                                   % mặc định, bước 2f
+    dauKhung = [pre, zeros(numel(pre), nLop-1)];
+end
+tx = [dauKhung;
       ofdmMod(grid, p) / sqrt(nLop)];
 ```
 - **Chia √nLop:** mỗi anten công suất 1/2, tổng bằng SISO. So BER SISO – MIMO là so cùng tổng công suất phát.
-- **Preamble chỉ ở anten 1:** `dongBoCFO` không phải sửa. Xem bài tự thử 2: phát cả hai anten thực ra còn tốt hơn.
+- **Preamble chỉ ở anten 1** (mặc định, `p.preambleMoiAnten = false`; mọi kết quả 2f dùng cách này): `dongBoCFO` không phải sửa. Xem bài tự thử 2: phát cả hai anten thực ra còn tốt hơn.
+- **Preamble ở mọi anten** (`p.preambleMoiAnten = true`, thêm 12/12/2026): dùng cho hai bo thật, vì anten thu 2 có thể ở xa anten phát 1. Xem [tài liệu bước 4](../../../buoc-4_usrp-cap/tai-lieu/GIAI-THICH-CODE.md).
 - nLop = 1: `zeros(548, 0)` là mảng rỗng, kết quả đúng bằng `[pre; ofdmMod]` như 2c–2e.
 
 Sau đó `chuanHoaPhat` nhân cả khung với g = 0.5 như 2e.

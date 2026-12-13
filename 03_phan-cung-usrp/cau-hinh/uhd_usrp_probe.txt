@@ -1,0 +1,42 @@
+# uhd_usrp_probe --args addr=192.168.10.2   (Nhat chay tren Ubuntu, 10/12/2026, UHD 4.8.0)
+# Da bo cac dong WARNING lap lai ve buffer UDP (212992 byte, UHD muon rmem 50 MB / wmem 2.5 MB)
+# va canh bao "Unable to set the thread priority" (pthread_setschedparam).
+[INFO] [UHD] linux; GNU C++ version 13.3.0; Boost_108600; UHD_4.8.0.HEAD-release
+[INFO] [USRP2] Opening a USRP2/N-Series device...
+[INFO] [USRP2] Current recv frame size: 1472 bytes
+[INFO] [USRP2] Current send frame size: 1472 bytes
+  _____________________________________________________
+ /
+|       Device: USRP2 / N-Series Device
+|     _____________________________________________________
+|    /
+|   |       Mboard: N210r4
+|   |   hardware: 2577
+|   |   mac-addr: 00:80:2f:32:29:fa
+|   |   ip-addr: 192.168.10.2
+|   |   subnet: 255.255.255.255
+|   |   gateway: 255.255.255.255
+|   |   gpsdo: none
+|   |   serial: 320AFE1
+|   |   FW Version: 12.4
+|   |   FPGA Version: 11.1
+|   |
+|   |   Time sources:  none, external, _external_, mimo
+|   |   Clock sources: internal, external, mimo
+|   |   Sensors: mimo_locked, ref_locked
+|   |       RX DSP: 0   Freq range: -50.000 to 50.000 MHz
+|   |       RX DSP: 1   Freq range: -50.000 to 50.000 MHz
+|   |       RX Dboard: A   ID: Basic RX (0x0001)   Serial: 3205138
+|   |           RX Frontend AB: BasicRX (AB), Antennas: (none), Freq -250..250 MHz, Gain: None, BW 500 MHz, IQ, LO offset: No
+|   |           RX Frontend BA: BasicRX (BA), Antennas: (none), Freq -250..250 MHz, Gain: None, BW 500 MHz, QI, LO offset: No
+|   |           RX Frontend A : BasicRX (A),  Antennas: (none), Freq -250..250 MHz, Gain: None, BW 250 MHz, I,  LO offset: No
+|   |           RX Frontend B : BasicRX (B),  Antennas: (none), Freq -250..250 MHz, Gain: None, BW 250 MHz, Q,  LO offset: No
+|   |           RX Codec A: ads62p44, Gain digital 0.0..6.0 step 0.5 dB, Gain fine 0.0..0.5 step 0.1 dB
+|   |       TX DSP: 0   Freq range: -200.000 to 200.000 MHz
+|   |       TX Dboard: A   ID: Basic TX (0x0000)   Serial: 3205142
+|   |           TX Frontend AB: BasicTX (AB), Antennas: (none), Freq -250..250 MHz, Gain: None, BW 500 MHz, IQ, LO offset: No
+|   |           TX Frontend BA: BasicTX (BA), Antennas: (none), Freq -250..250 MHz, Gain: None, BW 500 MHz, QI, LO offset: No
+|   |           TX Frontend A : BasicTX (A),  Antennas: (none), Freq -250..250 MHz, Gain: None, BW 250 MHz, I,  LO offset: No
+|   |           TX Frontend B : BasicTX (B),  Antennas: (none), Freq -250..250 MHz, Gain: None, BW 250 MHz, Q,  LO offset: No
+|   |           TX Codec A: ad9777, Gain Elements: None
+# (Ban goc dang cay; o day rut gon moi frontend mot dong, giu nguyen moi gia tri.)
