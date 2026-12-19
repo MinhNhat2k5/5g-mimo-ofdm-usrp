@@ -1,93 +1,73 @@
-# Kế hoạch 2 tuần: MIMO-OFDM 5G NR trên USRP
+# Kế hoạch chung: MIMO-OFDM 5G NR trên hai bo USRP N210
 
-Thời gian: 03/12/2026 – 16/12/2026 (14 ngày). Nhóm 4 người.
-Phần cứng: **1 bo USRP N210** (1 kênh TX + 1 kênh RX, phát và thu cùng lúc được).
+Cập nhật 12/12/2026. **Không đặt hạn theo ngày:** làm theo mốc, xong mốc trước mới sang mốc sau.
+Bản đầu (lịch 14 ngày, một bo, MIMO "ảo") xem bằng `git show 1823924:01_tai-lieu/ke-hoach/ke-hoach-2-tuan.md`. Tên file giữ nguyên để các link cũ không hỏng.
+
+Phần cứng: **hai bo N210** card Basic TX/RX, nối nhau bằng cáp MIMO, bốn anten VERT400.
+
 Kết quả cuối:
-- SISO-OFDM khung 5G NR chạy thật trên N210 (loopback dây, rồi qua anten): chòm sao, BER/EVM.
-- 2x2 MIMO-OFDM: mô phỏng đầy đủ + MIMO "ảo" dùng kênh đo thật từ N210 (xem mục 3, ngày 8–10).
-- Báo cáo nêu rõ giới hạn: 1 bo không phát 2 luồng đồng thời được.
+- **MIMO 2x2 thật:** hai bo phát hai luồng khác nhau cùng lúc, qua anten ở 144 MHz, EVM < 15% ở cả hai luồng.
+- SISO qua anten trên từng bo, làm bước kiểm đường truyền.
+- Đối chiếu số đo với mô phỏng ở cùng SNR và `cond(H)`.
 
-## 0. Việc phải chốt ngay (ngày 1)
+Chi tiết phần bo: [KE-HOACH-MIMO-2BO.md](KE-HOACH-MIMO-2BO.md). Lệnh chạy: [HUONG-DAN-CHAY.md](../../07_lo-trinh-5-buoc/buoc-4_usrp-cap/tai-lieu/HUONG-DAN-CHAY.md).
 
-- **Bo: USRP N210** (mỗi bo 1 kênh TX + 1 kênh RX, master clock 100 MHz, GigE).
-  - Cổng phát: `TX/RX`; cổng thu: `RX2`. Loopback: `TX/RX` → attenuator 30 dB → `RX2`.
-  - TX và RX cùng bo dùng chung clock: không có lệch tần số giữa phát/thu khi loopback, CFO ≈ 0. Muốn kiểm thử khối bù CFO thì cộng CFO giả trong MATLAB.
-  - Hỏi lab mượn thêm 1 bo N210 nếu được: có 2 bo thì phát/thu tách rời, CFO thật, sát thực tế hơn.
-  - Xem daughterboard (WBX/SBX/CBX...) để chọn tần số sóng mang.
-- Kiểm tra MATLAB: `ver` phải có Communications Toolbox và Support Package for USRP Radio. 5G Toolbox là tuỳ chọn.
-- Thử kết nối: `findsdru` phải thấy bo (N2xx mặc định IP `192.168.10.2`, đặt card mạng PC `192.168.10.1`).
-- Có cáp SMA + **attenuator 30 dB** để loopback có dây. Không nối TX thẳng vào RX khi chưa có suy hao: có thể hỏng đầu thu.
-
-## 1. Tham số hệ thống (chốt ngày 1, ghi vào `02_mo-phong/tham-so/nrParams.m`)
+## 1. Tham số hệ thống (`02_mo-phong/tham-so/nrParams.m`)
 
 | Tham số | Giá trị | Lý do |
 |---|---|---|
-| Numerology μ | 0 (Δf = 15 kHz) | Sample rate thấp, N2xx qua GigE chạy ổn |
+| Numerology μ | 0 (Δf = 15 kHz) | Tốc độ mẫu thấp, N210 qua Gigabit chạy được |
 | NFFT | 512 | |
-| Sample rate | 7.68 MS/s (chuẩn) | = 512 × 15 kHz; N210 không đặt được đúng giá trị này, xem mục 1b |
-| Số subcarrier dùng | 24 PRB × 12 = 288 | ~4.3 MHz băng thông |
+| Số sóng mang con dùng | 24 PRB × 12 = 288, bỏ ô DC | Khoảng 4,3 MHz ở tốc độ thiết kế |
 | CP | Normal CP, 14 symbol/slot | Đúng chuẩn NR |
-| Điều chế | QPSK, rồi 16QAM | |
-| Pilot | DMRS kiểu NR (type 1, comb-2), 2 port trực giao cho 2 layer | Ước lượng kênh MIMO |
-| Đồng bộ | Preamble (PSS-like, chuỗi Zadoff-Chu) đầu frame | Tìm điểm bắt đầu + CFO |
-| Tần số sóng mang | 915 MHz hoặc 2.45 GHz (theo daughterboard, theo phòng lab) | |
+| Điều chế | QPSK trước, rồi 16QAM | |
+| Pilot | DMRS type 1, 2 cổng trực giao cho 2 luồng | Ước lượng kênh MIMO |
+| Đồng bộ | Preamble Zadoff-Chu đầu khung, ở cả hai anten | Tìm khung và đo CFO |
+| Tốc độ mẫu | Thiết kế 7,68 MS/s; trên bo 100e6/12 ≈ 8,33 MS/s | Xem mục 1b |
+| Tần số | Phát 144 MHz, bên thu đặt 44 MHz | Card Basic chỉ chạy tần số thấp; ADC 100 MS/s gập 144 MHz về 44 MHz |
 
-**1b. Sample rate trên N210:** master clock 100 MHz, sample rate = 100e6 / số nguyên. 7.68 MS/s không chia hết. Chọn một trong hai:
-- Giữ NFFT=512, đặt fs = 100e6/16 = 6.25 MS/s, Δf thực = 12.2 kHz (lệch chuẩn, ghi rõ trong báo cáo); hoặc
-- Resample 7.68 ↔ 6.25 MS/s trong MATLAB (`resample`), giữ đúng chuẩn. Đề xuất: cách 1 cho nhanh, cách 2 nếu thừa thời gian.
+**1b. Tốc độ mẫu trên N210:** bo chỉ chạy 100 MHz chia số nguyên, nên không đặt đúng 7,68 MS/s được. Có hai cách xử lý:
+1. Giữ nguyên mẫu, chạy ở tốc độ gần nhất; khoảng cách sóng mang con lệch chuẩn. **Đã chọn cách này**, với 100e6/12: Δf thực khoảng 16,28 kHz, phải ghi trong báo cáo.
+2. Resample trong MATLAB để giữ đúng 15 kHz. Không dùng.
 
 ## 2. Phân công
 
-| Người | Phụ trách chính | Thư mục |
+| Người | Phụ trách | Tài liệu |
 |---|---|---|
-| A | Máy phát: bit → QAM → layer mapping → resource grid → OFDM + CP, chèn DMRS, preamble | `02_mo-phong/may-phat/` |
-| B | Đồng bộ: dò preamble, ước lượng/bù CFO, cắt khung | `02_mo-phong/may-thu/` |
-| C | Ước lượng kênh DMRS, cân bằng ZF/MMSE 2x2, giải điều chế, BER/EVM; mô hình kênh | `02_mo-phong/may-thu/`, `02_mo-phong/kenh-truyen/` |
-| D | USRP: cài đặt, loopback, script phát/thu, thu IQ; trưởng nhóm báo cáo | `03_phan-cung-usrp/`, `01_tai-lieu/bao-cao/` |
+| **Nhật** | Phần cứng: hai bo, GNU Radio, đo đạc. Chuỗi phát và thu gốc mà cả nhóm đang dùng | [KE-HOACH-MIMO-2BO.md](KE-HOACH-MIMO-2BO.md), [ke-hoach-cua-nhat.md](ke-hoach-cua-nhat.md) |
+| **Hưng** | Nâng cấp máy phát | [de-xuat-nang-cap-may-phat.md](de-xuat-nang-cap-may-phat.md) |
+| **Thành** | Nâng cấp máy thu | [de-xuat-nang-cap-may-thu.md](de-xuat-nang-cap-may-thu.md) |
+| Người thứ tư | **Chưa ghi phân công.** Nhóm chốt; phần còn trống là báo cáo và slide | `01_tai-lieu/bao-cao/` |
 
-Mỗi người viết test cho phần của mình trong `04_kiem-thu/` **trước** khi viết code (`runtests('04_kiem-thu')`).
-Mỗi tính năng làm trên nhánh riêng, mở Pull Request, một người khác review rồi mới merge vào `main`.
+## 3. Các mốc
 
-## 3. Lịch theo ngày
-
-### Tuần 1: mô phỏng chạy hết chuỗi
-
-| Ngày | Mục tiêu | Ai | Xong khi |
+| Mốc | Nội dung | Xong khi | Trạng thái |
 |---|---|---|---|
-| 1 (03/12) | Chốt bo, tham số, phân công. D cài support package, `findsdru` thấy bo | Cả nhóm | `nrParams.m` có trên `main`; ảnh chụp `findsdru` |
-| 2 (04/12) | A: QAM + OFDM SISO. C: kênh AWGN. D: phát sine 100 kHz, thu lại, thấy phổ | A, C, D | Test OFDM mod→demod không nhiễu cho BER = 0 |
-| 3 (05/12) | SISO end-to-end qua AWGN, vẽ BER theo SNR, so lý thuyết | A, C | Đường BER QPSK sát lý thuyết (sai < 1 dB) |
-| 4 (06/12) | B: preamble Zadoff-Chu, dò thời gian, bù CFO. D: loopback có dây, phát/thu 1 khung OFDM SISO | B, D | Mô phỏng: khử được CFO ±5 kHz. Bo: lưu được IQ vào `05_du-lieu/iq-tho/` |
-| 5 (07/12) | **Mốc 1:** xử lý offline IQ thu từ bo (SISO), ra chòm sao QPSK | B, C, D | Chòm sao QPSK rõ 4 cụm từ dữ liệu thật |
-| 6 (08/12) | A: 2 layer, DMRS 2 port. C: kênh Rayleigh 2x2 / TDL | A, C | Grid 2 anten đúng vị trí DMRS (test so với bảng) |
-| 7 (09/12) | C: ước lượng kênh + ZF/MMSE 2x2. **Mốc 2:** MIMO 2x2 mô phỏng, BER theo SNR | C, A | BER MMSE ≤ ZF; có hình trong `06_ket-qua/hinh/` |
+| M1 | Mô phỏng SISO và MIMO 2x2 có lỗi giống bo (bước 1, 2) | BER sát lý thuyết; tách được hai luồng | **Xong** |
+| M2 | "Bo ảo" qua ZeroMQ (bước 3) | Giải đúng khung trong dòng mẫu liên tục | **Xong** |
+| M3 | Phần mềm MIMO cho hai bo (bước 4) | Test qua; chạy thử bằng bo giả trên Ubuntu, BER = 0 | Test MATLAB qua. **Chưa chạy trên Ubuntu** |
+| M4 | Kiểm từng bo: sóng sin qua cáp, đồng bộ hai bo, sóng sin qua anten | Thấy vạch; bo 2 khoá nhịp; vạch cao hơn nền ≥ 20 dB | Chưa làm |
+| M5 | SISO qua anten, từng bo | EVM < 15% | Chưa làm |
+| M6 | **MIMO 2x2 thật qua anten** | EVM < 15% ở cả hai luồng | Chưa làm |
+| M7 | Đo nhiều khoảng cách và cách đặt anten, thử 16QAM, đối chiếu mô phỏng | Bảng và hình cho báo cáo | Chưa làm |
+| M8 | Báo cáo, slide, demo | Cả nhóm duyệt; demo chạy 3 lần liên tiếp không lỗi | Chưa làm |
 
-### Tuần 2: chạy trên bo thật
-
-| Ngày | Mục tiêu | Ai | Xong khi |
-|---|---|---|---|
-| 8 (10/12) | SISO qua anten (TX/RX và RX2 mỗi cổng 1 anten, cách nhau ≥ 1 m); sửa ngưỡng dò preamble, DC offset, IQ imbalance | B, D | EVM < 15% với QPSK qua anten |
-| 9 (11/12) | MIMO "ảo" bước 1: đo 4 kênh h11, h12, h21, h22 bằng cách đặt anten ở 2 vị trí phát × 2 vị trí thu (cách nhau ≥ λ/2), mỗi cấu hình phát khung DMRS, lưu IQ | D, C | 4 file IQ + 4 ước lượng kênh theo subcarrier |
-| 10 (12/12) | MIMO "ảo" bước 2: ghép H 2x2 thật từ 4 lần đo, chạy chuỗi 2x2 (tx → H đo + nhiễu → ZF/MMSE) | C, A | Chòm sao 2 layer tách được dùng kênh thật; so sánh với Rayleigh mô phỏng |
-| 11 (13/12) | **Mốc 3:** thử 16QAM trên bo thật; đo BER/EVM theo gain TX | Cả nhóm | Bảng BER/EVM SISO thật, lưu IQ |
-| 12 (14/12) | Đo đủ số liệu: nhiều vị trí, so ZF/MMSE, so mô phỏng | C, D | Bảng kết quả + hình |
-| 13 (15/12) | Viết báo cáo + slide; script demo chạy 1 lệnh | D (chính), cả nhóm | `03_phan-cung-usrp/run_demo.m` chạy được; bản nháp báo cáo |
-| 14 (16/12) | Dự phòng + tổng duyệt demo | Cả nhóm | Demo chạy 3 lần liên tiếp không lỗi |
+**Làm song song được:** việc của Hưng và Thành, và phần mô phỏng của báo cáo (M1, M2 đã có số liệu và hình). Không việc nào phải chờ M4.
 
 ## 4. Rủi ro và phương án dự phòng
 
 | Rủi ro | Dấu hiệu | Dự phòng |
 |---|---|---|
-| Giảng viên yêu cầu MIMO phát đồng thời thật | Khi duyệt đề cương | Mượn thêm bo (cần 4 N210 + 2 cáp MIMO) hoặc 1 bo B210 (2x2 trên một bo) |
-| Rò TX sang RX trên cùng bo | RX thấy tín hiệu khi đã rút cáp | Giảm gain TX, tăng khoảng cách anten |
-| Mất mẫu (overflow `O`/underflow `U`) | Cảnh báo trong MATLAB | Giảm sample rate; chạy thu ra file rồi xử lý offline thay vì thời gian thực |
-| Không dò được preamble | Đỉnh tương quan thấp | Tăng gain TX, tăng độ dài preamble, kiểm tra attenuator |
-| CFO lớn | Chòm sao xoay | Bù CFO thô bằng preamble + tinh bằng CP/DMRS |
-| Trễ tiến độ | Mốc 1 hoặc 2 trễ quá 1 ngày | Bỏ 16QAM và kênh TDL; giữ QPSK + AWGN/Rayleigh |
+| Tín hiệu yếu, card Basic không có khuếch đại | SNR thấp dù anten gần | Tăng biên độ, đặt anten gần hơn, việc H1 của Hưng, thêm LNA |
+| Hai luồng khó tách | `cond(H)` lớn | Giãn anten, đổi vị trí hoặc hướng phân cực |
+| Hai bo không đồng bộ | Bo 2 không khoá nhịp, hai file thu lệch quá 3 mẫu | Kiểm cáp MIMO; nguồn 10 MHz + PPS chung; việc T1 của Thành |
+| Mất mẫu | Terminal in `O`, `U`, `D` | Tăng bộ đệm mạng, ghi file ngắn |
+| MIMO đồng thời không đạt | M6 không đạt sau các cách trên | MIMO 2x2 ảo (phát lần lượt rồi cộng), ghi rõ trong báo cáo |
 
 ## 5. Quy tắc làm việc nhóm
 
-- Họp 15 phút mỗi tối: hôm nay xong gì, mai làm gì, vướng gì.
-- Không push thẳng `main`; mọi thay đổi qua Pull Request.
-- Không commit IQ lớn (`05_du-lieu/iq-tho/` đã nằm trong `.gitignore`); chia sẻ qua Drive.
-- Hàm nhận và trả tham số qua struct `p` từ `nrParams.m`, không hard-code số.
+- Viết test trước khi viết code. Chạy `runtests('04_kiem-thu')` trước khi mở Pull Request.
+- Không push thẳng `main`; mỗi việc một nhánh, một Pull Request, một người khác review.
+- Không commit file thu lớn (`rx*.dat`, đã bị `.gitignore` chặn); chia sẻ qua Drive.
+- Tham số lấy từ struct `p` của `nrParams.m`, không gõ số trực tiếp.
+- Họp ngắn khi xong một mốc hoặc khi có người bị vướng.
