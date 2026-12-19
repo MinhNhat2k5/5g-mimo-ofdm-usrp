@@ -3,9 +3,9 @@
 Căn cứ: [de-xuat-nang-cap-may-phat.md](../01_tai-lieu/ke-hoach/de-xuat-nang-cap-may-phat.md), [HANDOFF-MIMO.md](../01_tai-lieu/ke-hoach/HANDOFF-MIMO.md).
 Hệ: hai bo N210 phát hai luồng cùng lúc ở 144 MHz, 100e6/12 MS/s, mỗi bo một file (`tx0.dat`, `tx1.dat`).
 
-Trạng thái (19/12/2026): **code và test đã viết, CHƯA chạy trong MATLAB** (máy viết code không có MATLAB).
-Số liệu ở mục "Mô phỏng nhanh" lấy từ một mô phỏng độc lập viết bằng C# (xem cuối file), không phải từ MATLAB.
-Phải chạy `startup; runtests('04_kiem-thu')` trên máy có MATLAB R2025a + 5G Toolbox rồi ghi kết quả vào mục "Thay đổi".
+Trạng thái (19/12/2026): **đã chạy trong MATLAB R2025a**: 14/14 test P1–P14 qua; toàn bộ thư mục 160/161 (test hỏng duy nhất là `test_zmq/testZMQThat`, lỗi `MATLAB:Python:PythonUnavailable` vì máy chạy không có Python, không liên quan máy phát).
+Số liệu chính thức ở mục "Kết quả khảo sát (MATLAB)". Mục "Mô phỏng nhanh" là bản C# dùng lúc chưa có MATLAB, giữ lại để đối chiếu.
+Chạy lại: `startup; runtests('04_kiem-thu')` và `run('07_lo-trinh-5-buoc/buoc-4_usrp-cap/khao_sat_nang_cap_may_phat.m')`.
 
 ## Yêu cầu
 
@@ -33,7 +33,7 @@ Giữ nguyên mọi mục ở bảng "Không được tự đổi" của đề x
 - `maHoaLDPC(p, tocDo, seed)`: khối truyền tải ngẫu nhiên, cỡ theo `nrTBS` (QPSK, 2 lớp, 24 PRB, 156 ô/PRB), mã bằng `nrDLSCH` ra đúng `nData·nLop·log2(M)` bit; một từ mã cho hai lớp, một khối mỗi slot.
 - `ghi_tx_mimo.m`: `maKenh = true` (tốc độ `tocDoMa`, mặc định 0,5). `bits` trong `mimo_ref.mat` là bit **đã mã**, nên `thu_mimo.m` vẫn in BER thô như cũ; thêm biến `ldpc` (tocDo, tbs, tb, dieuChe, nLop, rv). Bộ không mã không có biến `ldpc`.
 - `giaiDong` thêm trường `kq.xSlot` [nData x nLop x nSlot] (đề xuất máy thu cho phép thêm trường).
-- `giaiMaLDPC(x, p, ldpc)`: LLR bằng `qamdemod` (cùng ánh xạ Gray với `qamMod`), nhiễu ước lượng từng lớp theo quyết định cứng, giải bằng `nrDLSCHDecoder`. Đây là bản tham chiếu để Thành làm T4; **tốc độ mã 0,5 là đề xuất, cần Thành đồng ý**.
+- `giaiMaLDPC(x, p, ldpc)`: LLR bằng `qamdemod` (cùng ánh xạ Gray với `qamMod`), nhiễu ước lượng **theo từng sóng mang con**, từng lớp (quyết định cứng trên 13 symbol, trung bình trượt 5 sóng mang con), giải bằng `nrDLSCHDecoder`. Đây là bản tham chiếu để Thành làm T4; **tốc độ mã 0,5 là đề xuất, cần Thành đồng ý**.
 - `thu_mimo.m`: nếu tham chiếu có `ldpc` thì giải mã từng slot, in số slot sai CRC và BER sau giải mã; thêm `kq.loiKhoi`, `kq.nLoiTin`.
 - Đạt khi: BER sau giải mã = 0 ở SNR mà BER thô còn khoảng 1e-2.
 
@@ -58,6 +58,41 @@ Giữ nguyên mọi mục ở bảng "Không được tự đổi" của đề x
 | — | — | Toàn bộ test cũ vẫn qua (126 + test của Thành) | Không phá bước cũ |
 
 Test cũ bị ảnh hưởng vì mặc định của script đổi sang g = 0,707: `test_phat_mimo` T7–T9, T12 và `test_thu_mimo` R13–R15, `test_nang_cap_may_thu` C5 chạy `ghi_tx_mimo.m`. Đã đọc lại từng test: chúng tự đọc `p.gPhat` từ `mimo_ref.mat` hoặc chỉ kiểm BER, nên không cần sửa. Nếu test nào hỏng, báo lại, không sửa test cho qua.
+
+## Kết quả khảo sát (MATLAB, `khao_sat_nang_cap_may_phat.m`)
+
+### H1, H2
+
+Mô hình như bảng H1 của đề xuất: 60 khung QPSK, H = [1 .5; .4 1], máy thu của Nhật (ước lượng kênh từ DMRS, ZF), nhiễu cố định ứng với SNR 25 dB khi g = 0,5. Hình: `06_ket-qua/hinh/nangcap_h1h2_evm.png`.
+
+| Cấu hình | DAC cắt | EVM chỉ do cắt | EVM có nhiễu |
+|---|---|---|---|
+| g 0,5 (cũ) | 0,0000% | 0,00% | 11,08% |
+| **g 0,707 (H1, mặc định mới)** | 0,0135% | 0,30% | **7,83%** |
+| g 0,85 | 0,1396% | 1,15% | 6,60% |
+| g 1,0 | 0,6593% | 2,86% | 6,21% |
+| g 0,85 + PAPR 1 lần | 0,0566% | 1,81% | 6,74% |
+| **g 0,85 + PAPR 2 lần (H2)** | **0,0098%** | 2,18% | **6,85%** |
+| g 0,85 + PAPR 3 lần | 0,0001% | 2,42% | 6,93% |
+| g 0,85 + PAPR 2 lần, ngưỡng 0,90 | 0,0004% | 2,90% | 7,10% |
+| g 1,0 + PAPR 3 lần | 0,0041% | 5,40% | 7,70% |
+
+- H1 khớp bảng của đề xuất (7,8%) và **đạt**: RMS +3,0 dB (P1), cắt 0,0135%.
+- H2 **đạt tiêu chí**: 6,85% < 7,83%, cắt 0,0098% < 0,1%. Lợi khoảng 1,2 dB so với H1. PAPR 1 lần tốt hơn một chút (6,74%, cắt 0,057%) nhưng sát ngưỡng hơn; chọn 2 lần cho có dư.
+- g 0,85 không giảm PAPR cho EVM thấp nhất (6,60%) nhưng cắt 0,14%, vượt ngưỡng 0,1% của nhóm, và phổ tràn ra ngoài băng nhiều hơn (P6).
+- Bật H2 (gPhat 0,85) vẫn là việc cả nhóm quyết, theo đề xuất.
+
+### H4
+
+LDPC tốc độ 0,5, 7424 bit thông tin / slot (14 976 bit kênh), QPSK, H = [1 .5; .4 1], CFO 3 kHz, 19 slot mỗi điểm. Hình: `06_ket-qua/hinh/nangcap_h4_ldpc.png`.
+
+| SNR (dB) | 4 | 6 | 8 | 10 | 12 | 14 | 16 |
+|---|---|---|---|---|---|---|---|
+| BER thô | 2,7e-1 | 1,7e-1 | 1,0e-1 | 5,5e-2 | 2,3e-2 | 5,8e-3 | 8,6e-4 |
+| BER sau LDPC | 2,9e-1 | 1,9e-1 | 4,3e-5 | **0** | 0 | 0 | 0 |
+| Slot sai CRC | 19 | 19 | 2 | 0 | 0 | 0 | 0 |
+
+H4 **đạt**: BER sau giải mã = 0 khi BER thô còn tới 5,5e-2 (tiêu chí là khoảng 1e-2).
 
 ## Mô phỏng nhanh (C#, không phải MATLAB)
 
@@ -84,3 +119,7 @@ Mô hình: kênh phẳng H = [1 .5; .4 1], biết trước kênh (không ước 
 ## Thay đổi
 
 - 19/12/2026: viết yêu cầu, test P1–P14 và code H1–H4. Chưa chạy trong MATLAB.
+- 19/12/2026: chạy MATLAB lần đầu: 12/14 qua. Hai lỗi:
+  - P8 hỏng vì **test thiết kế sai**: file chỉ có 3 khung mà `quaKenh` cắt ngẫu nhiên tới 4000 mẫu đầu, chỉ còn 1 slot (test đòi ≥ 2). Sửa test: không cắt đầu bản ghi. Yêu cầu của P8 giữ nguyên.
+  - P12 hỏng vì **lỗi code** trong `giaiMaLDPC`: 1/9 slot sai CRC ở SNR 12 dB (BER thô 2,1%). Slot đó EVM 71–83% do vài ô bị ZF khuếch đại nhiễu rất lớn; dùng một mức nhiễu cho cả lớp thì các ô đó cho LLR lớn mà sai dấu. Sửa: ước lượng nhiễu theo từng sóng mang con. Sau khi sửa slot đó giải đúng; không sửa test.
+  - Chạy lại: 14/14 qua, toàn bộ 160/161 (chỉ `testZMQThat` thiếu Python).

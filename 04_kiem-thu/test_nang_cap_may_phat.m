@@ -173,7 +173,9 @@ r = load(fullfile(thuMuc, 'mimo_ref.mat'));
 verifyEqual(tc, [r.p.gPhat r.p.soLanPAPR], [0.85 2]);
 khung = chuanHoaPhat(taoKhung(giamPAPR(chenDMRS(qamMod(r.bits, r.p), r.p), r.p), r.p), r.p);
 verifyEqual(tc, x, taoDongPhat(khung, r.nLap, r.nLang), 'AbsTol', 1e-6);   % dựng lại được từ ref
-kq = giaiDong(quaKenh(x, r.p, 0), r.p, r.bits);
+% Không cắt đầu bản ghi như quaKenh: file chỉ có 3 khung, cắt tới 4000 mẫu thì chỉ còn 1 slot để giải.
+rx = kenhTruyen(x * Hchuan().', struct('fs', r.p.fs, 'cfoHz', 3e3));
+kq = giaiDong(rx, r.p, r.bits);
 verifyGreaterThanOrEqual(tc, size(kq.nLoi, 2), 2);
 verifyEqual(tc, kq.nLoi, zeros(size(kq.nLoi)));
 end
