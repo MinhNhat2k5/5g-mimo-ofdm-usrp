@@ -11,7 +11,7 @@ if ~exist('tenRef', 'var'),     tenRef = 'mimo_ref.mat'; end
 if ~exist('soCapLoc', 'var'),   soCapLoc = 5; end
 if ~exist('thuMuc', 'var'),     thuMuc = fullfile(goc, '05_du-lieu', 'iq-tho'); end
 if ~exist('thuMucHinh', 'var'), thuMucHinh = fullfile(goc, '06_ket-qua', 'hinh'); end
-ref = load(fullfile(thuMuc, tenRef), 'p', 'bits');
+ref = load(fullfile(thuMuc, tenRef));                     % p, bits; thêm ldpc nếu phát có mã kênh (H4)
 ref.p.soCapLoc = soCapLoc;
 
 % 1) Đọc hai file, kiểm mức thu của từng bo trước khi giải.
@@ -57,6 +57,19 @@ end
 for t = 1:2
     fprintf('Luồng %d: BER %.2e, EVM trung bình %.1f%% (đạt khi < 15%%)\n', ...
         t, mean(kq.nLoi(t, :)) / nBit, 100*mean(kq.evm(t, :)));
+end
+
+% 2b) H4: bộ phát có mã LDPC thì giải mã từng slot, so với bit thông tin gốc.
+if isfield(ref, 'ldpc')
+    nSlot = size(kq.xSlot, 3);
+    kq.loiKhoi = false(1, nSlot);  kq.nLoiTin = zeros(1, nSlot);
+    for s = 1:nSlot
+        [tbHat, kq.loiKhoi(s)] = giaiMaLDPC(kq.xSlot(:, :, s), ref.p, ref.ldpc);
+        kq.nLoiTin(s) = sum(tbHat ~= ref.ldpc.tb);
+    end
+    fprintf('LDPC tốc độ %.2f: %d/%d slot sai CRC, BER sau giải mã %.2e (BER thô %.2e)\n', ...
+        ref.ldpc.tocDo, sum(kq.loiKhoi), nSlot, sum(kq.nLoiTin) / (nSlot*ref.ldpc.tbs), ...
+        sum(kq.nLoi, 'all') / (nSlot*numel(ref.bits)));
 end
 
 % 3) Kênh: đường chéo phụ cho biết hai luồng trộn vào nhau nhiều hay ít.

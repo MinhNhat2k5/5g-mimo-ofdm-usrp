@@ -57,6 +57,13 @@ p.nguongPreamble = 0.15;
 % Mặc định 1 để mọi bước mô phỏng cũ và test M5 giữ nguyên; thu_mimo.m đặt 5 (~1.4 dB lợi SNR).
 p.soCapLoc = 1;
 
+% --- Giảm đỉnh tín hiệu phát (H2, giamPAPR) ---
+% Số lần cắt đỉnh rồi lọc trên phần slot. 0 = tắt, để mọi bước cũ và file phát mặc định giữ nguyên.
+% nguongPAPR: mức cắt I, Q tính theo tầm DAC (1 = đúng mức DAC cắt). 0.95 cùng 2 lần lặp cho phép
+% nâng gPhat lên 0.85 mà mẫu bị DAC cắt < 0.1% (mô phỏng, xem testplan_nang-cap-may-phat.md).
+p.soLanPAPR  = 0;
+p.nguongPAPR = 0.95;
+
 % --- Ghi đè theo cặp tên/giá trị ---
 for k = 1:2:numel(varargin)
     ten = varargin{k};

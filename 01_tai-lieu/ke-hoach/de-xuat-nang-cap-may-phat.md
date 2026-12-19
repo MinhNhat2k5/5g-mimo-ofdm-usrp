@@ -5,6 +5,12 @@ Người viết: Nhật, 12/12/2026. Thay bản ngày 10/12 (viết cho card 2,4
 **Máy phát hiện tại đã chạy được.** Các việc dưới đây làm nó tốt hơn, không việc nào chặn lần phát thử đầu tiên.
 Mọi số đo trong file này là **mô phỏng**, chưa có số đo từ bo.
 
+> **Tình trạng 19/12/2026:** H1–H4 đã viết code và test (P1–P14), **chưa chạy trong MATLAB**. Chi tiết, số mô phỏng và các điểm còn phải quyết: [testplan_nang-cap-may-phat.md](../../04_kiem-thu/testplan_nang-cap-may-phat.md).
+> - H1: mặc định `gPhat = 1/sqrt(2)` trong `ghi_tx_mimo.m`.
+> - H2: `giamPAPR.m`, cắt **I, Q riêng** (cắt theo |x| không đủ hạ tỉ lệ DAC cắt). Mặc định tắt; bật bằng `gPhat = 0.85; soLanPAPR = 2;` khi cả nhóm đồng ý. Mô phỏng nhanh: EVM thấp hơn H1 khoảng 0,8 dB.
+> - H3: biến `hauTo`.
+> - H4: `maHoaLDPC.m` / `giaiMaLDPC.m`, `maKenh = true`, tốc độ 0,5 **chờ Thành đồng ý**.
+
 ## 1. Bối cảnh
 
 - Hệ MIMO 2x2 thật: hai bo N210 phát hai luồng khác nhau cùng lúc, ở 144 MHz, qua anten VERT400. Xem [KE-HOACH-MIMO-2BO.md](KE-HOACH-MIMO-2BO.md).
