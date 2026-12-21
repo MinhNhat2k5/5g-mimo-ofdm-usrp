@@ -1,0 +1,399 @@
+[Warning: Name is nonexistent or not a directory: C:\cvx\builtins] 
+[Warning: Name is nonexistent or not a directory: C:\cvx\commands] 
+[Warning: Name is nonexistent or not a directory: C:\cvx\functions] 
+[Warning: Name is nonexistent or not a directory: C:\cvx\lib] 
+[Warning: Name is nonexistent or not a directory: C:\cvx\structures] 
+[Warning: Name is nonexistent or not a directory: C:\cvx] 
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Running test_cfo
+......
+Done test_cfo
+__________
+
+Running test_chuoi_buoc1
+.
+Done test_chuoi_buoc1
+__________
+
+Running test_chuoi_buoc2a
+...
+Done test_chuoi_buoc2a
+__________
+
+Running test_chuoi_buoc2b
+...
+Done test_chuoi_buoc2b
+__________
+
+Running test_chuoi_buoc2c
+..
+Done test_chuoi_buoc2c
+__________
+
+Running test_chuoi_buoc2d
+..
+Done test_chuoi_buoc2d
+__________
+
+Running test_chuoi_buoc2e
+..
+Done test_chuoi_buoc2e
+__________
+
+Running test_chuoi_buoc2f
+...
+Done test_chuoi_buoc2f
+__________
+
+Running test_dac
+...
+Done test_dac
+__________
+
+Running test_dmrs
+....
+Done test_dmrs
+__________
+
+Running test_dongbo
+......
+Done test_dongbo
+__________
+
+Running test_file_iq
+......
+Done test_file_iq
+__________
+
+Running test_kenh
+.......... ...
+Done test_kenh
+__________
+
+Running test_khuhoi_mimo
+.......... ..
+Done test_khuhoi_mimo
+__________
+
+Running test_luoi
+..
+Done test_luoi
+__________
+
+Running test_mimo
+.........
+Done test_mimo
+__________
+
+Running test_nang_cap_may_phat
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 15 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.500, nh I/Q 0.800, 0 gi† tr b ct Ò1 (0.000%)
+RMS mi anten (phn c¢ t°n hiu): 0.2607 | 0.2611
+......P7: EVM H1 7.75%, H2 6.79%
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.850, nh I/Q 1.000, 12 gi† tr b ct Ò1 (0.012%)
+RMS mi anten (phn c¢ t°n hiu): 0.4418 | 0.4424
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 15 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0_16qam.dat, tx1_16qam.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 6 gi† tr b ct Ò1 (0.006%)
+RMS mi anten (phn c¢ t°n hiu): 0.3673 | 0.3684
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0_16qam.dat, tx1_16qam.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 6 gi† tr b ct Ò1 (0.006%)
+RMS mi anten (phn c¢ t°n hiu): 0.3673 | 0.3684
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 15 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+. .P12: BER thì 2.11e-02 tràn 9 slot
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 3 gi† tr b ct Ò1 (0.003%)
+RMS mi anten (phn c¢ t°n hiu): 0.3685 | 0.3684
+LDPC: tc  m 0.50, 7424 bit thìng tin / slot, 14976 bit kành / slot.
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+rx0.dat: 22162 mu, RMS 0.0084, chm biàn ADC 0.000%
+rx1.dat: 22162 mu, RMS 0.0080, chm biàn ADC 0.000%
+Hai bo ng b (lch 0 mu).
+Lc c lng kành: trung bçnh trt 5 cp DMRS.
+Slot  1: li    0 |    0 bit / 7488, EVM   0.2 |   0.0%, cond(H) 2.6, SNR 53.5 | 61.1 dB
+Lung 1: BER 0.00e+00, EVM trung bçnh 0.2% (t khi < 15%)
+Lung 2: BER 0.00e+00, EVM trung bçnh 0.0% (t khi < 15%)
+LDPC tc  0.50: 0/1 slot sai CRC, BER sau gii m 0.00e+00 (BER thì 0.00e+00)
+Biàn  kành (dB so vi ng mnh nht), hÖng = anten thu, ct = anten ph†t:
+    -0.0   -6.0
+    -8.0    0.0
+..
+Done test_nang_cap_may_phat
+__________
+
+Running test_nang_cap_may_thu
+.......... Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 103736 mu (12.4 ms  100/12 MS/s), 12 khung, gPhat 0.707, nh I/Q 1.000, 60 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+rx0.dat: 103706 mu, RMS 0.0083, chm biàn ADC 0.000%
+rx1.dat: 103706 mu, RMS 0.0079, chm biàn ADC 0.000%
+ bó lch gia hai bo: 30 mu (3.60 us  100/12 MS/s)
+Lc c lng kành: trung bçnh trt 5 cp DMRS.
+Slot  1: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  2: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  3: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  4: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  5: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  6: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  7: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  8: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  9: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot 10: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Lung 1: BER 0.00e+00, EVM trung bçnh 0.2% (t khi < 15%)
+Lung 2: BER 0.00e+00, EVM trung bçnh 0.3% (t khi < 15%)
+Biàn  kành (dB so vi ng mnh nht), hÖng = anten thu, ct = anten ph†t:
+    -0.0   -6.0
+    -8.0    0.0
+......
+Done test_nang_cap_may_thu
+__________
+
+Running test_nrParams
+.....
+Done test_nrParams
+__________
+
+Running test_ofdm
+.....
+Done test_ofdm
+__________
+
+Running test_phat_mimo
+......Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 15 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 15 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 15 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+.. .Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 25684 mu (3.1 ms  100/12 MS/s), 3 khung, gPhat 0.707, nh I/Q 1.000, 15 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+.
+Done test_phat_mimo
+__________
+
+Running test_qam
+...
+Done test_qam
+__________
+
+Running test_thu_mimo
+.......... ..Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 87280 mu (10.5 ms  100/12 MS/s), 10 khung, gPhat 0.707, nh I/Q 1.000, 50 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+rx0.dat: 83989 mu, RMS 0.0084, chm biàn ADC 0.000%
+rx1.dat: 83989 mu, RMS 0.0080, chm biàn ADC 0.000%
+Hai bo ng b (lch 0 mu).
+Lc c lng kành: trung bçnh trt 5 cp DMRS.
+Slot  1: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  2: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  3: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  4: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  5: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  6: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  7: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  8: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  9: li    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Lung 1: BER 0.00e+00, EVM trung bçnh 0.2% (t khi < 15%)
+Lung 2: BER 0.00e+00, EVM trung bçnh 0.3% (t khi < 15%)
+Biàn  kành (dB so vi ng mnh nht), hÖng = anten thu, ct = anten ph†t:
+     0.0   -6.0
+    -8.0   -0.0
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 87280 mu (10.5 ms  100/12 MS/s), 10 khung, gPhat 0.707, nh I/Q 1.000, 50 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 87280 mu (10.5 ms  100/12 MS/s), 10 khung, gPhat 0.707, nh I/Q 1.000, 50 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+ ghi tx0.dat, tx1.dat: mi file 87280 mu (10.5 ms  100/12 MS/s), 10 khung, gPhat 0.707, nh I/Q 1.000, 50 gi† tr b ct Ò1 (0.015%)
+RMS mi anten (phn c¢ t°n hiu): 0.3686 | 0.3692
+.
+Done test_thu_mimo
+__________
+
+Running test_uocluongkenh
+...
+Done test_uocluongkenh
+__________
+
+Running test_zmq
+......
+Done test_zmq
+__________
+
+                            Name                             Passed    Failed    Incomplete    Duration       Details   
+    _____________________________________________________    ______    ______    __________    _________    ____________
+
+    {'test_cfo/testBuCFO'                               }    true      false       false          1.2839    {11 struct}
+    {'test_cfo/testKhongNhieu'                          }    true      false       false          1.6155    {11 struct}
+    {'test_cfo/testNhieu10dB'                           }    true      false       false         0.55874    {11 struct}
+    {'test_cfo/testDaDuong'                             }    true      false       false          4.3306    {11 struct}
+    {'test_cfo/testBuPhaCPE'                            }    true      false       false         0.32383    {11 struct}
+    {'test_cfo/testKhongXoay'                           }    true      false       false        0.043927    {11 struct}
+    {'test_chuoi_buoc1/testBERbangKhong'                }    true      false       false        0.039738    {11 struct}
+    {'test_chuoi_buoc2a/testQPSK'                       }    true      false       false          0.1855    {11 struct}
+    {'test_chuoi_buoc2a/testQAM16'                      }    true      false       false         0.16166    {11 struct}
+    {'test_chuoi_buoc2a/testKhongNhieu'                 }    true      false       false        0.015165    {11 struct}
+    {'test_chuoi_buoc2b/testKhongNhieu'                 }    true      false       false          3.0974    {11 struct}
+    {'test_chuoi_buoc2b/testBietKenh'                   }    true      false       false           3.173    {11 struct}
+    {'test_chuoi_buoc2b/testUocLuongLS'                 }    true      false       false          6.3185    {11 struct}
+    {'test_chuoi_buoc2c/testKhongNhieu'                 }    true      false       false         0.18387    {11 struct}
+    {'test_chuoi_buoc2c/testSoVoiBietViTri'             }    true      false       false          3.2827    {11 struct}
+    {'test_chuoi_buoc2d/testKhongNhieu'                 }    true      false       false         0.39108    {11 struct}
+    {'test_chuoi_buoc2d/testSoVoiKhongCFO'              }    true      false       false          4.7994    {11 struct}
+    {'test_chuoi_buoc2e/testKhongNhieu'                 }    true      false       false         0.36475    {11 struct}
+    {'test_chuoi_buoc2e/testMatSNR'                     }    true      false       false         0.51354    {11 struct}
+    {'test_chuoi_buoc2f/testKhongNhieu'                 }    true      false       false          3.3199    {11 struct}
+    {'test_chuoi_buoc2f/testMat3dB'                     }    true      false       false            4.32    {11 struct}
+    {'test_chuoi_buoc2f/testMMSETotHon'                 }    true      false       false          14.696    {11 struct}
+    {'test_dac/testHeSo'                                }    true      false       false         0.01322    {11 struct}
+    {'test_dac/testKhongCat'                            }    true      false       false         0.28437    {11 struct}
+    {'test_dac/testCatGayMeo'                           }    true      false       false         0.25743    {11 struct}
+    {'test_dmrs/testViTriDMRS'                          }    true      false       false        0.010281    {11 struct}
+    {'test_dmrs/testViTriDuLieu'                        }    true      false       false        0.067826    {11 struct}
+    {'test_dmrs/testBienDoDMRS'                         }    true      false       false        0.020416    {11 struct}
+    {'test_dmrs/testChenLay'                            }    true      false       false        0.048509    {11 struct}
+    {'test_dongbo/testCauTrucPreamble'                  }    true      false       false        0.015239    {11 struct}
+    {'test_dongbo/testTuTuongQuanZC'                    }    true      false       false       0.0055059    {11 struct}
+    {'test_dongbo/testKhongNhieu'                       }    true      false       false         0.07362    {11 struct}
+    {'test_dongbo/testNhieu0dB'                         }    true      false       false         0.18181    {11 struct}
+    {'test_dongbo/testDaDuong'                          }    true      false       false         0.87118    {11 struct}
+    {'test_dongbo/testCatKhungThieuMau'                 }    true      false       false        0.029086    {11 struct}
+    {'test_file_iq/testGhiDoc'                          }    true      false       false        0.045227    {11 struct}
+    {'test_file_iq/testDongPhat'                        }    true      false       false        0.076812    {11 struct}
+    {'test_file_iq/testQuaBoGia'                        }    true      false       false          0.1919    {11 struct}
+    {'test_file_iq/testCoNhieu'                         }    true      false       false         0.12881    {11 struct}
+    {'test_file_iq/testDoanLangDau'                     }    true      false       false          0.1204    {11 struct}
+    {'test_file_iq/testBaoHoa'                          }    true      false       false        0.013498    {11 struct}
+    {'test_kenh/testCongTacTat'                         }    true      false       false       0.0049362    {11 struct}
+    {'test_kenh/testKichThuoc'                          }    true      false       false       0.0039398    {11 struct}
+    {'test_kenh/testPhuongSaiNhieu'                     }    true      false       false         0.10395    {11 struct}
+    {'test_kenh/testNhieuPhucTron'                      }    true      false       false        0.030023    {11 struct}
+    {'test_kenh/testSNRSongMangCon'                     }    true      false       false        0.028444    {11 struct}
+    {'test_kenh/testTDLCoTacDung'                       }    true      false       false        0.015814    {11 struct}
+    {'test_kenh/testTDLCongSuat'                        }    true      false       false         0.92548    {11 struct}
+    {'test_kenh/testTDLMoiLanKhac'                      }    true      false       false        0.056526    {11 struct}
+    {'test_kenh/testTDLKhongThemTre'                    }    true      false       false         0.23428    {11 struct}
+    {'test_kenh/testTreMau'                             }    true      false       false        0.037395    {11 struct}
+    {'test_kenh/testCFO'                                }    true      false       false        0.012997    {11 struct}
+    {'test_kenh/testCatDAC'                             }    true      false       false       0.0021635    {11 struct}
+    {'test_kenh/testCatDACTruocKenh'                    }    true      false       false        0.020238    {11 struct}
+    {'test_khuhoi_mimo/testDungSNR'                     }    true      false       false          3.7867    {11 struct}
+    {'test_khuhoi_mimo/testKhongNhieu'                  }    true      false       false          1.8518    {11 struct}
+    {'test_khuhoi_mimo/testCongThucEVM'                 }    true      false       false          5.9061    {11 struct}
+    {'test_khuhoi_mimo/testEVMGiamTheoSNR'              }    true      false       false          5.8284    {11 struct}
+    {'test_khuhoi_mimo/testEVMTangTheoCond'             }    true      false       false          5.3251    {11 struct}
+    {'test_khuhoi_mimo/testDatNguong'                   }    true      false       false          3.0773    {11 struct}
+    {'test_khuhoi_mimo/testMMSE'                        }    true      false       false          6.2464    {11 struct}
+    {'test_khuhoi_mimo/testDongBo'                      }    true      false       false           12.51    {11 struct}
+    {'test_khuhoi_mimo/testDongBoTrietTieu'             }    true      false       false          13.901    {11 struct}
+    {'test_khuhoi_mimo/testDoSNR'                       }    true      false       false         0.97826    {11 struct}
+    {'test_khuhoi_mimo/testDoSNRTungAnten'              }    true      false       false         0.19834    {11 struct}
+    {'test_khuhoi_mimo/testSNRTrongGiaiDong'            }    true      false       false         0.78285    {11 struct}
+    {'test_luoi/testKhuHoi'                             }    true      false       false       0.0055876    {11 struct}
+    {'test_luoi/testSaiSoKyHieu'                        }    true      false       false         0.37313    {11 struct}
+    {'test_mimo/testDMRS2Cong'                          }    true      false       false        0.034775    {11 struct}
+    {'test_mimo/testOFDM2Anten'                         }    true      false       false        0.052768    {11 struct}
+    {'test_mimo/testTaoKhung'                           }    true      false       false        0.026109    {11 struct}
+    {'test_mimo/testCongSuat'                           }    true      false       false         0.57445    {11 struct}
+    {'test_mimo/testUocLuongPhang'                      }    true      false       false        0.041493    {11 struct}
+    {'test_mimo/testUocLuongTDL'                        }    true      false       false         0.11558    {11 struct}
+    {'test_mimo/testZF'                                 }    true      false       false        0.095163    {11 struct}
+    {'test_mimo/testMMSE'                               }    true      false       false          1.5641    {11 struct}
+    {'test_mimo/testCPE2Lop'                            }    true      false       false        0.016601    {11 struct}
+    {'test_nang_cap_may_phat/testBienDoH1'              }    true      false       false          3.0997    {11 struct}
+    {'test_nang_cap_may_phat/testH1EVM'                 }    true      false       false          1.1004    {11 struct}
+    {'test_nang_cap_may_phat/testPAPRTat'               }    true      false       false        0.013151    {11 struct}
+    {'test_nang_cap_may_phat/testPAPRGiuDMRS'           }    true      false       false        0.028991    {11 struct}
+    {'test_nang_cap_may_phat/testPAPRDinh'              }    true      false       false         0.80982    {11 struct}
+    {'test_nang_cap_may_phat/testPAPRPhoSach'           }    true      false       false         0.18513    {11 struct}
+    {'test_nang_cap_may_phat/testPAPREVM'               }    true      false       false          1.0685    {11 struct}
+    {'test_nang_cap_may_phat/testPAPRScript'            }    true      false       false          1.5827    {11 struct}
+    {'test_nang_cap_may_phat/testHauTo'                 }    true      false       false          2.7241    {11 struct}
+    {'test_nang_cap_may_phat/testXoaLuaChon'            }    true      false       false          2.6806    {11 struct}
+    {'test_nang_cap_may_phat/testLDPCKhongNhieu'        }    true      false       false          9.0066    {11 struct}
+    {'test_nang_cap_may_phat/testLDPCSuaLoi'            }    true      false       false          1.1054    {11 struct}
+    {'test_nang_cap_may_phat/testLDPCScript'            }    true      false       false          13.743    {11 struct}
+    {'test_nang_cap_may_phat/testXSlot'                 }    true      false       false         0.66202    {11 struct}
+    {'test_nang_cap_may_thu/testDinhTuongQuan'          }    true      false       false        0.064956    {11 struct}
+    {'test_nang_cap_may_thu/testKhongBoNhamSNR10dB'     }    true      false       false          2.2606    {11 struct}
+    {'test_nang_cap_may_thu/testDaDuongTDLC'            }    true      false       false          1.3452    {11 struct}
+    {'test_nang_cap_may_thu/testLoaiSlotRacMIMO'        }    true      false       false         0.95989    {11 struct}
+    {'test_nang_cap_may_thu/testChiCoNhieu'             }    true      false       false        0.096608    {11 struct}
+    {'test_nang_cap_may_thu/testLoaiSlotRacSISO'        }    true      false       false         0.15162    {11 struct}
+    {'test_nang_cap_may_thu/testCanHaiAntenNhieuMucLech'}    true      false       false          10.887    {11 struct}
+    {'test_nang_cap_may_thu/testBocNuaKhung'            }    true      false       false         0.85962    {11 struct}
+    {'test_nang_cap_may_thu/testMatPreambleMotAnten'    }    true      false       false         0.94071    {11 struct}
+    {'test_nang_cap_may_thu/testCanHaiAntenSISO'        }    true      false       false        0.013071    {11 struct}
+    {'test_nang_cap_may_thu/testThuMimoScriptLech30Mau' }    true      false       false          7.4121    {11 struct}
+    {'test_nang_cap_may_thu/testMacDinhSoCapLoc'        }    true      false       false       0.0047068    {11 struct}
+    {'test_nang_cap_may_thu/testLocKenhPhangKhongNhieu' }    true      false       false        0.069729    {11 struct}
+    {'test_nang_cap_may_thu/testLocKenhPhang25dB'       }    true      false       false          11.848    {11 struct}
+    {'test_nang_cap_may_thu/testLocKenhTDLC25dB'        }    true      false       false          16.553    {11 struct}
+    {'test_nang_cap_may_thu/testLocKenhSISO'            }    true      false       false        0.013852    {11 struct}
+    {'test_nrParams/testNumerology'                     }    true      false       false       0.0067892    {11 struct}
+    {'test_nrParams/testSoSongMangCon'                  }    true      false       false       0.0030887    {11 struct}
+    {'test_nrParams/testCP'                             }    true      false       false        0.011961    {11 struct}
+    {'test_nrParams/testDoDaiSlot'                      }    true      false       false       0.0072244    {11 struct}
+    {'test_nrParams/testChiSoSongMangCon'               }    true      false       false        0.012508    {11 struct}
+    {'test_ofdm/testKhuHoi'                             }    true      false       false       0.0068336    {11 struct}
+    {'test_ofdm/testDoDai'                              }    true      false       false       0.0037179    {11 struct}
+    {'test_ofdm/testCP'                                 }    true      false       false        0.037005    {11 struct}
+    {'test_ofdm/testCongSuat'                           }    true      false       false        0.048941    {11 struct}
+    {'test_ofdm/testViTriPho'                           }    true      false       false       0.0044244    {11 struct}
+    {'test_phat_mimo/testPreambleHaiAnten'              }    true      false       false        0.027904    {11 struct}
+    {'test_phat_mimo/testCongSuatPreamble'              }    true      false       false        0.018136    {11 struct}
+    {'test_phat_mimo/testMacDinhKhongDoi'               }    true      false       false        0.029289    {11 struct}
+    {'test_phat_mimo/testDongPhatHaiCot'                }    true      false       false       0.0095177    {11 struct}
+    {'test_phat_mimo/testDemMauBiCat'                   }    true      false       false       0.0037993    {11 struct}
+    {'test_phat_mimo/testTiLeCat'                       }    true      false       false          3.7072    {11 struct}
+    {'test_phat_mimo/testBaFile'                        }    true      false       false          1.6228    {11 struct}
+    {'test_phat_mimo/testThamChieu'                     }    true      false       false          1.6424    {11 struct}
+    {'test_phat_mimo/testDungLuong'                     }    true      false       false          1.5726    {11 struct}
+    {'test_phat_mimo/testDongBoKenhNgauNhien'           }    true      false       false          1.1698    {11 struct}
+    {'test_phat_mimo/testPreambleTrietTieu'             }    true      false       false        0.059057    {11 struct}
+    {'test_phat_mimo/testGiaiTuFile'                    }    true      false       false          1.6699    {11 struct}
+    {'test_qam/testKhuHoi'                              }    true      false       false        0.010726    {11 struct}
+    {'test_qam/testCongSuat'                            }    true      false       false        0.015873    {11 struct}
+    {'test_qam/testSoDiem'                              }    true      false       false        0.018833    {11 struct}
+    {'test_thu_mimo/testCatChung'                       }    true      false       false        0.035174    {11 struct}
+    {'test_thu_mimo/testChuaDuMau'                      }    true      false       false       0.0090889    {11 struct}
+    {'test_thu_mimo/testQPSK'                           }    true      false       false         0.64339    {11 struct}
+    {'test_thu_mimo/test16QAM'                          }    true      false       false          0.5732    {11 struct}
+    {'test_thu_mimo/testKhongNhamLop'                   }    true      false       false         0.57565    {11 struct}
+    {'test_thu_mimo/testCondVaH'                        }    true      false       false         0.79139    {11 struct}
+    {'test_thu_mimo/testKenhXau'                        }    true      false       false         0.73036    {11 struct}
+    {'test_thu_mimo/testMucThuLech'                     }    true      false       false         0.57576    {11 struct}
+    {'test_thu_mimo/testPreambleTrietTieu'              }    true      false       false         0.59511    {11 struct}
+    {'test_thu_mimo/testDoanLangDau'                    }    true      false       false         0.75682    {11 struct}
+    {'test_thu_mimo/testLechHaiBo'                      }    true      false       false         0.58032    {11 struct}
+    {'test_thu_mimo/testSISO'                           }    true      false       false         0.12589    {11 struct}
+    {'test_thu_mimo/testScript'                         }    true      false       false          7.0723    {11 struct}
+    {'test_thu_mimo/testHaiFileLechDoDai'               }    true      false       false          6.4618    {11 struct}
+    {'test_thu_mimo/testCanhBao'                        }    true      false       false          13.366    {11 struct}
+    {'test_uocluongkenh/testKenhPhang'                  }    true      false       false        0.014671    {11 struct}
+    {'test_uocluongkenh/testKenhTuyenTinh'              }    true      false       false        0.023341    {11 struct}
+    {'test_uocluongkenh/testCanBangZF'                  }    true      false       false        0.015232    {11 struct}
+    {'test_zmq/testGoiIQ'                               }    true      false       false        0.095422    {11 struct}
+    {'test_zmq/testCFOLienTuc'                          }    true      false       false       0.0059784    {11 struct}
+    {'test_zmq/testChuaDu'                              }    true      false       false        0.026436    {11 struct}
+    {'test_zmq/testBatThuSau'                           }    true      false       false         0.31834    {11 struct}
+    {'test_zmq/testNhieu'                               }    true      false       false         0.25185    {11 struct}
+    {'test_zmq/testZMQThat'                             }    true      false       false          14.883    {11 struct}
+
+TONG: 156 test, 156 pass, 0 fail, 0 incomplete

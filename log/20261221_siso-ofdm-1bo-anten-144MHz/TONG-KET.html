@@ -87,7 +87,8 @@
   <tr><td>B5</td><td>kiem_rx cho B4</td><td>121/121 khung, không bão hoà, <strong>SNR ~6,7 dB (quá yếu)</strong></td><td class="st warn">⚠️</td></tr>
   <tr><td>B4b</td><td>Phát OFDM, biên độ 1,0</td><td>1 000 000 mẫu, không mất mẫu</td><td class="st ok">✅</td></tr>
   <tr><td>B5b</td><td>kiem_rx + numpy cho B4b</td><td>121/121 khung, không bão hoà, RMS +18 dB, <strong>SNR ≥ 13,4 dB</strong> (cận dưới)</td><td class="st ok">✅ chuyển giải mã</td></tr>
-  <tr><td>B6</td><td><code>thu_file.m</code> trên Windows</td><td>Chưa làm</td><td class="st wait">⏳</td></tr>
+  <tr><td>B6</td><td><code>thu_file.m</code> trên Windows</td><td>119 slot, <strong>EVM TB 9,7%</strong> (8,0–14,7%), <strong>BER 2,96·10⁻⁴</strong> (264 bit lỗi), SNR suy từ EVM ≈ 20 dB</td><td class="st ok">✅</td></tr>
+  <tr><td>B7</td><td>Bit lỗi theo sóng mang con</td><td><strong>Cả 264 bit lỗi ở 1/288 sóng mang con</strong> (41,656 MHz) = vạch nhiễu ngoài 41,65 MHz của B2; bỏ ô đó thì BER = 0</td><td class="st ok">✅ tìm ra nguyên nhân</td></tr>
 </table></div>
 
 <h3>Hình ảnh</h3>
@@ -95,6 +96,8 @@
   <figure><img src="anh/B2_pho-nen-44MHz.png" alt="Phổ nền quanh 44 MHz khi chưa phát"><figcaption>B2 – Phổ nền quanh 44 MHz khi chưa phát: nền ~−120 dB, hai vạch yếu ở 40,4 và 41,65 MHz.</figcaption></figure>
   <figure><img src="anh/B3_pho-sin-144MHz.png" alt="Phổ khi phát sóng sin 144 MHz"><figcaption>B3 – Phát sin 100 kHz ở 144 MHz: vạch ở 44,1 MHz, ~−63 dB, cao hơn nền ~57 dB.</figcaption></figure>
   <figure><img src="anh/B3b_pho-thao-anten-RF2.png" alt="Phổ khi tháo anten thu"><figcaption>B3b – Tháo anten thu (RF2) khi đang phát: vạch sin mất vào nền.</figcaption></figure>
+  <figure><img src="anh/B7_loi-theo-song-mang.png" alt="Bit lỗi và EVM theo sóng mang con"><figcaption>B7 – Bit lỗi và EVM theo sóng mang con: mọi bit lỗi ở 41,656 MHz.</figcaption></figure>
+  <figure><img src="anh/B6_chom-sao-qpsk.png" alt="Chòm sao QPSK sau giải mã"><figcaption>B6 – Chòm sao QPSK slot cuối sau giải mã bằng <code>thu_file.m</code>: EVM 8,6%.</figcaption></figure>
 </div>
 <div class="figs">
   <figure><img src="anh/B2_flowgraph-pho-nen.png" alt="Flowgraph khảo sát phổ nền"><figcaption>Flowgraph GRC khảo sát phổ nền (chỉ thu).</figcaption></figure>
@@ -107,7 +110,7 @@
   <li>Tín hiệu <strong>đi qua anten và không khí</strong> (B3b: tháo anten thu thì mất ≥ 50 dB).</li>
   <li>Khung OFDM 5G NR được <strong>phát và bắt được đủ 121/121 khung</strong> trong 120 ms qua anten.</li>
   <li>Biên độ phát 0,1 là quá yếu cho đường truyền qua anten; cần biên độ 1,0.</li>
-  <li>Chưa có BER/EVM: chờ B6.</li>
+  <li>Giải mã trên Windows (B6): <strong>EVM trung bình 9,7% &lt; 15%, BER 2,96·10⁻⁴</strong> trên 119 slot. SISO-OFDM qua anten chạy đầu cuối. B7: toàn bộ bit lỗi nằm ở sóng mang con thấp nhất, trùng vạch nhiễu ngoài 41,65 MHz; phần còn lại của băng không lỗi bit nào.</li>
 </ol>
 
 <h2>5. Vấn đề phát hiện</h2>
@@ -116,22 +119,23 @@
   <tr><td><code>kiem_rx.py</code> tính "SNR thô" từ đoạn lặng, nhưng <code>phat_thu_mimo.py</code> bỏ đoạn lặng khi lặp</td><td>Số SNR thô âm, vô nghĩa (số khung, bão hoà vẫn đúng)</td><td>Đã báo, <strong>chưa sửa</strong></td></tr>
   <tr><td>SNR đo kiểu ô FFT trống không đồng bộ symbol</td><td>Tín hiệu rò sang ô "nhiễu", chỉ cho cận dưới (13,4 dB)</td><td>Dùng số của <code>thu_file.m</code></td></tr>
   <tr><td>Hai anten cách ~10 cm trên cùng bo</td><td>Không đổi được khoảng cách; kênh rất mạnh, gần như không đa đường</td><td>Cần thêm cổng mạng (USB-LAN) để làm hai bo</td></tr>
-  <tr><td>Hai vạch nhiễu ngoài ~−95 dB (40,4 và 41,65 MHz)</td><td>Một vạch nằm ngay mép dưới băng tín hiệu</td><td>Theo dõi khi giải mã</td></tr>
+  <tr><td>Hai vạch nhiễu ngoài ~−95 dB (40,4 và 41,65 MHz)</td><td>Vạch 41,65 MHz rơi đúng sóng mang con thấp nhất: gây <strong>toàn bộ</strong> bit lỗi của B6 (B7)</td><td>Đã xác định; chưa chọn cách xử lý</td></tr>
 </table></div>
 
 <h2>6. Bằng chứng cho báo cáo</h2>
 <div class="table-wrap"><table>
   <tr><th>Loại</th><th>File</th></tr>
-  <tr><td>Log chữ (đưa vào LaTeX bằng <code>lstlisting</code>)</td><td><code>B1a…B5b_*.log</code></td></tr>
+  <tr><td>Log chữ (đưa vào LaTeX bằng <code>lstlisting</code>)</td><td><code>B1a…B7_*.log</code></td></tr>
   <tr><td>Ảnh flowgraph</td><td><code>anh/B2_flowgraph-pho-nen.png</code>, <code>anh/B3_flowgraph-sin-144MHz.png</code></td></tr>
   <tr><td>Ảnh phổ</td><td><code>anh/B2_pho-nen-44MHz.png</code>, <code>anh/B3_pho-sin-144MHz.png</code>, <code>anh/B3b_pho-thao-anten-RF2.png</code></td></tr>
-  <tr><td><strong>Còn thiếu</strong></td><td>Ảnh chụp thật bo + anten (B1c); chòm sao + bảng BER/EVM từ <code>thu_file.m</code> (B6)</td></tr>
+  <tr><td>Ảnh kết quả</td><td><code>anh/B6_chom-sao-qpsk.png</code> (chòm sao QPSK slot cuối, B6)</td></tr>
+  <tr><td><strong>Còn thiếu</strong></td><td>Ảnh chụp thật bo + anten (B1c)</td></tr>
   <tr><td>File dữ liệu</td><td><code>github/Nguyen-Minh-Nhat/05_du-lieu/iq-tho/rx.dat</code> (lần biên độ 1,0; không lên git)</td></tr>
 </table></div>
 
 <h2>7. Việc tiếp theo</h2>
 <ol>
-  <li>B6: chép <code>rx.dat</code> + <code>tx_ref.mat</code> sang Windows, chạy <code>thu_file.m</code>; đạt khi EVM &lt; 15%.</li>
+  <li><s>B6: chạy <code>thu_file.m</code> trên Windows</s> (xong: EVM 9,7%, BER 2,96·10⁻⁴).</li>
   <li>Chụp ảnh thật thiết lập (B1c).</li>
   <li>Mua USB-LAN Gigabit + 1 cáp mạng để làm SISO hai bo có khoảng cách và MIMO 2x2 ảo.</li>
   <li>Hỏi lab về cáp MIMO (cho MIMO 2x2 đồng thời).</li>

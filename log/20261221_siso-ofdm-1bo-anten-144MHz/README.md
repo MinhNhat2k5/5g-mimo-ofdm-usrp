@@ -16,7 +16,8 @@ Các file trong thư mục đã bỏ tiền tố ngày `20261221_` (đổi tên 
 | B5 | `kiem_rx.py` cho B4 | `B5_kiem-rx.log` | [`B5_kiem-rx.md`](B5_kiem-rx.md) | — | 121 khung, SNR ~6,7 dB: quá yếu |
 | B4b | Phát lại với biên độ 1,0 | `B4b_phat-thu-ofdm-siso-bd1.log` | [`B4b_phat-thu-ofdm-siso-bd1.md`](B4b_phat-thu-ofdm-siso-bd1.md) | — | Đạt |
 | B5b | `kiem_rx.py` + numpy cho B4b | `B5b_kiem-rx-bd1.log`, `B5b_snr-numpy.log` | [`B5b_kiem-rx-bd1.md`](B5b_kiem-rx-bd1.md) | — | 121 khung, SNR ≥ 13,4 dB (cận dưới) |
-| B6 | `thu_file.m` trên Windows | | | Chòm sao (MATLAB tự lưu `buoc4_chom-sao-bo.png`) | Chưa làm |
+| B6 | `thu_file.m` trên Windows | `B6_thu-file-matlab.log` | [`B6_thu-file-matlab.md`](B6_thu-file-matlab.md) | `anh/B6_chom-sao-qpsk.png` | Đạt: 119 slot, EVM TB 9,7%, BER 2,96e-4 |
+| B7 | Phân tích bit lỗi theo sóng mang con (`phan_tich_loi.m`) | `B7_phan-tich-loi.log` | [`B7_phan-tich-loi.md`](B7_phan-tich-loi.md) | `anh/B7_loi-theo-song-mang.png` | 100% lỗi ở 1 sóng mang con 41,656 MHz (vạch nhiễu ngoài của B2) |
 
 ## Ảnh cho báo cáo
 
@@ -27,4 +28,4 @@ Các file trong thư mục đã bỏ tiền tố ngày `20261221_` (đổi tên 
 | 3 | `anh/B2_pho-nen-44MHz.png` | B2 | Nhiễu nền |
 | 4 | `anh/B3_pho-sin-144MHz.png` | B3 | Kiểm tra đường truyền |
 | 5 | `anh/B3b_pho-thao-anten-RF2.png` | B3b | Chứng minh truyền qua không khí |
-| 6 | Chòm sao QPSK (MATLAB, **chưa có**) | B6 | Kết quả chính |
+| 6 | `anh/B6_chom-sao-qpsk.png` | B6 | Kết quả chính |

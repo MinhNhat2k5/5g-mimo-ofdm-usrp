@@ -1,5 +1,7 @@
 # HANDOFF – Giải file thu SISO qua anten trên Windows (MATLAB)
 
+> **Đã xong 21/12/2026** (B6: EVM 9,7%, BER 2,96·10⁻⁴; B7: mọi bit lỗi do vạch nhiễu 41,65 MHz). Test MATLAB 156/156: `log/20261221_test-matlab-sau-don-main/`. Việc tiếp theo: [HANDOFF-UBUNTU-144M2.md](HANDOFF-UBUNTU-144M2.md).
+
 Viết 21/12/2026 trên máy Ubuntu, cho session Claude trên **Windows (có MATLAB R2025a)**. **Đọc hết file này trước khi làm gì.**
 Bối cảnh chung và kế hoạch MIMO: [HANDOFF-MIMO.md](HANDOFF-MIMO.md), [KE-HOACH-MIMO-2BO.md](KE-HOACH-MIMO-2BO.md). Nhật ký đo: [`log/`](../../log/README.md).
 

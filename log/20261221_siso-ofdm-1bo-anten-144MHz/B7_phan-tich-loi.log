@@ -1,0 +1,41 @@
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+rx.dat: 119 slot, 264 bit lỗi
+Khoảng cách sóng mang con thật: 16.276 kHz; băng 41.6562 – 46.3438 MHz
+Sóng mang con có lỗi: 1 / 288. 5 ô lỗi nhiều nhất chiếm 100% bit lỗi, 10 ô chiếm 100%
+
+Top 15 sóng mang con theo bit lỗi:
+  hàng  tần số (MHz)  bit lỗi  EVM
+     1      41.6562      264   84.7%
+     2      41.6725        0   36.3%
+     3      41.6888        0   13.6%
+     4      41.7051        0   10.4%
+     5      41.7214        0   10.2%
+     6      41.7376        0    9.8%
+     7      41.7539        0   10.2%
+     8      41.7702        0    8.4%
+     9      41.7865        0    9.3%
+    10      41.8027        0    8.5%
+    11      41.8190        0    9.8%
+    12      41.8353        0    8.9%
+    13      41.8516        0    9.8%
+    14      41.8678        0    9.1%
+    15      41.8841        0    9.2%
+
+EVM trung vị theo sóng mang con: 8.1%; mép dưới (hàng 1–12) 18.3%, mép trên (277–288) 6.7%
+
+Bit lỗi theo symbol (symbol 3 là DMRS, không có dữ liệu):
+  symbol  1:   43
+  symbol  2:    0
+  symbol  3:    0
+  symbol  4:   39
+  symbol  5:   12
+  symbol  6:   33
+  symbol  7:   20
+  symbol  8:   10
+  symbol  9:   22
+  symbol 10:   18
+  symbol 11:   18
+  symbol 12:   17
+  symbol 13:   15
+  symbol 14:   17
+[Warning: Exported image displays axes toolbar. To remove axes toolbar from image, export again.] 

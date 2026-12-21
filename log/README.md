@@ -1,6 +1,6 @@
 # Nhật ký thí nghiệm trên bo USRP N210
 
-Bằng chứng của mọi lệnh đã chạy trên Ubuntu, để làm báo cáo LaTeX và PowerPoint. **Mỗi buổi đo một thư mục.**
+Bằng chứng của mọi lệnh đã chạy (Ubuntu chạy bo, Windows chạy MATLAB), để làm báo cáo LaTeX và PowerPoint. **Mỗi buổi đo một thư mục.**
 
 ## Các buổi
 
@@ -8,7 +8,8 @@ Bằng chứng của mọi lệnh đã chạy trên Ubuntu, để làm báo cáo
 |---|---|---|---|
 | 10/12/2026 | [`20261210_ket-noi-probe-bo1/`](20261210_ket-noi-probe-bo1/) | Kết nối bo 1, đọc thông tin bo | N210 r4, card Basic TX/RX |
 | 21/12/2026 | [`20261221_kiem-tra-bo2/`](20261221_kiem-tra-bo2/README.md) | Kết nối và đọc thông tin bo 2 | N210 r4 serial 320AFD4, card Basic TX/RX, giống bo 1 |
-| 21/12/2026 | [`20261221_siso-ofdm-1bo-anten-144MHz/`](20261221_siso-ofdm-1bo-anten-144MHz/README.md) | SISO-OFDM 5G NR qua anten 144 MHz, một bo | Bắt đủ 121/121 khung qua anten; chờ BER/EVM (B6) |
+| 21/12/2026 | [`20261221_siso-ofdm-1bo-anten-144MHz/`](20261221_siso-ofdm-1bo-anten-144MHz/README.md) | SISO-OFDM 5G NR qua anten 144 MHz, một bo | Bắt đủ 121/121 khung qua anten; B6: EVM TB 9,7%, BER 2,96e-4 |
+| 21/12/2026 | [`20261221_test-matlab-sau-don-main/`](20261221_test-matlab-sau-don-main/README.md) | Chạy lại toàn bộ test MATLAB sau đợt dọn main (Windows, không dùng bo) | 156/156 test đạt |
 
 ## Quy ước
 
