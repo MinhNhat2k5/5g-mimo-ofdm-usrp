@@ -48,7 +48,7 @@ Nhật đã chốt ngày 12/12/2026, **không hỏi lại**:
 | `01_tai-lieu/ke-hoach/KE-HOACH-MIMO-2BO.md` | Kế hoạch A, B, C; rủi ro và dự phòng |
 | `07_lo-trinh-5-buoc/buoc-4_usrp-cap/tai-lieu/HUONG-DAN-CHAY.md` | **Lệnh từng bước**, đọc kết quả, bảng lỗi. Làm theo file này |
 | `07_lo-trinh-5-buoc/buoc-4_usrp-cap/*.m` | `ghi_tx_mimo.m` (phát), `thu_mimo.m` (thu), `khao_sat_mimo.m` (mô phỏng SNR); `ghi_tx_file.m`, `thu_file.m` (SISO) |
-| `03_phan-cung-usrp/phat_thu_mimo.py` | Script chạy một hoặc hai bo. `phat_thu_loopback.py` và hai file `.grc` **không dùng** với card Basic |
+| `03_phan-cung-usrp/phat_thu_mimo.py` | Script chạy một hoặc hai bo. `phat_thu_loopback.py` và các file `.grc` cho card RF đã xoá ngày 21/12/2026 |
 | `03_phan-cung-usrp/cau-hinh/` | Thông số bo 1, kết quả probe, nhật ký cài Ubuntu |
 | `02_mo-phong/` | Hàm máy phát, máy thu, kênh |
 | `04_kiem-thu/testplan_buoc4b.md` … `4e.md` | Yêu cầu, số đo và lịch sử thay đổi |

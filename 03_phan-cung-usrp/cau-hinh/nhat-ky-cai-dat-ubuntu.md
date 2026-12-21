@@ -150,6 +150,9 @@ Phát `tx.dat` của Nhật qua `TX/RX` → suy hao 30 dB → `RX2`, ghi lại `
 
 Phát `tx.dat` lặp liên tục và đồng thời ghi `rx.dat` (2 000 000 mẫu ≈ 0.26 s), tự dừng khi đủ. Chỉ chạy khi đã nối **TX/RX → suy hao 30 dB → RX2**. `--fc` phải nằm trong dải daughterboard (biết sau mục 1.6).
 
+
+> Ghi chú 21/12/2026: `phat_thu_loopback.py` và các `.grc` cho card RF đã xoá khỏi repo (bo dùng card Basic). Nhật ký từ 21/12 ở thư mục `log/`.
+
 ```bash
 cd ~/Documents/ET4240E_TTVT/github/Nguyen-Minh-Nhat
 ~/apps/GNU/radioconda/bin/python 03_phan-cung-usrp/phat_thu_loopback.py --fc 2.45e9 --tx-gain 10 --rx-gain 20

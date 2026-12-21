@@ -47,7 +47,7 @@ Các mục ghi **(đề xuất)** đã được duyệt cùng testplan.
 - **Tự dừng** khi mọi file thu đủ `nsamp` mẫu, hoặc khi quá giờ. Thiếu mẫu thì báo lỗi.
 - In tốc độ mẫu và tần số **thật** mà UHD trả về; cảnh báo nếu tốc độ lệch với 100e6/12.
 - **Sửa số in ra ở MATLAB:** các dòng ghi "100/13 MS/s" trong `ghi_tx_mimo.m`, `ghi_tx_file.m`, `thu_file.m`, và `FS` trong `kiem_rx.py` đổi sang 100/12. Chỉ là chữ và số ms in ra, dữ liệu không đổi.
-- `phat_thu_loopback.py` và hai file `.grc` cũ giữ nguyên, ghi trong README là không dùng với card Basic **(đề xuất)**.
+- `phat_thu_loopback.py` và hai file `.grc` cũ giữ nguyên, ghi trong README là không dùng với card Basic **(đề xuất)**. Cập nhật 21/12/2026: đã xoá khỏi repo.
 
 ## Bảng test
 

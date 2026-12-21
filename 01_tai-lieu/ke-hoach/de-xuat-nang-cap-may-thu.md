@@ -9,7 +9,7 @@ Mọi số đo trong file này là **mô phỏng**, chưa có số đo từ bo.
 
 - Hệ MIMO 2x2 thật: hai bo N210 phát hai luồng khác nhau cùng lúc, hai bo cùng thu. Xem [KE-HOACH-MIMO-2BO.md](KE-HOACH-MIMO-2BO.md).
 - Cả nhóm dùng **chuỗi của Nhật** trong `02_mo-phong/`. Không đưa tín hiệu này vào máy thu `decodeNrRx`: hai chuỗi đặt sóng mang con ở ô DC khác nhau, và chuỗi này không xáo trộn bit.
-- Phần Thành đã làm (`tham-chieu-5g-toolbox/`) vẫn giữ để tham khảo.
+- Phần Thành đã làm (`tham-chieu-5g-toolbox/`, `03_phan-cung-usrp/thu-phat-file/`) đã xoá khỏi main ngày 21/12/2026; xem lại: `git show 940164c:02_mo-phong/tham-chieu-5g-toolbox/README.md`.
 
 ## 2. Đọc code theo thứ tự
 

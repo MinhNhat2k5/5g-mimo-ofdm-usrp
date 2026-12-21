@@ -20,3 +20,7 @@ codegen/
 !05_du-lieu/iq-tho/tx0.dat
 !05_du-lieu/iq-tho/tx1.dat
 !05_du-lieu/iq-tho/mimo_ref.mat
+
+# Python
+__pycache__/
+*.pyc

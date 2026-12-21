@@ -6,7 +6,7 @@ Tài liệu dành cho **Thành & Thiện** nắm chắc kiến trúc máy thu MI
 
 ## 1. Vì sao chuyển sang chuỗi của Nhật (không trộn 5G Toolbox cũ)
 
-- Phần cũ (`02_mo-phong/tham-chieu-5g-toolbox/`) vẫn được giữ nguyên để tham khảo.
+- Phần cũ (`02_mo-phong/tham-chieu-5g-toolbox/`) đã xoá khỏi main ngày 21/12/2026; xem lại: `git show 940164c:02_mo-phong/tham-chieu-5g-toolbox/README.md`.
 - Máy phát và máy thu thực tế trên hai bo N210 ở 144 MHz dùng **toàn bộ chuỗi của Nhật** trong `02_mo-phong/`:
   1. **Ô DC:** chuỗi của Nhật bỏ ô DC (chỉ số FFT 1) để tránh rò sóng mang (LO leakage) trên bo thật, còn chuỗi 5G Toolbox cũ đặt sóng mang con ở ô DC nên không trộn lẫn hai chuỗi được.
   2. **Đồng bộ & CFO:** chuỗi của Nhật có sẵn preamble Zadoff-Chu lặp đôi 548 mẫu ở cả 2 anten, tách bằng Schmidl-Cox + ZC 512 và DMRS 2 cổng trực giao OCC.

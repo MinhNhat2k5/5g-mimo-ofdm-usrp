@@ -83,7 +83,7 @@ Không nối thẳng RF1 sang RF2 khi chưa có suy hao. Bắt đầu bằng bi�
 
 Phần phải sửa so với code hiện có:
 - `ghi_tx_file.m`, `thu_file.m`, `layKhungTuDong.m`: đang chỉ xử lý một luồng.
-- `phat_thu_loopback.py` và hai file `.grc`: đang đặt 2,45 GHz, anten `TX/RX` và `RX2`, gain RF, một bo.
+- `phat_thu_loopback.py` và hai file `.grc`: đang đặt 2,45 GHz, anten `TX/RX` và `RX2`, gain RF, một bo. (Đã xoá ngày 21/12/2026.)
 
 **Nhật chốt 12/12/2026:** preamble phát ở **cả hai anten** (bước 2f chỉ phát ở anten 1), vì khi RX2 đặt gần TX2 và xa TX1, preamble chỉ từ TX1 đến RX2 sẽ yếu. Chi tiết: `04_kiem-thu/testplan_buoc4b.md`.
 

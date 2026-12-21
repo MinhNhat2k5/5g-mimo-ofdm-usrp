@@ -21,6 +21,8 @@ File test: `test_kiem_rx.py`. Bản ghi giả dựng từ `tx.dat` thật: nhân
 
 ## 2. `phat_thu_loopback.py`: phát và thu SISO một bo, card RF
 
+**Đã xoá khỏi repo ngày 21/12/2026** (cùng `test_phat_thu_loopback.py`). Mục này giữ làm lịch sử; xem lại code: `git show 940164c:03_phan-cung-usrp/phat_thu_loopback.py`.
+
 **Không dùng với card Basic TX/RX.** Giữ lại để tham khảo; thay bằng `phat_thu_mimo.py`.
 
 **Yêu cầu:** phát `tx.dat` lặp, ghi `rx.dat` đủ số mẫu rồi tự dừng. `--gia` chạy bằng bo giả trong GNU Radio.
