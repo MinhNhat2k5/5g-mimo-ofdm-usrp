@@ -7,9 +7,12 @@
 goc = fileparts(fileparts(fileparts(mfilename('fullpath'))));
 run(fullfile(goc, 'startup.m'));
 if ~exist('tenFile', 'var'),    tenFile = {'rx0.dat', 'rx1.dat'}; end
+if ~exist('tenRef', 'var'),     tenRef = 'mimo_ref.mat'; end
+if ~exist('soCapLoc', 'var'),   soCapLoc = 5; end
 if ~exist('thuMuc', 'var'),     thuMuc = fullfile(goc, '05_du-lieu', 'iq-tho'); end
 if ~exist('thuMucHinh', 'var'), thuMucHinh = fullfile(goc, '06_ket-qua', 'hinh'); end
-ref = load(fullfile(thuMuc, 'mimo_ref.mat'), 'p', 'bits');
+ref = load(fullfile(thuMuc, tenRef));                     % p, bits; thêm ldpc nếu phát có mã kênh (H4)
+ref.p.soCapLoc = soCapLoc;
 
 % 1) Đọc hai file, kiểm mức thu của từng bo trước khi giải.
 rx0 = docFileIQ(fullfile(thuMuc, tenFile{1}));
@@ -28,8 +31,20 @@ for r = 1:2
     end
 end
 
+% 1b) Căn thời gian giữa hai bo nếu bị lệch (T1).
+[rx, lechMau] = canHaiAnten(rx, ref.p);
+if lechMau ~= 0
+    fprintf('Đã bù lệch giữa hai bo: %d mẫu (%.2f us ở 100/12 MS/s)\n', lechMau, lechMau/(100e6/12)*1e6);
+else
+    fprintf('Hai bo đồng bộ (lệch 0 mẫu).\n');
+end
+
 % 2) Giải mọi slot.
+fprintf('Lọc ước lượng kênh: trung bình trượt %d cặp DMRS.\n', ref.p.soCapLoc);
 kq = giaiDong(rx, ref.p, ref.bits);
+if kq.nBoQua > 0
+    fprintf('Đã bỏ qua %d đoạn không có preamble hợp lệ (khoảng lặng/nhiễu).\n', kq.nBoQua);
+end
 if isempty(kq.nLoi)
     fprintf('Không tìm được khung nào: kiểm tra bên phát có chạy, samp_rate, tần số, mức thu.\n');
     return
@@ -42,6 +57,19 @@ end
 for t = 1:2
     fprintf('Luồng %d: BER %.2e, EVM trung bình %.1f%% (đạt khi < 15%%)\n', ...
         t, mean(kq.nLoi(t, :)) / nBit, 100*mean(kq.evm(t, :)));
+end
+
+% 2b) H4: bộ phát có mã LDPC thì giải mã từng slot, so với bit thông tin gốc.
+if isfield(ref, 'ldpc')
+    nSlot = size(kq.xSlot, 3);
+    kq.loiKhoi = false(1, nSlot);  kq.nLoiTin = zeros(1, nSlot);
+    for s = 1:nSlot
+        [tbHat, kq.loiKhoi(s)] = giaiMaLDPC(kq.xSlot(:, :, s), ref.p, ref.ldpc);
+        kq.nLoiTin(s) = sum(tbHat ~= ref.ldpc.tb);
+    end
+    fprintf('LDPC tốc độ %.2f: %d/%d slot sai CRC, BER sau giải mã %.2e (BER thô %.2e)\n', ...
+        ref.ldpc.tocDo, sum(kq.loiKhoi), nSlot, sum(kq.nLoiTin) / (nSlot*ref.ldpc.tbs), ...
+        sum(kq.nLoi, 'all') / (nSlot*numel(ref.bits)));
 end
 
 % 3) Kênh: đường chéo phụ cho biết hai luồng trộn vào nhau nhiều hay ít.

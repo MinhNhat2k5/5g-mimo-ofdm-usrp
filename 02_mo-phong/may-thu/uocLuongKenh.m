@@ -31,6 +31,10 @@ for r = 1:nRx
     Yr = Y(:, :, r);
     z = Yr(p.idxDMRS(:,1)) ./ p.symDMRS(:,1) .* doc(k);
     hCap = [(z(a) + z(b))/2, (z(a) - z(b))/2];        % cột t = anten phát t
+    if isfield(p, 'soCapLoc') && p.soCapLoc > 1
+        % Lọc trượt sau khi bỏ dốc pha luiFFT (kênh đổi chậm theo tần số) để giảm nhiễu trước nội suy.
+        hCap = movmean(hCap, p.soCapLoc, 1);
+    end
     for t = 1:p.nLop
         h = interp1(kGiua, hCap(:, t), (1:p.nSC).', 'linear', 'extrap') ./ doc;
         H(:, :, r, t) = repmat(h, 1, p.nSym);

@@ -55,10 +55,21 @@ run('07_lo-trinh-5-buoc/buoc-4_usrp-cap/ghi_tx_mimo.m')
 Phải thấy:
 
 ```
-Đã ghi tx0.dat, tx1.dat: mỗi file 241483 mẫu (29.0 ms ở 100/12 MS/s), 20 khung, đỉnh I/Q 0.800, 0 giá trị bị cắt ±1
+Đã ghi tx0.dat, tx1.dat: mỗi file 241483 mẫu (29.0 ms ở 100/12 MS/s), 20 khung, gPhat 0.707, đỉnh I/Q 1.000, ... giá trị bị cắt ±1 (...%)
+RMS mỗi anten (phần có tín hiệu): ... | ...
 ```
 
-Muốn 16QAM: gõ `modOrder = 16;` trước lệnh `run`. Nên chạy QPSK (mặc định) trước.
+Từ 19/12/2026 máy phát mặc định dùng `gPhat = 0.707` (việc H1, mạnh hơn bản cũ 3 dB). Vì vậy đỉnh I/Q chạm 1 và có vài giá trị bị cắt; tỉ lệ cắt phải dưới 0,1%. Số đúng điền lại sau lần chạy đầu. Muốn bộ cũ thì gõ `gPhat = 0.5;` trước `run`.
+
+**Các lựa chọn của máy phát** (đặt trước `run`; script tự xoá sau mỗi lần chạy, chạy trơn là về mặc định QPSK):
+
+| Lựa chọn | Tác dụng | Phải đổi ở bên Ubuntu và bên thu |
+|---|---|---|
+| `modOrder = 16; hauTo = '_16qam';` | Bộ 16QAM riêng, không đè bộ QPSK (H3) | `--tx tx0_16qam.dat tx1_16qam.dat`; trên Windows `tenRef = 'mimo_ref_16qam.mat';` |
+| `gPhat = 0.85; soLanPAPR = 2;` | Giảm PAPR rồi phát mạnh hơn (H2). Cả nhóm quyết trước khi dùng | Không |
+| `maKenh = true;` | Mã LDPC tốc độ 0,5 (H4). `thu_mimo.m` tự giải mã, in BER sau giải mã | Không |
+
+Nên chạy bộ QPSK mặc định trước. Đổi lựa chọn nào cũng phải chép lại hai file `.dat` sang Ubuntu và giữ đúng file `mimo_ref*.mat` đi kèm.
 
 **Ba file đi thành bộ.** Bit phát cố định (seed 1), nên chạy lại với cùng thiết lập cho ra đúng bộ cũ. Nhưng khi đổi `modOrder` hoặc sửa code máy phát, phải chép lại cả hai file `.dat` sang Ubuntu và giữ `mimo_ref.mat` mới. Dùng lẫn bit của hai bộ khác nhau thì BER khoảng 0,5.
 

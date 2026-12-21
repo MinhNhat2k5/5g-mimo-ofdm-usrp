@@ -46,6 +46,24 @@ p.gPhat = 0.5;
 % anten phát 1 nên cần nghe được preamble từ anten phát 2. SISO không bị ảnh hưởng.
 p.preambleMoiAnten = false;
 
+% --- Ngưỡng phát hiện preamble (T3: loại slot rác) ---
+% Đỉnh tương quan chuẩn hoá in [0, 1]. Đo 200 khung CFO +-3 kHz: nhiễu thuần max 0.0250 (1 cột)
+% và 0.0162 (2 cột); kênh TDL-C 100 ns SNR 10 dB min 0.1951. Chọn 0.15 (gấp 6x max nhiễu) để
+% loại toàn bộ đoạn nhiễu mà không bỏ nhầm khung thật kể cả khi có đa đường.
+p.nguongPreamble = 0.15;
+
+% --- Lọc nhiễu ước lượng kênh MIMO (T2) ---
+% Số cặp ô DMRS lấy trung bình trượt theo tần số sau khi bỏ dốc pha luiFFT.
+% Mặc định 1 để mọi bước mô phỏng cũ và test M5 giữ nguyên; thu_mimo.m đặt 5 (~1.4 dB lợi SNR).
+p.soCapLoc = 1;
+
+% --- Giảm đỉnh tín hiệu phát (H2, giamPAPR) ---
+% Số lần cắt đỉnh rồi lọc trên phần slot. 0 = tắt, để mọi bước cũ và file phát mặc định giữ nguyên.
+% nguongPAPR: mức cắt I, Q tính theo tầm DAC (1 = đúng mức DAC cắt). 0.95 cùng 2 lần lặp cho phép
+% nâng gPhat lên 0.85 mà mẫu bị DAC cắt < 0.1% (mô phỏng, xem testplan_nang-cap-may-phat.md).
+p.soLanPAPR  = 0;
+p.nguongPAPR = 0.95;
+
 % --- Ghi đè theo cặp tên/giá trị ---
 for k = 1:2:numel(varargin)
     ten = varargin{k};
