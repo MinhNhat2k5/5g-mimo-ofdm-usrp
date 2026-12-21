@@ -35,6 +35,7 @@ Chứng minh một bo USRP N210 (card Basic TX/Basic RX) **phát và thu đượ
 | B5b | kiem_rx + numpy cho B4b | 121/121 khung, không bão hoà, RMS +18 dB, **SNR ≥ 13,4 dB** (cận dưới) | ✅ chuyển giải mã |
 | B6 | `thu_file.m` trên Windows | 119 slot, **EVM TB 9,7%** (8,0–14,7%), **BER 2,96·10⁻⁴** (264 bit lỗi), SNR suy từ EVM ≈ 20 dB | ✅ |
 | B7 | Bit lỗi theo sóng mang con | **Cả 264 bit lỗi ở 1/288 sóng mang con** (41,656 MHz) = vạch nhiễu ngoài 41,65 MHz của B2; bỏ ô đó thì BER = 0 | ✅ tìm ra nguyên nhân |
+| B8 | Vẽ bộ hình báo cáo | 6 hình: EVM theo slot, phổ, tương quan preamble, chòm sao trước/sau cân bằng, đáp ứng kênh, chòm sao 119 slot | ✅ |
 
 ## 4. Kết luận đến hiện tại
 
@@ -57,10 +58,10 @@ Chứng minh một bo USRP N210 (card Basic TX/Basic RX) **phát và thu đượ
 
 | Loại | File |
 |---|---|
-| Log chữ (đưa vào LaTeX bằng `lstlisting`) | `B1a…B7_*.log` |
+| Log chữ (đưa vào LaTeX bằng `lstlisting`) | `B1a…B8_*.log` |
 | Ảnh flowgraph | `anh/B2_flowgraph-pho-nen.png`, `anh/B3_flowgraph-sin-144MHz.png` |
 | Ảnh phổ | `anh/B2_pho-nen-44MHz.png`, `anh/B3_pho-sin-144MHz.png`, `anh/B3b_pho-thao-anten-RF2.png` |
-| Ảnh kết quả | `anh/B6_chom-sao-qpsk.png` (chòm sao QPSK slot cuối, B6) |
+| Ảnh kết quả | `anh/B6_chom-sao-qpsk.png`, `anh/B7_loi-theo-song-mang.png`, `anh/B8_*.png` (6 hình, xem `B8_ve-hinh-bao-cao.md`) |
 | **Còn thiếu** | Ảnh chụp thật bo + anten (B1c) |
 | File dữ liệu | `github/Nguyen-Minh-Nhat/05_du-lieu/iq-tho/rx.dat` (lần biên độ 1,0; không lên git) |
 

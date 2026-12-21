@@ -125,6 +125,7 @@ Chép `log/<buoi>/du-lieu/rx_144M2.dat` sang `05_du-lieu/iq-tho/`, rồi trong M
 ```matlab
 tenFile = 'rx_144M2.dat'; run('07_lo-trinh-5-buoc/buoc-4_usrp-cap/thu_file.m')
 tenFile = 'rx_144M2.dat'; fThu = 44.2e6; run('07_lo-trinh-5-buoc/buoc-4_usrp-cap/phan_tich_loi.m')
+thuMucAnh = 'log/<buoi>/anh'; tienTo = 'B8_'; run('07_lo-trinh-5-buoc/buoc-4_usrp-cap/ve_hinh_bao_cao.m')   % 6 hình báo cáo
 ```
 
 `phan_tich_loi.m` mới nhận `fThu` (mặc định 44e6) để tính đúng tần số từng sóng mang con.

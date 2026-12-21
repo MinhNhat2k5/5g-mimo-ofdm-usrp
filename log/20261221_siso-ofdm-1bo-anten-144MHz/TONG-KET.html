@@ -89,6 +89,7 @@
   <tr><td>B5b</td><td>kiem_rx + numpy cho B4b</td><td>121/121 khung, không bão hoà, RMS +18 dB, <strong>SNR ≥ 13,4 dB</strong> (cận dưới)</td><td class="st ok">✅ chuyển giải mã</td></tr>
   <tr><td>B6</td><td><code>thu_file.m</code> trên Windows</td><td>119 slot, <strong>EVM TB 9,7%</strong> (8,0–14,7%), <strong>BER 2,96·10⁻⁴</strong> (264 bit lỗi), SNR suy từ EVM ≈ 20 dB</td><td class="st ok">✅</td></tr>
   <tr><td>B7</td><td>Bit lỗi theo sóng mang con</td><td><strong>Cả 264 bit lỗi ở 1/288 sóng mang con</strong> (41,656 MHz) = vạch nhiễu ngoài 41,65 MHz của B2; bỏ ô đó thì BER = 0</td><td class="st ok">✅ tìm ra nguyên nhân</td></tr>
+  <tr><td>B8</td><td>Vẽ bộ hình báo cáo</td><td>6 hình: EVM theo slot, phổ, tương quan preamble, chòm sao trước/sau cân bằng, đáp ứng kênh, chòm sao 119 slot</td><td class="st ok">✅</td></tr>
 </table></div>
 
 <h3>Hình ảnh</h3>
@@ -98,6 +99,14 @@
   <figure><img src="anh/B3b_pho-thao-anten-RF2.png" alt="Phổ khi tháo anten thu"><figcaption>B3b – Tháo anten thu (RF2) khi đang phát: vạch sin mất vào nền.</figcaption></figure>
   <figure><img src="anh/B7_loi-theo-song-mang.png" alt="Bit lỗi và EVM theo sóng mang con"><figcaption>B7 – Bit lỗi và EVM theo sóng mang con: mọi bit lỗi ở 41,656 MHz.</figcaption></figure>
   <figure><img src="anh/B6_chom-sao-qpsk.png" alt="Chòm sao QPSK sau giải mã"><figcaption>B6 – Chòm sao QPSK slot cuối sau giải mã bằng <code>thu_file.m</code>: EVM 8,6%.</figcaption></figure>
+</div>
+<div class="figs">
+  <figure><img src="anh/B8_evm-theo-slot.png" alt="B8 – EVM và bit lỗi từng slot: mọi slot dưới ngưỡng 15%."><figcaption>B8 – EVM và bit lỗi từng slot: mọi slot dưới ngưỡng 15%.</figcaption></figure>
+  <figure><img src="anh/B8_pho-tin-hieu-thu.png" alt="B8 – Phổ tín hiệu thu: băng 41,656–46,344 MHz, hai vạch nhiễu ngoài."><figcaption>B8 – Phổ tín hiệu thu: băng 41,656–46,344 MHz, hai vạch nhiễu ngoài.</figcaption></figure>
+  <figure><img src="anh/B8_tuong-quan-preamble.png" alt="B8 – Tương quan preamble: 121 đỉnh, trung vị 0,69."><figcaption>B8 – Tương quan preamble: 121 đỉnh, trung vị 0,69.</figcaption></figure>
+  <figure><img src="anh/B8_chom-sao-truoc-sau.png" alt="B8 – Chòm sao slot 1 trước và sau cân bằng kênh."><figcaption>B8 – Chòm sao slot 1 trước và sau cân bằng kênh.</figcaption></figure>
+  <figure><img src="anh/B8_dap-ung-kenh.png" alt="B8 – Biên độ và pha kênh ước lượng từ DMRS."><figcaption>B8 – Biên độ và pha kênh ước lượng từ DMRS.</figcaption></figure>
+  <figure><img src="anh/B8_chom-sao-moi-slot.png" alt="B8 – Chòm sao gộp 119 slot; cam: sóng mang con bị vạch nhiễu."><figcaption>B8 – Chòm sao gộp 119 slot; cam: sóng mang con bị vạch nhiễu.</figcaption></figure>
 </div>
 <div class="figs">
   <figure><img src="anh/B2_flowgraph-pho-nen.png" alt="Flowgraph khảo sát phổ nền"><figcaption>Flowgraph GRC khảo sát phổ nền (chỉ thu).</figcaption></figure>
@@ -125,10 +134,10 @@
 <h2>6. Bằng chứng cho báo cáo</h2>
 <div class="table-wrap"><table>
   <tr><th>Loại</th><th>File</th></tr>
-  <tr><td>Log chữ (đưa vào LaTeX bằng <code>lstlisting</code>)</td><td><code>B1a…B7_*.log</code></td></tr>
+  <tr><td>Log chữ (đưa vào LaTeX bằng <code>lstlisting</code>)</td><td><code>B1a…B8_*.log</code></td></tr>
   <tr><td>Ảnh flowgraph</td><td><code>anh/B2_flowgraph-pho-nen.png</code>, <code>anh/B3_flowgraph-sin-144MHz.png</code></td></tr>
   <tr><td>Ảnh phổ</td><td><code>anh/B2_pho-nen-44MHz.png</code>, <code>anh/B3_pho-sin-144MHz.png</code>, <code>anh/B3b_pho-thao-anten-RF2.png</code></td></tr>
-  <tr><td>Ảnh kết quả</td><td><code>anh/B6_chom-sao-qpsk.png</code> (chòm sao QPSK slot cuối, B6)</td></tr>
+  <tr><td>Ảnh kết quả</td><td><code>anh/B6_chom-sao-qpsk.png</code>, <code>anh/B7_loi-theo-song-mang.png</code>, <code>anh/B8_*.png</code> (6 hình, xem <code>B8_ve-hinh-bao-cao.md</code>)</td></tr>
   <tr><td><strong>Còn thiếu</strong></td><td>Ảnh chụp thật bo + anten (B1c)</td></tr>
   <tr><td>File dữ liệu</td><td><code>github/Nguyen-Minh-Nhat/05_du-lieu/iq-tho/rx.dat</code> (lần biên độ 1,0; không lên git)</td></tr>
 </table></div>
