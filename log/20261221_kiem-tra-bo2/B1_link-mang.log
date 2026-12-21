@@ -1,0 +1,3 @@
+carrier eno1: 1
+eno1             UP             192.168.10.1/24 
+usrp:eno1

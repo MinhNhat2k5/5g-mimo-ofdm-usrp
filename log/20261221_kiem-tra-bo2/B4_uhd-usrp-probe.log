@@ -1,0 +1,153 @@
+[INFO] [UHD] linux; GNU C++ version 13.3.0; Boost_108600; UHD_4.8.0.HEAD-release
+[INFO] [USRP2] Opening a USRP2/N-Series device...
+[INFO] [USRP2] Current recv frame size: 1472 bytes
+[INFO] [USRP2] Current send frame size: 1472 bytes
+[INFO] [USRP2] Detecting internal GPSDO.... 
+[INFO] [GPS] No GPSDO found
+[WARNING] [UHD] Unable to set the thread priority. Performance may be negatively affected.
+Please see the general application notes in the manual for instructions.
+EnvironmentError: OSError: error in pthread_setschedparam
+  _____________________________________________________
+ /
+|       Device: USRP2 / N-Series Device
+|     _____________________________________________________
+|    /
+|   |       Mboard: N210r4
+|   |   hardware: 2577
+|   |   mac-addr: 00:80:2f:32:29:ed
+|   |   ip-addr: 192.168.10.2
+|   |   subnet: 255.255.255.255
+|   |   gateway: 255.255.255.255
+|   |   gpsdo: none
+|   |   serial: 320AFD4
+|   |   FW Version: 12.4
+|   |   FPGA Version: 11.1
+|   |   
+|   |   Time sources:  none, external, _external_, mimo
+|   |   Clock sources: internal, external, mimo
+|   |   Sensors: mimo_locked, ref_locked
+|   |     _____________________________________________________
+|   |    /
+|   |   |       RX DSP: 0
+|   |   |   
+|   |   |   Freq range: -50.000 to 50.000 MHz
+|   |     _____________________________________________________
+|   |    /
+|   |   |       RX DSP: 1
+|   |   |   
+|   |   |   Freq range: -50.000 to 50.000 MHz
+|   |     _____________________________________________________
+|   |    /
+|   |   |       RX Dboard: A
+|   |   |   ID: Basic RX (0x0001)
+|   |   |   Serial: 3201499
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       RX Frontend: AB
+|   |   |   |   Name: BasicRX (AB)
+|   |   |   |   Antennas: 
+|   |   |   |   Sensors: 
+|   |   |   |   Freq range: -250.000 to 250.000 MHz
+|   |   |   |   Gain Elements: None
+|   |   |   |   Bandwidth range: 500000000.0 to 500000000.0 step 0.0 Hz
+|   |   |   |   Connection Type: IQ
+|   |   |   |   Uses LO offset: No
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       RX Frontend: BA
+|   |   |   |   Name: BasicRX (BA)
+|   |   |   |   Antennas: 
+|   |   |   |   Sensors: 
+|   |   |   |   Freq range: -250.000 to 250.000 MHz
+|   |   |   |   Gain Elements: None
+|   |   |   |   Bandwidth range: 500000000.0 to 500000000.0 step 0.0 Hz
+|   |   |   |   Connection Type: QI
+|   |   |   |   Uses LO offset: No
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       RX Frontend: A
+|   |   |   |   Name: BasicRX (A)
+|   |   |   |   Antennas: 
+|   |   |   |   Sensors: 
+|   |   |   |   Freq range: -250.000 to 250.000 MHz
+|   |   |   |   Gain Elements: None
+|   |   |   |   Bandwidth range: 250000000.0 to 250000000.0 step 0.0 Hz
+|   |   |   |   Connection Type: I
+|   |   |   |   Uses LO offset: No
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       RX Frontend: B
+|   |   |   |   Name: BasicRX (B)
+|   |   |   |   Antennas: 
+|   |   |   |   Sensors: 
+|   |   |   |   Freq range: -250.000 to 250.000 MHz
+|   |   |   |   Gain Elements: None
+|   |   |   |   Bandwidth range: 250000000.0 to 250000000.0 step 0.0 Hz
+|   |   |   |   Connection Type: Q
+|   |   |   |   Uses LO offset: No
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       RX Codec: A
+|   |   |   |   Name: ads62p44
+|   |   |   |   Gain range digital: 0.0 to 6.0 step 0.5 dB
+|   |   |   |   Gain range fine: 0.0 to 0.5 step 0.1 dB
+|   |     _____________________________________________________
+|   |    /
+|   |   |       TX DSP: 0
+|   |   |   
+|   |   |   Freq range: -200.000 to 200.000 MHz
+|   |     _____________________________________________________
+|   |    /
+|   |   |       TX Dboard: A
+|   |   |   ID: Basic TX (0x0000)
+|   |   |   Serial: 320A874
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       TX Frontend: AB
+|   |   |   |   Name: BasicTX (AB)
+|   |   |   |   Antennas: 
+|   |   |   |   Sensors: 
+|   |   |   |   Freq range: -250.000 to 250.000 MHz
+|   |   |   |   Gain Elements: None
+|   |   |   |   Bandwidth range: 500000000.0 to 500000000.0 step 0.0 Hz
+|   |   |   |   Connection Type: IQ
+|   |   |   |   Uses LO offset: No
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       TX Frontend: BA
+|   |   |   |   Name: BasicTX (BA)
+|   |   |   |   Antennas: 
+|   |   |   |   Sensors: 
+|   |   |   |   Freq range: -250.000 to 250.000 MHz
+|   |   |   |   Gain Elements: None
+|   |   |   |   Bandwidth range: 500000000.0 to 500000000.0 step 0.0 Hz
+|   |   |   |   Connection Type: QI
+|   |   |   |   Uses LO offset: No
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       TX Frontend: A
+|   |   |   |   Name: BasicTX (A)
+|   |   |   |   Antennas: 
+|   |   |   |   Sensors: 
+|   |   |   |   Freq range: -250.000 to 250.000 MHz
+|   |   |   |   Gain Elements: None
+|   |   |   |   Bandwidth range: 250000000.0 to 250000000.0 step 0.0 Hz
+|   |   |   |   Connection Type: I
+|   |   |   |   Uses LO offset: No
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       TX Frontend: B
+|   |   |   |   Name: BasicTX (B)
+|   |   |   |   Antennas: 
+|   |   |   |   Sensors: 
+|   |   |   |   Freq range: -250.000 to 250.000 MHz
+|   |   |   |   Gain Elements: None
+|   |   |   |   Bandwidth range: 250000000.0 to 250000000.0 step 0.0 Hz
+|   |   |   |   Connection Type: Q
+|   |   |   |   Uses LO offset: No
+|   |   |     _____________________________________________________
+|   |   |    /
+|   |   |   |       TX Codec: A
+|   |   |   |   Name: ad9777
+|   |   |   |   Gain Elements: None
+

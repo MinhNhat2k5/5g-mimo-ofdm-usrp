@@ -1,0 +1,11 @@
+[INFO] [UHD] linux; GNU C++ version 13.3.0; Boost_108600; UHD_4.8.0.HEAD-release
+--------------------------------------------------
+-- UHD Device 0
+--------------------------------------------------
+Device Address:
+    serial: 320AFD4
+    addr: 192.168.10.2
+    name: 
+    type: usrp2
+
+

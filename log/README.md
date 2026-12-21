@@ -7,6 +7,7 @@ Bằng chứng của mọi lệnh đã chạy trên Ubuntu, để làm báo cáo
 | Ngày | Thư mục | Nội dung | Kết quả chính |
 |---|---|---|---|
 | 10/12/2026 | [`20261210_ket-noi-probe-bo1/`](20261210_ket-noi-probe-bo1/) | Kết nối bo 1, đọc thông tin bo | N210 r4, card Basic TX/RX |
+| 21/12/2026 | [`20261221_kiem-tra-bo2/`](20261221_kiem-tra-bo2/README.md) | Kết nối và đọc thông tin bo 2 | N210 r4 serial 320AFD4, card Basic TX/RX, giống bo 1 |
 | 21/12/2026 | [`20261221_siso-ofdm-1bo-anten-144MHz/`](20261221_siso-ofdm-1bo-anten-144MHz/README.md) | SISO-OFDM 5G NR qua anten 144 MHz, một bo | Bắt đủ 121/121 khung qua anten; chờ BER/EVM (B6) |
 
 ## Quy ước
