@@ -12,7 +12,7 @@ Tài liệu khác của bước 2d, cùng thư mục:
 
 ## 1. Bước 2d làm gì
 
-Máy phát và máy thu mỗi bên có một bộ dao động riêng. Hai bộ không bao giờ chạy đúng cùng tần số; chênh lệch đó là **CFO** (carrier frequency offset). Bo N210 dùng dao động TCXO sai số khoảng 2.5 ppm; ở 2.45 GHz là khoảng ±6 kHz mỗi bo.
+Máy phát và máy thu mỗi bên có một bộ dao động riêng. Hai bộ không bao giờ chạy đúng cùng tần số; chênh lệch đó là **CFO** (carrier frequency offset). Bo N210 dùng dao động TCXO sai số khoảng 2.5 ppm; ở 2.45 GHz là khoảng ±6 kHz mỗi bo (dự định lúc làm 2d; nay bo chạy 144 MHz, chỉ khoảng ±0.36 kHz).
 
 CFO làm tín hiệu thu **quay pha liên tục** theo thời gian: mẫu thứ n bị nhân với exp(j2πf·n/fs). Hậu quả:
 - Đồng bộ của 2c hỏng: quay pha trong 512 mẫu làm tương quan triệt tiêu (đo: đúng 200/200 tới 7.5 kHz, chỉ 4/200 ở 10 kHz, 0/200 ở 15 kHz).

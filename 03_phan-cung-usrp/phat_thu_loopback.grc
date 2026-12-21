@@ -1,0 +1,147 @@
+options:
+  parameters:
+    author: Nhat
+    description: 'Buoc 4: phat tx.dat lap qua N210 (TX/RX), ghi rx.dat tu RX2. TX/RX -> suy hao 30 dB -> RX2.'
+    generate_options: qt_gui
+    id: phat_thu_loopback
+    output_language: python
+    title: Loopback N210 - phat tx.dat, ghi rx.dat
+  states:
+    coordinate: [8, 8]
+    state: enabled
+
+blocks:
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: N210 chi chay 100 MHz/N; mau tx.dat giu nguyen, khong resample
+    value: 100e6/13
+  states:
+    coordinate: [208, 12]
+    state: enabled
+- name: fc
+  id: variable
+  parameters:
+    comment: Phai nam trong dai daughterboard (xem uhd_usrp_probe)
+    value: 2.45e9
+  states:
+    coordinate: [320, 12]
+    state: enabled
+- name: tx_gain
+  id: variable_qtgui_range
+  parameters:
+    label: Gain TX (dB)
+    min_len: '200'
+    rangeType: float
+    start: '0'
+    step: '1'
+    stop: '31'
+    value: '10'
+    widget: counter_slider
+  states:
+    coordinate: [432, 12]
+    state: enabled
+- name: rx_gain
+  id: variable_qtgui_range
+  parameters:
+    label: Gain RX (dB)
+    min_len: '200'
+    rangeType: float
+    start: '0'
+    step: '1'
+    stop: '31'
+    value: '20'
+    widget: counter_slider
+  states:
+    coordinate: [584, 12]
+    state: enabled
+- name: nsamp
+  id: variable
+  parameters:
+    comment: So mau ghi vao rx.dat (2e6 ~ 0.26 s)
+    value: '2000000'
+  states:
+    coordinate: [736, 12]
+    state: enabled
+
+- name: tx_file
+  id: blocks_file_source
+  parameters:
+    file: ../05_du-lieu/iq-tho/tx.dat
+    repeat: 'True'
+    type: complex
+    vlen: '1'
+  states:
+    coordinate: [24, 160]
+    state: enabled
+- name: usrp_tx
+  id: uhd_usrp_sink
+  parameters:
+    ant0: TX/RX
+    center_freq0: fc
+    dev_addr: '"addr=192.168.10.2"'
+    gain0: tx_gain
+    nchan: '1'
+    otw: ''
+    samp_rate: samp_rate
+    type: fc32
+  states:
+    coordinate: [312, 140]
+    state: enabled
+- name: usrp_rx
+  id: uhd_usrp_source
+  parameters:
+    ant0: RX2
+    center_freq0: fc
+    dev_addr: '"addr=192.168.10.2"'
+    gain0: rx_gain
+    nchan: '1'
+    otw: ''
+    samp_rate: samp_rate
+    type: fc32
+  states:
+    coordinate: [24, 320]
+    state: enabled
+- name: head
+  id: blocks_head
+  parameters:
+    num_items: nsamp
+    type: complex
+    vlen: '1'
+  states:
+    coordinate: [312, 336]
+    state: enabled
+- name: rx_file
+  id: blocks_file_sink
+  parameters:
+    append: 'False'
+    file: ../05_du-lieu/iq-tho/rx.dat
+    type: complex
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    coordinate: [520, 320]
+    state: enabled
+- name: pho_thu
+  id: qtgui_freq_sink_x
+  parameters:
+    bw: samp_rate
+    fc: fc
+    fftsize: '1024'
+    name: '"Pho thu tu RX2"'
+    nconnections: '1'
+    type: complex
+    ymax: '0'
+    ymin: '-120'
+  states:
+    coordinate: [312, 440]
+    state: enabled
+
+connections:
+- [tx_file, '0', usrp_tx, '0']
+- [usrp_rx, '0', head, '0']
+- [head, '0', rx_file, '0']
+- [usrp_rx, '0', pho_thu, '0']
+
+metadata:
+  file_format: 1
