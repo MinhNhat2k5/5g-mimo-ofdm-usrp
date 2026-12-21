@@ -9,7 +9,7 @@ Trước khi phát, xem quanh 44 MHz có nhiễu hoặc tín hiệu lạ không.
 - Bo 1 (192.168.10.2), anten VERT400 ở RF1, RF2; **không phát gì**.
 - Flowgraph `github/Nguyen-Minh-Nhat/03_phan-cung-usrp/pho_nen_44mhz.grc`: UHD USRP Source (Sync `No Sync`, subdev `A:A`, 100e6/12 S/s, fc 44 MHz, gain 0, không tên anten) → QT GUI Frequency Sink (FFT 2048).
 
-![Flowgraph](anh/20261221_B2_flowgraph-pho-nen.png)
+![Flowgraph](anh/B2_flowgraph-pho-nen.png)
 
 ## Lệnh
 
@@ -19,7 +19,7 @@ cd ~/Documents/ET4240E_TTVT && ~/apps/GNU/radioconda/bin/python github/Nguyen-Mi
 
 ## Kết quả
 
-Log: `20261221_B2_pho-nen-44MHz.log`
+Log: `B2_pho-nen-44MHz.log`
 
 | Mục | Kết quả |
 |---|---|
@@ -27,7 +27,7 @@ Log: `20261221_B2_pho-nen-44MHz.log`
 | Thời gian chạy | ~47,6 s |
 | Mất mẫu | 1 lần tràn (overflow `O`) trong 47,6 s; `DD` (2 gói mất) cuối log, nhiều khả năng lúc đóng cửa sổ |
 
-![Phổ nền 44 MHz](anh/20261221_B2_pho-nen-44MHz.png)
+![Phổ nền 44 MHz](anh/B2_pho-nen-44MHz.png)
 
 Đọc phổ (trục ngang 40–48 MHz, trục dọc dB tương đối so với tầm ADC):
 

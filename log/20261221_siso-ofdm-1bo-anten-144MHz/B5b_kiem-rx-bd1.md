@@ -6,7 +6,7 @@
 cd ~/Documents/ET4240E_TTVT/github/Nguyen-Minh-Nhat && ~/apps/GNU/radioconda/bin/python 03_phan-cung-usrp/kiem_rx.py 2>&1 | tee ~/Documents/ET4240E_TTVT/log/20261221_B5b_kiem-rx-bd1.log
 ```
 
-Đo thêm SNR bằng numpy (Claude chạy, Nhật đồng ý, chỉ đọc file; log `20261221_B5b_snr-numpy.log`): FFT 512 điểm trên 3 đoạn (bắt đầu ở mẫu 100 000, 400 000, 700 000; mỗi đoạn 400 khối), so công suất ô tín hiệu (1–144 mỗi phía) với ô trống (154–190 mỗi phía).
+Đo thêm SNR bằng numpy (Claude chạy, Nhật đồng ý, chỉ đọc file; log `B5b_snr-numpy.log`): FFT 512 điểm trên 3 đoạn (bắt đầu ở mẫu 100 000, 400 000, 700 000; mỗi đoạn 400 khối), so công suất ô tín hiệu (1–144 mỗi phía) với ô trống (154–190 mỗi phía).
 
 ## Kết quả
 

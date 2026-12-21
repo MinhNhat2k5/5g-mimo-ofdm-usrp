@@ -12,7 +12,7 @@ cd ~/Documents/ET4240E_TTVT/github/Nguyen-Minh-Nhat && ~/apps/GNU/radioconda/bin
 
 ## Kết quả
 
-Log: `20261221_B5_kiem-rx.log`
+Log: `B5_kiem-rx.log`
 
 | Mục | Giá trị | Nhận xét |
 |---|---|---|

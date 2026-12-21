@@ -14,9 +14,9 @@ cd ~/Documents/ET4240E_TTVT && ~/apps/GNU/radioconda/bin/python github/Nguyen-Mi
 
 ## Kết quả
 
-Log: `20261221_B3b_thao-anten.log`. Mở bo bình thường, không có `O`, `U`, `D` (chỉ cảnh báo ưu tiên luồng, bỏ qua được).
+Log: `B3b_thao-anten.log`. Mở bo bình thường, không có `O`, `U`, `D` (chỉ cảnh báo ưu tiên luồng, bỏ qua được).
 
-![Phổ khi tháo anten RF2](anh/20261221_B3b_pho-thao-anten-RF2.png)
+![Phổ khi tháo anten RF2](anh/B3b_pho-thao-anten-RF2.png)
 
 | Mục | Có anten RF2 (B3) | Tháo anten RF2 (B3b) |
 |---|---|---|

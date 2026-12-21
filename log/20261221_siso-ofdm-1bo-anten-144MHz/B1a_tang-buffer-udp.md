@@ -18,7 +18,7 @@ cd ~/Documents/ET4240E_TTVT && sysctl net.core.rmem_max net.core.wmem_max 2>&1 |
 
 ## Kết quả
 
-Log: `20261221_B1a_tang-buffer-udp.log`
+Log: `B1a_tang-buffer-udp.log`
 
 | Tham số | Trước | Sau |
 |---|---|---|

@@ -10,7 +10,7 @@ Kiểm tra bo 1 phát được ở 144 MHz qua anten RF1 và thu lại qua anten
 - Flowgraph `github/Nguyen-Minh-Nhat/03_phan-cung-usrp/sin_144mhz.grc` = flowgraph B2 + nhánh phát:
   Signal Source (Cosine, 100 kHz, biên độ 0,3, 100e6/12 S/s) → UHD USRP Sink (No Sync, subdev `A:A`, fc 144 MHz, gain 0, không tên anten).
 
-![Flowgraph](anh/20261221_B3_flowgraph-sin-144MHz.png)
+![Flowgraph](anh/B3_flowgraph-sin-144MHz.png)
 
 ## Lệnh
 
@@ -20,9 +20,9 @@ cd ~/Documents/ET4240E_TTVT && ~/apps/GNU/radioconda/bin/python github/Nguyen-Mi
 
 ## Kết quả
 
-Log: `20261221_B3_sin-144MHz.log`. Mở bo bình thường, không có `O`, `U`, `D` trong log.
+Log: `B3_sin-144MHz.log`. Mở bo bình thường, không có `O`, `U`, `D` trong log.
 
-![Phổ khi phát sin](anh/20261221_B3_pho-sin-144MHz.png)
+![Phổ khi phát sin](anh/B3_pho-sin-144MHz.png)
 
 | Mục | Giá trị đọc trên hình |
 |---|---|

@@ -14,7 +14,7 @@ Thiết lập như B4 (bo 1, anten RF1/RF2 cách ~10 cm, subdev `A:A`, 144/44 MH
 
 ## Kết quả
 
-Log: `20261221_B4b_phat-thu-ofdm-siso-bd1.log`
+Log: `B4b_phat-thu-ofdm-siso-bd1.log`
 
 | Mục | Giá trị |
 |---|---|

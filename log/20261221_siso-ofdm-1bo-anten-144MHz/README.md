@@ -1,0 +1,30 @@
+# Buổi 21/12/2026 – SISO-OFDM 5G NR qua anten 144 MHz, một bo N210
+
+Tổng kết: [`TONG-KET.md`](TONG-KET.md). Bo 1 (192.168.10.2), card Basic TX/RX, anten VERT400 ở RF1 (phát) và RF2 (thu), phát 144 MHz / thu 44 MHz, 100e6/12 S/s.
+
+Các file trong thư mục đã bỏ tiền tố ngày `20261221_` (đổi tên ngày 21/12/2026 khi sắp xếp lại); lệnh trong các khối code giữ nguyên như lúc chạy, nên tên file `tee` trong lệnh vẫn có tiền tố cũ.
+
+| Bước | Việc | Log | Ghi chú | Ảnh | Kết quả |
+|---|---|---|---|---|---|
+| B1a | Tăng buffer UDP | `B1a_tang-buffer-udp.log` | [`B1a_tang-buffer-udp.md`](B1a_tang-buffer-udp.md) | — | Đạt |
+| B1b | Ping bo 1 | `B1b_ping-bo1.log` | [`B1b_ping-bo1.md`](B1b_ping-bo1.md) | — | Đạt |
+| B1c | Gắn anten VERT400 vào RF1, RF2 | — | — | **Còn thiếu** ảnh thật bo + anten | Đã gắn |
+| B2 | Khảo sát phổ nền 44 MHz (chỉ thu) | `B2_pho-nen-44MHz.log` | [`B2_pho-nen-44MHz.md`](B2_pho-nen-44MHz.md) | `anh/B2_pho-nen-44MHz.png`, `anh/B2_flowgraph-pho-nen.png` | Đạt |
+| B3 | Sóng sin 144 MHz qua anten | `B3_sin-144MHz.log` | [`B3_sin-144MHz.md`](B3_sin-144MHz.md) | `anh/B3_pho-sin-144MHz.png`, `anh/B3_flowgraph-sin-144MHz.png` | Đạt, ~57 dB trên nền |
+| B3b | Tháo anten thu khi đang phát | `B3b_thao-anten.log` | [`B3b_thao-anten.md`](B3b_thao-anten.md) | `anh/B3b_pho-thao-anten-RF2.png` | Đạt, vạch giảm ≥ 50 dB |
+| B4 | Phát `tx.dat` biên độ 0,1, ghi `rx.dat` | `B4_phat-thu-ofdm-siso.log` | [`B4_phat-thu-ofdm-siso.md`](B4_phat-thu-ofdm-siso.md) | — | Đạt (1e6 mẫu, không mất mẫu) |
+| B5 | `kiem_rx.py` cho B4 | `B5_kiem-rx.log` | [`B5_kiem-rx.md`](B5_kiem-rx.md) | — | 121 khung, SNR ~6,7 dB: quá yếu |
+| B4b | Phát lại với biên độ 1,0 | `B4b_phat-thu-ofdm-siso-bd1.log` | [`B4b_phat-thu-ofdm-siso-bd1.md`](B4b_phat-thu-ofdm-siso-bd1.md) | — | Đạt |
+| B5b | `kiem_rx.py` + numpy cho B4b | `B5b_kiem-rx-bd1.log`, `B5b_snr-numpy.log` | [`B5b_kiem-rx-bd1.md`](B5b_kiem-rx-bd1.md) | — | 121 khung, SNR ≥ 13,4 dB (cận dưới) |
+| B6 | `thu_file.m` trên Windows | | | Chòm sao (MATLAB tự lưu `buoc4_chom-sao-bo.png`) | Chưa làm |
+
+## Ảnh cho báo cáo
+
+| # | Ảnh | Bước | Dùng cho |
+|---|---|---|---|
+| 1 | Ảnh thật bo N210 + 2 anten VERT400 + laptop (**chưa có**) | B1c | Thiết lập thí nghiệm |
+| 2 | `anh/B2_flowgraph-pho-nen.png` | B2 | Phần mềm điều khiển bo |
+| 3 | `anh/B2_pho-nen-44MHz.png` | B2 | Nhiễu nền |
+| 4 | `anh/B3_pho-sin-144MHz.png` | B3 | Kiểm tra đường truyền |
+| 5 | `anh/B3b_pho-thao-anten-RF2.png` | B3b | Chứng minh truyền qua không khí |
+| 6 | Chòm sao QPSK (MATLAB, **chưa có**) | B6 | Kết quả chính |

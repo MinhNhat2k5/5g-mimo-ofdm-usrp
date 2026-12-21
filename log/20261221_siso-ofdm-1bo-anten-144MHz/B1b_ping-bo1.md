@@ -12,7 +12,7 @@ cd ~/Documents/ET4240E_TTVT && ping -c 3 192.168.10.2 2>&1 | tee log/20261221_B1
 
 ## Kết quả
 
-Log: `20261221_B1b_ping-bo1.log`
+Log: `B1b_ping-bo1.log`
 
 | Mục | Giá trị |
 |---|---|

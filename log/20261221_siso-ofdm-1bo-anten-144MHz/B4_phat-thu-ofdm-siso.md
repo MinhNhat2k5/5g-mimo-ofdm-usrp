@@ -18,7 +18,7 @@ cd ~/Documents/ET4240E_TTVT/github/Nguyen-Minh-Nhat && ~/apps/GNU/radioconda/bin
 
 ## Kết quả
 
-Log: `20261221_B4_phat-thu-ofdm-siso.log`
+Log: `B4_phat-thu-ofdm-siso.log`
 
 | Mục | Giá trị |
 |---|---|

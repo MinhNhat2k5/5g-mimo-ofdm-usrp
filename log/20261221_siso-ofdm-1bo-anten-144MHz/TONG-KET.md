@@ -1,6 +1,6 @@
 # Tổng kết buổi thí nghiệm 21/12/2026 – SISO-OFDM 5G NR qua anten 144 MHz, một bo N210
 
-Người chạy: Nhật (Ubuntu, GNU Radio 3.10.12, UHD 4.8.0). Chi tiết từng bước: các file `20261221_B*.md` trong thư mục này; bảng tổng: `README.md`.
+Người chạy: Nhật (Ubuntu, GNU Radio 3.10.12, UHD 4.8.0). Chi tiết từng bước: các file `B*.md` trong thư mục này; bảng tổng: `README.md`.
 
 ## 1. Mục tiêu buổi
 
@@ -56,9 +56,9 @@ Chứng minh một bo USRP N210 (card Basic TX/Basic RX) **phát và thu đượ
 
 | Loại | File |
 |---|---|
-| Log chữ (đưa vào LaTeX bằng `lstlisting`) | `20261221_B1a…B5b_*.log` |
-| Ảnh flowgraph | `anh/20261221_B2_flowgraph-pho-nen.png`, `anh/20261221_B3_flowgraph-sin-144MHz.png` |
-| Ảnh phổ | `anh/20261221_B2_pho-nen-44MHz.png`, `anh/20261221_B3_pho-sin-144MHz.png`, `anh/20261221_B3b_pho-thao-anten-RF2.png` |
+| Log chữ (đưa vào LaTeX bằng `lstlisting`) | `B1a…B5b_*.log` |
+| Ảnh flowgraph | `anh/B2_flowgraph-pho-nen.png`, `anh/B3_flowgraph-sin-144MHz.png` |
+| Ảnh phổ | `anh/B2_pho-nen-44MHz.png`, `anh/B3_pho-sin-144MHz.png`, `anh/B3b_pho-thao-anten-RF2.png` |
 | **Còn thiếu** | Ảnh chụp thật bo + anten (B1c); chòm sao + bảng BER/EVM từ `thu_file.m` (B6) |
 | File dữ liệu | `github/Nguyen-Minh-Nhat/05_du-lieu/iq-tho/rx.dat` (lần biên độ 1,0; không lên git) |
 

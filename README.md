@@ -17,7 +17,7 @@ Mục tiêu: viết bằng MATLAB một hệ thống phát/thu dữ liệu kiể
 
 1. [Giới thiệu đề tài và thuật ngữ (PDF)](01_tai-lieu/gioi-thieu/gioi-thieu-de-tai.pdf)
 2. [Kế hoạch MIMO 2x2 hai bo](01_tai-lieu/ke-hoach/KE-HOACH-MIMO-2BO.md) và [handoff](01_tai-lieu/ke-hoach/HANDOFF-MIMO.md)
-3. [Nhật ký thí nghiệm trên bo](log/README.md) và [tổng kết 21/12](log/20261221_TONG-KET.md)
+3. [Nhật ký thí nghiệm trên bo](log/README.md) và [tổng kết 21/12](log/20261221_siso-ofdm-1bo-anten-144MHz/TONG-KET.md)
 4. Phần việc của mình: `README.md` trong thư mục tương ứng
 
 ## Các thư mục
@@ -31,7 +31,7 @@ Mục tiêu: viết bằng MATLAB một hệ thống phát/thu dữ liệu kiể
 | [`05_du-lieu/`](05_du-lieu/) | File phát `tx*.dat` và tham chiếu `*_ref.mat`; file thu `rx*.dat` không lên git |
 | [`06_ket-qua/`](06_ket-qua/) | Hình kết quả mô phỏng và đo |
 | [`07_lo-trinh-5-buoc/`](07_lo-trinh-5-buoc/) | Script chạy từng bước 1–5 kèm tài liệu |
-| [`log/`](log/) | Nhật ký lệnh đã chạy trên bo: log, ghi chú, ảnh phổ (bằng chứng cho báo cáo) |
+| [`log/`](log/) | Nhật ký đo trên bo, mỗi buổi một thư mục `YYYYMMDD_ten-buoi/` (log, ghi chú, ảnh, tổng kết) |
 
 ## Luồng dữ liệu
 
