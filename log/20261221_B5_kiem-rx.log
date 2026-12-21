@@ -1,0 +1,4 @@
+rx.dat: 1000000 mẫu (120.0 ms ở 100/12 MS/s)
+RMS 0.0003, đỉnh |I|,|Q| 0.073, mẫu chạm biên 0.000%
+Tìm thấy 121 khung, SNR thô ~ -7.5 dB
+=> Tín hiệu yếu (RMS < 0.001): tăng gain TX/RX từng 5 dB.

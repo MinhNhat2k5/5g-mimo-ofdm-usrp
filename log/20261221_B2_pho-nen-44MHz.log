@@ -1,0 +1,11 @@
+[INFO] [UHD] linux; GNU C++ version 13.3.0; Boost_108600; UHD_4.8.0.HEAD-release
+[INFO] [USRP2] Opening a USRP2/N-Series device...
+[INFO] [USRP2] Current recv frame size: 1472 bytes
+[INFO] [USRP2] Current send frame size: 1472 bytes
+[INFO] [USRP2] Detecting internal GPSDO.... 
+[INFO] [GPS] No GPSDO found
+[WARNING] [UHD] Unable to set the thread priority. Performance may be negatively affected.
+Please see the general application notes in the manual for instructions.
+EnvironmentError: OSError: error in pthread_setschedparam
+usrp_source :error: In the last 47570 ms, 1 overflows occurred.
+DD

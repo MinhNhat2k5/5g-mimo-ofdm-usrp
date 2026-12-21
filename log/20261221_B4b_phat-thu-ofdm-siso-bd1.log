@@ -1,0 +1,12 @@
+[INFO] [UHD] linux; GNU C++ version 13.3.0; Boost_108600; UHD_4.8.0.HEAD-release
+[INFO] [USRP2] Opening a USRP2/N-Series device...
+[INFO] [USRP2] Current recv frame size: 1472 bytes
+[INFO] [USRP2] Current send frame size: 1472 bytes
+[WARNING] [UHD] Unable to set the thread priority. Performance may be negatively affected.
+Please see the general application notes in the manual for instructions.
+EnvironmentError: OSError: error in pthread_setschedparam
+Đỉnh I/Q phát ra: 1.000 (DAC tối đa 1)
+TX: 8333333.33 S/s, bo 1 144.000 MHz
+RX: 8333333.33 S/s, bo 1 44.000 MHz
+Đã ghi /home/nhat/Documents/ET4240E_TTVT/github/Nguyen-Minh-Nhat/05_du-lieu/iq-tho/rx.dat: 1000000 mẫu (120.0 ms)
+Thấy O, U, D hoặc L ở trên thì ghi lại. Nếu không: chép file sang Windows, chạy thu_file.m
