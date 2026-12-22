@@ -30,9 +30,4 @@ Timothy~M. Schmidl and Donald~C. Cox.
 \newblock {Study on channel model for frequencies from 0.5 to 100 GHz}.
 \newblock 3GPP TR 38.901.
 
-\bibitem{ts38212}
-{3GPP}.
-\newblock {NR; Multiplexing and channel coding}.
-\newblock 3GPP TS 38.212.
-
 \end{thebibliography}
