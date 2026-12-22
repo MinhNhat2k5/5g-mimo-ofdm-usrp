@@ -1,23 +1,25 @@
-# MIMO-OFDM theo chuẩn 5G NR trên USRP N210
+# SISO-OFDM theo chuẩn 5G NR trên USRP N210
 
 Đề tài môn ET4240E – Truyền thông vô tuyến (Wicomlab, HUST).
-Mục tiêu: viết bằng MATLAB một hệ thống phát/thu dữ liệu kiểu 5G NR (OFDM, MIMO 2x2), mô phỏng trước rồi chạy và đối chiếu trên bo USRP N210 thật, truyền không dây qua anten.
+Mục tiêu: viết bằng MATLAB một hệ thống phát/thu dữ liệu kiểu 5G NR (SISO-OFDM, một anten phát và một anten thu), mô phỏng trước rồi chạy và đối chiếu trên bo USRP N210 thật, truyền không dây qua anten.
 
-## Hiện trạng (21/12/2026)
+## Hiện trạng (22/12/2026)
 
 | Phần | Trạng thái |
 |---|---|
-| Mô phỏng SISO và MIMO 2x2 (bước 1–3) | Xong, có test |
-| Máy phát/thu MIMO 2x2 cho hai bo, nâng cấp T1–T3 (máy thu), H1–H4 (máy phát) | Xong trên mô phỏng, có test |
-| Bo thật | Hai N210 lắp card **Basic TX/Basic RX** (không tầng RF): phát **144 MHz**, thu đặt **44 MHz** (lấy mẫu dưới), anten **VERT400**, 100e6/12 S/s |
-| SISO qua anten, một bo | Đã phát/thu khung OFDM qua anten (21/12/2026), bắt đủ 121/121 khung; chờ BER/EVM bằng `thu_file.m`. Chi tiết: [`log/`](log/) |
-| MIMO 2x2 đồng thời hai bo | Cần cáp MIMO (chưa có). Hiện có: 1 laptop, 1 cổng mạng |
+| Mô phỏng SISO (bước 1–3) | Xong, có test |
+| SISO qua anten, một bo N210 | Xong (21/12/2026): 119 slot, EVM trung bình 9,7%, BER 2,96·10⁻⁴; mọi bit lỗi nằm ở một sóng mang con bị nhiễu ngoài. Chi tiết: [buổi đo 21/12](log/20261221_siso-ofdm-1bo-anten-144MHz/TONG-KET.md) |
+| Đối chiếu với mô phỏng cùng SNR | Xong (22/12/2026): EVM 8,13% trên bo, 8,27% khi mô phỏng, sau khi bỏ 3 sóng mang con gần vạch nhiễu. Chi tiết: [buổi 22/12](log/20261222_doi-chieu-mo-phong/README.md) |
+| Đo lại ở 144,2 MHz để tránh vạch nhiễu | Chưa đo. Lệnh: [HANDOFF-UBUNTU-144M2](01_tai-lieu/ke-hoach/HANDOFF-UBUNTU-144M2.md) |
+| Mở rộng MIMO 2x2 và các nâng cấp T1–T3, H1–H4 | Chỉ có trên mô phỏng, không thuộc báo cáo; riêng T3 dùng chung với máy thu SISO |
+
+Thiết lập bo: card **Basic TX/Basic RX** (không tầng RF), phát **144 MHz**, thu đặt **44 MHz** (lấy mẫu dưới), anten **VERT400**, 100e6/12 S/s.
 
 ## Người mới: đọc theo thứ tự này
 
-1. [Giới thiệu đề tài và thuật ngữ (PDF)](01_tai-lieu/gioi-thieu/gioi-thieu-de-tai.pdf)
-2. [Kế hoạch MIMO 2x2 hai bo](01_tai-lieu/ke-hoach/KE-HOACH-MIMO-2BO.md) và [handoff](01_tai-lieu/ke-hoach/HANDOFF-MIMO.md)
-3. [Nhật ký thí nghiệm trên bo](log/README.md) và [tổng kết 21/12](log/20261221_siso-ofdm-1bo-anten-144MHz/TONG-KET.md)
+1. [Báo cáo (PDF)](01_tai-lieu/bao-cao/latex-vi/BaoCao_SISO-OFDM_5G-NR.pdf) và [slide](01_tai-lieu/bao-cao/slide-vi/ET4240E_SISO-OFDM_5G-NR.pptx)
+2. [Giới thiệu thuật ngữ (PDF)](01_tai-lieu/gioi-thieu/gioi-thieu-de-tai.pdf), viết khi đề tài còn là MIMO
+3. [Nhật ký thí nghiệm trên bo](log/README.md)
 4. Phần việc của mình: `README.md` trong thư mục tương ứng
 
 ## Các thư mục
@@ -47,16 +49,19 @@ Máy phát và máy thu dùng chung cho mô phỏng và bo thật; chỉ khối 
 
 | Người | Phần |
 |---|---|
-| Nhật | Phần cứng, chạy bo, chuỗi phát/thu gốc |
-| Thành, Thiện | Nâng cấp máy thu (T1–T4) |
-| Hưng | Nâng cấp máy phát (H1–H4) |
+| Lê Triệu Hưng | Máy phát |
+| Nguyễn Chí Thành | Máy thu, phần đồng bộ: tìm khung, bù CFO, bù pha |
+| Đỗ Đức Thiện | Máy thu, phần giải mã: FFT, ước lượng kênh, cân bằng, giải điều chế, EVM/BER |
+| Nguyễn Minh Nhật | Kênh mô phỏng, phần cứng, đo trên bo, đối chiếu, tích hợp, báo cáo |
+
+Phần mở rộng MIMO (chỉ mô phỏng): Thành và Thiện làm T1–T3, Hưng làm H1–H4.
 
 ## Cách chạy
 
 **MATLAB (Windows):** cần Communications Toolbox và 5G Toolbox.
 
 ```matlab
-cd 'đường/dẫn/tới/5g-mimo-ofdm-usrp'
+cd 'đường/dẫn/tới/5g-siso-ofdm-usrp'
 startup                 % nạp path cho mọi thư mục code
 runtests('04_kiem-thu') % chạy toàn bộ test MATLAB
 ```

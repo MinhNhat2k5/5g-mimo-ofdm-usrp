@@ -16,7 +16,7 @@ Phần mềm phát, thu và script chạy hai bo **đã viết xong, đã qua te
 ## 2. Bối cảnh và quyết định
 
 - Đề tài ET4240E (HUST). **Nhật**: phần cứng, chạy bo. **Hưng**: nâng cấp máy phát. **Thành**: nâng cấp máy thu. Hai bạn làm trên code của Nhật.
-- Repo: nhánh `Nguyen-Minh-Nhat` của https://github.com/MinhNhat2k5/5g-mimo-ofdm-usrp. Gốc repo là thư mục `Project/` trên Windows.
+- Repo: nhánh `Nguyen-Minh-Nhat` của https://github.com/MinhNhat2k5/5g-siso-ofdm-usrp. Gốc repo là thư mục `Project/` trên Windows.
 - **Chia máy:** Windows có MATLAB R2025a (tạo file phát, giải file thu). Ubuntu không có MATLAB, chỉ có GNU Radio + UHD để chạy bo.
 
 Nhật đã chốt ngày 12/12/2026, **không hỏi lại**:

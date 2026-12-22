@@ -28,7 +28,7 @@ bit ─► [MÁY PHÁT: QAM → lưới → OFDM] ─► tín hiệu ═(nối t
 
 ## 2. Các file của bước 1 nằm ở đâu, để làm gì
 
-Thư mục gốc project trên máy Nhật là `E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project`. Trên GitHub, đó là gốc của repo `5g-mimo-ofdm-usrp`.
+Thư mục gốc project trên máy Nhật là `E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project`. Trên GitHub, đó là gốc của repo `5g-siso-ofdm-usrp`.
 
 ### File code (giải thích chi tiết trong [GIAI-THICH-CODE.md](GIAI-THICH-CODE.md))
 

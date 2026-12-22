@@ -1,4 +1,4 @@
-# Tạo slide thuyết trình SISO-OFDM từ template HUST (số liệu theo ../latex-vi/main.tex).
+# Tạo slide thuyết trình SISO-OFDM từ template HUST (số liệu theo ../latex-vi/BaoCao_SISO-OFDM_5G-NR.tex).
 #   python tao_slide.py <template.pptx> <file_ra.pptx>
 # Giữ trang tiêu đề (slide 3) và trang cảm ơn (slide 13) của template; slide mới dùng layout của template.
 import copy, os, sys
