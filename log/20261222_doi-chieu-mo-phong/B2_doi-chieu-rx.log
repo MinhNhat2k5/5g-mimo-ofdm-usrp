@@ -1,0 +1,9 @@
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+rx.dat: so với mô phỏng kênh phẳng + nhiễu trắng ở cùng SNR
+                       Bo thật     Mô phỏng
+Số slot giải được          119          119
+SNR đo ô trống (dB)      24.18        24.17
+EVM trung bình (%)        9.68         8.23
+BER                   2.96e-04     0.00e+00
+EVM trung vị ô 4–288      8.13         8.27   (%, bỏ 3 ô gần vạch nhiễu)
+EVM ô 1, 2, 3 (%)     [84.7 36.3 13.6]     [8.7 7.6 8.5]

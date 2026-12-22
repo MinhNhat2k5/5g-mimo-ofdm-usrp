@@ -1,0 +1,243 @@
+Running test_cfo
+......
+Done test_cfo
+__________
+
+Running test_chuoi_buoc1
+.
+Done test_chuoi_buoc1
+__________
+
+Running test_chuoi_buoc2a
+...
+Done test_chuoi_buoc2a
+__________
+
+Running test_chuoi_buoc2b
+...
+Done test_chuoi_buoc2b
+__________
+
+Running test_chuoi_buoc2c
+..
+Done test_chuoi_buoc2c
+__________
+
+Running test_chuoi_buoc2d
+..
+Done test_chuoi_buoc2d
+__________
+
+Running test_chuoi_buoc2e
+..
+Done test_chuoi_buoc2e
+__________
+
+Running test_chuoi_buoc2f
+...
+Done test_chuoi_buoc2f
+__________
+
+Running test_dac
+...
+Done test_dac
+__________
+
+Running test_dmrs
+....
+Done test_dmrs
+__________
+
+Running test_doi_chieu
+...
+Done test_doi_chieu
+__________
+
+Running test_dongbo
+......
+Done test_dongbo
+__________
+
+Running test_file_iq
+......
+Done test_file_iq
+__________
+
+Running test_kenh
+.......... ...
+Done test_kenh
+__________
+
+Running test_khuhoi_mimo
+.......... ..
+Done test_khuhoi_mimo
+__________
+
+Running test_luoi
+..
+Done test_luoi
+__________
+
+Running test_mimo
+.........
+Done test_mimo
+__________
+
+Running test_nang_cap_may_phat
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 15 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.500, đỉnh I/Q 0.800, 0 giá trị bị cắt ±1 (0.000%)
+RMS mỗi anten (phần có tín hiệu): 0.2607 | 0.2611
+......P7: EVM H1 7.75%, H2 6.79%
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.850, đỉnh I/Q 1.000, 12 giá trị bị cắt ±1 (0.012%)
+RMS mỗi anten (phần có tín hiệu): 0.4418 | 0.4424
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 15 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0_16qam.dat, tx1_16qam.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 6 giá trị bị cắt ±1 (0.006%)
+RMS mỗi anten (phần có tín hiệu): 0.3673 | 0.3684
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0_16qam.dat, tx1_16qam.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 6 giá trị bị cắt ±1 (0.006%)
+RMS mỗi anten (phần có tín hiệu): 0.3673 | 0.3684
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 15 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+. .P12: BER thô 2.11e-02 trên 9 slot
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 3 giá trị bị cắt ±1 (0.003%)
+RMS mỗi anten (phần có tín hiệu): 0.3685 | 0.3684
+LDPC: tốc độ mã 0.50, 7424 bit thông tin / slot, 14976 bit kênh / slot.
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+rx0.dat: 22162 mẫu, RMS 0.0084, chạm biên ADC 0.000%
+rx1.dat: 22162 mẫu, RMS 0.0080, chạm biên ADC 0.000%
+Hai bo đồng bộ (lệch 0 mẫu).
+Lọc ước lượng kênh: trung bình trượt 5 cặp DMRS.
+Slot  1: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.0%, cond(H) 2.6, SNR 53.5 | 61.1 dB
+Luồng 1: BER 0.00e+00, EVM trung bình 0.2% (đạt khi < 15%)
+Luồng 2: BER 0.00e+00, EVM trung bình 0.0% (đạt khi < 15%)
+LDPC tốc độ 0.50: 0/1 slot sai CRC, BER sau giải mã 0.00e+00 (BER thô 0.00e+00)
+Biên độ kênh (dB so với đường mạnh nhất), hàng = anten thu, cột = anten phát:
+    -0.0   -6.0
+    -8.0    0.0
+..
+Done test_nang_cap_may_phat
+__________
+
+Running test_nang_cap_may_thu
+.......... Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 103736 mẫu (12.4 ms ở 100/12 MS/s), 12 khung, gPhat 0.707, đỉnh I/Q 1.000, 60 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+rx0.dat: 103706 mẫu, RMS 0.0083, chạm biên ADC 0.000%
+rx1.dat: 103706 mẫu, RMS 0.0079, chạm biên ADC 0.000%
+Đã bù lệch giữa hai bo: 30 mẫu (3.60 us ở 100/12 MS/s)
+Lọc ước lượng kênh: trung bình trượt 5 cặp DMRS.
+Slot  1: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  2: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  3: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  4: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  5: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  6: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  7: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  8: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  9: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot 10: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Luồng 1: BER 0.00e+00, EVM trung bình 0.2% (đạt khi < 15%)
+Luồng 2: BER 0.00e+00, EVM trung bình 0.3% (đạt khi < 15%)
+Biên độ kênh (dB so với đường mạnh nhất), hàng = anten thu, cột = anten phát:
+    -0.0   -6.0
+    -8.0    0.0
+......
+Done test_nang_cap_may_thu
+__________
+
+Running test_nrParams
+.....
+Done test_nrParams
+__________
+
+Running test_ofdm
+.....
+Done test_ofdm
+__________
+
+Running test_phat_mimo
+......Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 15 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 15 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 15 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+.. .Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 25684 mẫu (3.1 ms ở 100/12 MS/s), 3 khung, gPhat 0.707, đỉnh I/Q 1.000, 15 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+.
+Done test_phat_mimo
+__________
+
+Running test_qam
+...
+Done test_qam
+__________
+
+Running test_thu_mimo
+.......... ..Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 87280 mẫu (10.5 ms ở 100/12 MS/s), 10 khung, gPhat 0.707, đỉnh I/Q 1.000, 50 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+rx0.dat: 83989 mẫu, RMS 0.0084, chạm biên ADC 0.000%
+rx1.dat: 83989 mẫu, RMS 0.0080, chạm biên ADC 0.000%
+Hai bo đồng bộ (lệch 0 mẫu).
+Lọc ước lượng kênh: trung bình trượt 5 cặp DMRS.
+Slot  1: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  2: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  3: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  4: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  5: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  6: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  7: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  8: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Slot  9: lỗi    0 |    0 bit / 7488, EVM   0.2 |   0.3%, cond(H) 2.6, SNR 52.2 | 50.0 dB
+Luồng 1: BER 0.00e+00, EVM trung bình 0.2% (đạt khi < 15%)
+Luồng 2: BER 0.00e+00, EVM trung bình 0.3% (đạt khi < 15%)
+Biên độ kênh (dB so với đường mạnh nhất), hàng = anten thu, cột = anten phát:
+     0.0   -6.0
+    -8.0   -0.0
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 87280 mẫu (10.5 ms ở 100/12 MS/s), 10 khung, gPhat 0.707, đỉnh I/Q 1.000, 50 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+.Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 87280 mẫu (10.5 ms ở 100/12 MS/s), 10 khung, gPhat 0.707, đỉnh I/Q 1.000, 50 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+Project path da nap: E:\HUST\ET4240E - Truyen Thong Vo Tuyen\Project
+Đã ghi tx0.dat, tx1.dat: mỗi file 87280 mẫu (10.5 ms ở 100/12 MS/s), 10 khung, gPhat 0.707, đỉnh I/Q 1.000, 50 giá trị bị cắt ±1 (0.015%)
+RMS mỗi anten (phần có tín hiệu): 0.3686 | 0.3692
+.
+Done test_thu_mimo
+__________
+
+Running test_uocluongkenh
+...
+Done test_uocluongkenh
+__________
+
+Running test_zmq
+......
+Done test_zmq
+__________
+
+                       Name                       Passed    Failed    Incomplete    Duration      Details   
+    __________________________________________    ______    ______    __________    ________    ____________
+
+    {'test_doi_chieu/testD1KhopKhiDungMoHinh'}    true      false       false       0.33989     {1×1 struct}
+    {'test_doi_chieu/testD2ChiRaVachNhieu'   }    true      false       false       0.21289     {1×1 struct}
+    {'test_doi_chieu/testD3DuTruong'         }    true      false       false       0.20867     {1×1 struct}
+
+TONG: 159 test, 159 pass, 0 fail, 0 incomplete
