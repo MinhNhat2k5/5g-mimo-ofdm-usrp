@@ -34,8 +34,8 @@ diary off
 
 1. **Bỏ 3 ô gần vạch nhiễu thì bo khớp mô phỏng: 8,13 % so với 8,27 %** (lệch 0,14 điểm %). Bo thật cư xử đúng như mô hình kênh phẳng + nhiễu trắng.
 2. Toàn bộ chênh lệch EVM trung bình (9,68 % so với 8,23 %) và toàn bộ BER nằm ở 3 ô thấp nhất, đúng chỗ vạch nhiễu ngoài 41,65 MHz (B7 buổi 21/12). Mô phỏng sạch không có chỗ xấu ở mép dưới, nên đây không phải lỗi của máy thu.
-3. Ở mép trên (khoảng 45,8–46,3 MHz) bo tốt hơn mô phỏng ~2 điểm %: nhiễu thật không trắng, thấp hơn ở xa tâm (bộ lọc CIC của bo, như ghi chú trong `doSNR.m`). Hệ quả: `doSNR` đo SNR trung bình hơi lệch so với từng ô, nhưng không ảnh hưởng kết luận.
-4. SNR đo ô trống 24,2 dB cao hơn 20 dB suy từ EVM ở B6: EVM gộp cả 3 ô hỏng; bỏ chúng đi thì EVM 8,1 % ứng với ~21,8 dB, phần còn lại do nhiễu không trắng (mục 3).
+3. Ở mép trên (khoảng 45,8–46,3 MHz) bo tốt hơn mô phỏng ~2 điểm %. Giả thuyết, **chưa kiểm**: nhiễu thật không trắng, thấp hơn ở xa tâm do bộ lọc CIC của bo (ghi chú trong `doSNR.m`). Nếu đúng, SNR đo ở ô trống (nằm ngoài băng) cao hơn SNR thật ở giữa băng.
+4. SNR đo ô trống (24,2 dB) cao hơn SNR suy từ EVM: EVM 8,1 % ứng với ~21,8 dB, chênh ~2,4 dB. Mô phỏng nhiễu trắng cũng có khoảng chênh này (EVM 8,2 % ở 24,2 dB), nên nguyên nhân không phải nhiễu của bo. Có lẽ do ước lượng kênh từ DMRS cũng dính nhiễu, làm EVM tăng thêm: khảo sát bước 4d (đường MIMO) đo được hệ số k ≈ 1,67, tức ~2,2 dB. Chưa đo riêng hệ số này cho SISO. Con số ~20 dB ở B6 thấp hơn nữa vì EVM ở đó gộp cả 3 ô hỏng.
 
 ## Kết luận
 
