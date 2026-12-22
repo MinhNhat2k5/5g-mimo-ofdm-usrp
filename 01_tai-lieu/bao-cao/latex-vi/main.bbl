@@ -1,0 +1,38 @@
+\begin{thebibliography}{1}
+
+\bibitem{goldsmith}
+Andrea Goldsmith.
+\newblock {\em Wireless Communications}.
+\newblock Cambridge University Press, 2005.
+
+\bibitem{tse}
+David Tse and Pramod Viswanath.
+\newblock {\em Fundamentals of Wireless Communication}.
+\newblock Cambridge University Press, 2005.
+
+\bibitem{ts38211}
+{3GPP}.
+\newblock {NR; Physical channels and modulation}.
+\newblock 3GPP TS 38.211.
+
+\bibitem{n210}
+{Ettus Research}.
+\newblock {USRP N200/N210 Networked Series}.
+\newblock Datasheet.
+
+\bibitem{schmidl}
+Timothy~M. Schmidl and Donald~C. Cox.
+\newblock Robust frequency and timing synchronization for {OFDM}.
+\newblock {\em IEEE Transactions on Communications}, 45(12):1613--1621, 1997.
+
+\bibitem{tr38901}
+{3GPP}.
+\newblock {Study on channel model for frequencies from 0.5 to 100 GHz}.
+\newblock 3GPP TR 38.901.
+
+\bibitem{ts38212}
+{3GPP}.
+\newblock {NR; Multiplexing and channel coding}.
+\newblock 3GPP TS 38.212.
+
+\end{thebibliography}

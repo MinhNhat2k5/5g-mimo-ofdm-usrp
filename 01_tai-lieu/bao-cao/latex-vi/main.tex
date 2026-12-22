@@ -1,0 +1,608 @@
+\documentclass[a4paper,12pt]{report}
+
+% Kiểu chữ và ngôn ngữ (T5 + babel vietnamese: pdfLaTeX gõ được tiếng Việt có dấu)
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{textcomp}
+\usepackage{mathptmx}
+\usepackage{setspace}
+
+% Trang và hình
+\usepackage[left=3cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Bảng, toán, danh sách
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tocloft}
+\usepackage{placeins}   % \FloatBarrier: hình không trôi sang mục khác
+
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{indentfirst}
+
+% Ảnh lấy thẳng từ repo, không chép bản thứ hai (thư mục này nằm ở 01_tai-lieu/bao-cao/latex-vi/)
+\graphicspath{{./}{../../../06_ket-qua/hinh/}{../../../log/20261221_siso-ofdm-1bo-anten-144MHz/anh/}{../../../log/20261222_doi-chieu-mo-phong/anh/}}
+
+\setstretch{1.05}
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{1.25cm}
+\renewcommand{\arraystretch}{1.12}
+
+% Hình trong báo cáo: tham số đầu tuỳ chọn là bề rộng tối đa; chiều cao giới hạn để ảnh dọc không tràn trang.
+\newcommand{\reportimage}[4][0.88\textwidth]{%
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=#1,height=0.70\textheight,keepaspectratio]{#2}
+    \caption{#3}
+    \label{#4}
+\end{figure}%
+}
+
+% Khung viền đôi ở trang bìa (giữ như mẫu)
+\AddToShipoutPictureBG*{%
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=1pt]
+        ([xshift=1cm,yshift=-1cm]current page.north west)
+        rectangle
+        ([xshift=-1cm,yshift=1cm]current page.south east);
+    \draw[line width=0.4pt]
+        ([xshift=1.15cm,yshift=-1.15cm]current page.north west)
+        rectangle
+        ([xshift=-1.15cm,yshift=1.15cm]current page.south east);
+\end{tikzpicture}%
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+    \centering
+    \textbf{\large ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\
+    \vspace{0.2cm}
+    \textbf{\large TRƯỜNG ĐIỆN -- ĐIỆN TỬ}\\
+    \vspace{1cm}
+    \includegraphics[width=0.25\textwidth]{Picture2.png}
+    \vspace{1cm}
+
+    {\bfseries\large BÁO CÁO MÔN HỌC ET4240E -- TRUYỀN THÔNG VÔ TUYẾN\par}
+    \vspace{0.4cm}
+    {\bfseries\large THỰC HIỆN HỆ THỐNG SISO-OFDM THEO CHUẨN 5G NR\\TRÊN BO MẠCH USRP N210\par}
+    \vspace{1cm}
+
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{ll}
+            \textbf{\large Giảng viên hướng dẫn:}
+            & \large PGS. TS. Nguyễn Văn Đức \\[0.5cm]
+
+            \textbf{\large Mã lớp:}
+            & \large 175825 \\[0.5cm]
+
+            \textbf{\large Sinh viên thực hiện:}
+            & \large Nguyễn Minh Nhật - 20233926 \\
+            & \large Nguyễn Chí Thành - 20233935 \\
+            & \large Đỗ Đức Thiện - 20233938 \\
+            & \large Lê Triệu Hưng - 20233907 \\
+        \end{tabular}
+    \end{table}
+
+    \vfill
+    {\textbf{\large Hà Nội, \ifnum\month<10 0\fi\number\month/\number\year}}
+\end{titlepage}
+
+% Định dạng phần thân; mọi thiết lập dưới đây bắt đầu sau trang bìa.
+\usetikzlibrary{arrows.meta,positioning,calc}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình vẽ}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setstretch{1.06}
+\setlength{\parskip}{0.28em}
+\setlength{\parindent}{1cm}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTpre}{0.5em}
+\setlength{\LTpost}{0.5em}
+\captionsetup{font=small,labelfont=bf}
+
+\makeatletter
+\renewcommand\section{\FloatBarrier\@startsection{section}{1}{\z@}{-2ex plus -0.5ex minus -0.2ex}{1ex plus 0.2ex}{\normalfont\Large\bfseries}}
+\def\@makechapterhead#1{%
+  \vspace*{2pt}%
+  {\parindent\z@\raggedright\normalfont
+   \ifnum\c@secnumdepth>\m@ne
+     \large\bfseries\@chapapp\space\thechapter\par\nobreak\vskip6pt
+   \fi
+   \LARGE\bfseries #1\par\nobreak\vskip14pt}}
+\def\@makeschapterhead#1{%
+  \vspace*{2pt}%
+  {\parindent\z@\raggedright\normalfont
+   \LARGE\bfseries #1\par\nobreak\vskip14pt}}
+\makeatother
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+% --- Phần đầu ---
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+
+\tableofcontents
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách hình vẽ}
+\listoffigures
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh sách bảng}
+\listoftables
+\clearpage
+
+\phantomsection
+\chapter*{Danh mục từ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\begingroup\setstretch{1.00}\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\bfseries}M{3.0cm}L{12.6cm}@{}}
+\caption{Các từ viết tắt dùng trong báo cáo}\label{tab:abbr}\\
+\toprule
+\textbf{Viết tắt} & \textbf{Tiếng Anh / Ý nghĩa} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Viết tắt} & \textbf{Tiếng Anh / Ý nghĩa} \\
+\midrule\endhead\bottomrule\endlastfoot
+3GPP & 3rd Generation Partnership Project -- tổ chức chuẩn hoá 5G \\
+ADC / DAC & Bộ chuyển đổi tương tự -- số / số -- tương tự \\
+AWGN & Additive White Gaussian Noise -- nhiễu Gauss trắng cộng \\
+BER & Bit Error Rate -- tỉ lệ lỗi bit \\
+CFO & Carrier Frequency Offset -- lệch tần số sóng mang \\
+CP & Cyclic Prefix -- tiền tố vòng \\
+DMRS & Demodulation Reference Signal -- tín hiệu tham chiếu giải điều chế \\
+EVM & Error Vector Magnitude -- độ lớn vectơ lỗi \\
+FFT / IFFT & (Inverse) Fast Fourier Transform -- biến đổi Fourier nhanh (ngược) \\
+LDPC & Low-Density Parity-Check -- mã kiểm tra chẵn lẻ mật độ thấp \\
+LS & Least Squares -- ước lượng bình phương tối thiểu \\
+MIMO & Multiple-Input Multiple-Output -- nhiều anten phát, nhiều anten thu \\
+MMSE & Minimum Mean Square Error -- sai số bình phương trung bình nhỏ nhất \\
+NR & New Radio -- giao diện vô tuyến 5G \\
+OFDM & Orthogonal Frequency Division Multiplexing -- ghép kênh phân chia tần số trực giao \\
+PAPR & Peak-to-Average Power Ratio -- tỉ số công suất đỉnh trên trung bình \\
+PSS / SSS & Primary / Secondary Synchronization Signal -- tín hiệu đồng bộ của 5G NR \\
+PRB & Physical Resource Block -- khối tài nguyên vật lý (12 sóng mang con) \\
+QAM / QPSK & Quadrature Amplitude Modulation / Quadrature Phase Shift Keying \\
+SDR & Software Defined Radio -- vô tuyến định nghĩa bằng phần mềm \\
+SISO & Single-Input Single-Output -- một anten phát, một anten thu \\
+SNR & Signal-to-Noise Ratio -- tỉ số tín hiệu trên nhiễu \\
+TDL-C & Tapped Delay Line, profile C -- mô hình kênh đa đường của 3GPP TR 38.901 \\
+UHD & USRP Hardware Driver -- trình điều khiển bo USRP \\
+USRP & Universal Software Radio Peripheral -- bo SDR của Ettus Research \\
+ZF & Zero Forcing -- cân bằng ép không \\
+\end{longtable}
+\endgroup
+
+\clearpage
+\phantomsection
+\chapter*{Phân chia công việc}
+\addcontentsline{toc}{chapter}{Phân chia công việc}
+Nhóm chia việc theo khối chức năng: một người xây chuỗi phát -- thu và chạy phần cứng, hai người nâng cấp máy thu, một người nâng cấp máy phát. Cả nhóm dùng chung một bộ mã MATLAB; mỗi phần có kế hoạch kiểm thử và test riêng trước khi gộp vào nhánh \texttt{main}.
+
+\begingroup\setstretch{1.05}\small\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}>{\bfseries}M{3.3cm}L{5.6cm}L{6.4cm}@{}}
+\caption{Phân chia công việc giữa bốn thành viên}\label{tab:team_alloc}\\
+\toprule
+\textbf{Thành viên} & \textbf{Lý thuyết phụ trách} & \textbf{Thực hiện và thí nghiệm} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Thành viên} & \textbf{Lý thuyết phụ trách} & \textbf{Thực hiện và thí nghiệm} \\
+\midrule\endhead\bottomrule\endlastfoot
+Nguyễn Minh Nhật &
+OFDM và lưới tài nguyên 5G NR; DMRS và ước lượng kênh LS; đồng bộ khung, ước lượng CFO; bo USRP N210 và lấy mẫu dưới. &
+Chuỗi phát -- thu SISO và mô phỏng từng bước; chương trình chạy bo; cài đặt Ubuntu, kiểm bo; thí nghiệm SISO qua anten; giải mã, phân tích lỗi, đối chiếu mô phỏng; tích hợp và viết báo cáo. \\[6pt]
+\midrule
+Nguyễn Chí Thành &
+Lệch thời gian giữa hai bản ghi thu; tương quan chuẩn hoá với preamble. &
+Nâng cấp máy thu: T1 (bù lệch giờ hai anten thu) và khảo sát số liệu T1; cùng Thiện làm T3 (loại đoạn không có khung), sơ đồ khối và tài liệu máy thu. \\[6pt]
+\midrule
+Đỗ Đức Thiện &
+Nhiễu của ước lượng kênh, lọc theo tần số; ngưỡng phát hiện preamble. &
+Nâng cấp máy thu: T2 (lọc nhiễu ước lượng kênh) và khảo sát số liệu T2; cùng Thành làm T3 (loại đoạn không có khung), sơ đồ khối và tài liệu máy thu. \\[6pt]
+\midrule
+Lê Triệu Hưng &
+PAPR của OFDM, giới hạn biên độ của DAC, mã LDPC của 5G NR. &
+Nâng cấp máy phát: H1 (biên độ phát), H2 (giảm PAPR), H3 (bộ file 16QAM), H4 (mã hoá và giải mã LDPC); khảo sát số liệu H1--H4. \\
+\end{longtable}
+\endgroup
+
+\clearpage
+\pagenumbering{arabic}
+
+% ============================================================================
+\chapter{Đặt vấn đề và mục tiêu}
+% ============================================================================
+\section{Bối cảnh}
+OFDM là dạng sóng của cả 4G LTE và 5G NR. Nó chia băng tần thành nhiều sóng mang con hẹp, biến kênh đa đường chọn lọc tần số thành nhiều kênh con gần phẳng, nhờ đó máy thu chỉ cần sửa một hệ số phức trên mỗi sóng mang con \cite{goldsmith,tse}. Chuẩn 5G NR quy định cụ thể khoảng cách sóng mang con, cấu trúc slot, vị trí tín hiệu tham chiếu DMRS và cách xếp dữ liệu lên lưới tài nguyên \cite{ts38211}.
+
+Mô phỏng thường bỏ qua những vấn đề chỉ lộ ra trên phần cứng: máy thu không biết khung bắt đầu ở đâu, hai bộ dao động lệch tần số, DAC giới hạn biên độ, môi trường có nhiễu lạ. Bo vô tuyến định nghĩa bằng phần mềm (SDR) như USRP N210 \cite{n210} cho phép giữ toàn bộ xử lý tín hiệu trên máy tính và chỉ dùng bo để phát, thu mẫu. Nhờ vậy, cùng một máy thu có thể chạy trên cả kênh mô phỏng lẫn sóng thật để so sánh.
+
+\section{Mục tiêu}
+Đề tài xây dựng một hệ thống SISO-OFDM (một anten phát, một anten thu) theo cấu trúc khung 5G NR và chạy trên bo USRP N210 thật. Các mục tiêu cụ thể:
+\begin{enumerate}[itemsep=1pt,parsep=0pt,topsep=2pt]
+    \item Viết bằng MATLAB chuỗi phát -- thu OFDM với lưới 24 PRB, slot 14 symbol, DMRS theo TS 38.211, điều chế QPSK và 16QAM.
+    \item Đưa lần lượt nhiễu, đa đường, lệch thời gian, lệch tần số và giới hạn DAC vào kênh mô phỏng, cùng khối sửa tương ứng ở máy thu.
+    \item Phát và thu khung OFDM qua anten ở 144 MHz bằng bo N210; đạt EVM dưới 15\% (ngưỡng nhóm đặt ra) và đo BER.
+    \item Đối chiếu kết quả đo với mô phỏng ở cùng SNR và giải thích phần sai khác.
+\end{enumerate}
+
+\section{Kết quả chính}
+Trên bản ghi 120 ms thu qua anten, máy thu giải được 119 slot với EVM trung bình \textbf{9,7\%} và BER thô \textbf{$2{,}96\times10^{-4}$}. Toàn bộ 264 bit lỗi nằm ở một sóng mang con, trùng một vạch nhiễu bên ngoài. Bỏ ba sóng mang con sát vạch nhiễu, EVM trung vị là 8,13\%, so với 8,27\% của mô phỏng ở cùng SNR.
+
+\section{Bố cục báo cáo}
+Chương~2 trình bày cơ sở lý thuyết. Chương~3 mô tả thiết kế hệ thống và phần cứng. Chương~4 trình bày kết quả mô phỏng SISO. Chương~5 trình bày thí nghiệm trên bo thật và đối chiếu với mô phỏng. Chương~6 tóm tắt phần mở rộng MIMO 2x2, chỉ thực hiện trên mô phỏng. Chương~7 kết luận.
+
+% ============================================================================
+\chapter{Cơ sở lý thuyết}
+% ============================================================================
+\section{OFDM và lưới tài nguyên 5G NR}
+Máy phát tạo mỗi symbol OFDM từ các ký hiệu $X_k$ bằng IFFT $N$ điểm:
+\begin{equation}
+x[n] = \frac{1}{\sqrt{N}} \sum_{k=0}^{N-1} X_k\, e^{j 2\pi k n / N}, \qquad n = 0,\dots,N-1,
+\end{equation}
+rồi chép $N_{\text{CP}}$ mẫu cuối lên đầu symbol làm tiền tố vòng (CP). Khi trải trễ của kênh ngắn hơn CP, tích chập với kênh trở thành tích chập vòng. Sau khi bỏ CP và lấy FFT, máy thu có
+\begin{equation}
+Y_k = H_k X_k + W_k,
+\label{eq:ofdm}
+\end{equation}
+với $H_k$ là đáp ứng tần số của kênh và $W_k$ là nhiễu trên sóng mang con $k$ \cite{goldsmith}.
+
+Trong 5G NR, khoảng cách sóng mang con là $\Delta f = 15\cdot 2^{\mu}$ kHz. Với $\mu = 0$, một slot dài 1 ms gồm 14 symbol; một PRB gồm 12 sóng mang con \cite{ts38211}. Dữ liệu và tín hiệu tham chiếu được xếp lên lưới hai chiều: sóng mang con và symbol.
+
+\section{Ước lượng kênh và cân bằng}
+DMRS là các ô có giá trị $X_k$ biết trước. Ước lượng bình phương tối thiểu (LS) tại ô DMRS là
+\begin{equation}
+\hat{H}_k = \frac{Y_k}{X_k} = H_k + \frac{W_k}{X_k}.
+\end{equation}
+Giá trị ở các sóng mang con còn lại được nội suy tuyến tính theo tần số. Kênh được coi là không đổi trong một slot, nên một symbol DMRS là đủ. Bộ cân bằng ép không (ZF) của hệ SISO là một phép chia trên từng ô:
+\begin{equation}
+\hat{X}_k = \frac{Y_k}{\hat{H}_k}.
+\end{equation}
+Nhiễu có mặt cả trong $Y_k$ lẫn $\hat{H}_k$, nên EVM sau cân bằng cao hơn mức do riêng nhiễu của ô dữ liệu gây ra. Vì vậy, SNR suy ngược từ EVM thấp hơn SNR thật của kênh.
+
+\section{Đồng bộ thời gian và tần số}
+Mỗi khung mở đầu bằng preamble $[\text{CP};\, z;\, z]$, trong đó $z$ là chuỗi Zadoff-Chu dài $L = 256$. Chuỗi này có biên độ không đổi và tự tương quan vòng bằng 0 ở mọi độ trễ khác 0, nên cho đỉnh tương quan nhọn. Máy thu tính tương quan chuẩn hoá giữa tín hiệu thu $r$ và mẫu $s = [z;\, z]$ dài $M = 2L$:
+\begin{equation}
+\rho[n] = \frac{\left|\sum_{m=0}^{M-1} r[n+m]\, s^*[m]\right|^2}{\sum_{m}|s[m]|^2 \,\sum_{m} |r[n+m]|^2}, \qquad 0 \le \rho \le 1.
+\end{equation}
+Vị trí đỉnh cho biết slot bắt đầu ở đâu; độ cao đỉnh cho biết đoạn đó có khung thật hay chỉ có nhiễu.
+
+Lệch tần số $f_{\Delta}$ giữa hai bộ dao động làm tín hiệu quay pha đều theo thời gian. Hai nửa $z$ giống hệt nhau, nên góc pha giữa chúng cho ra độ lệch, theo phương pháp Schmidl-Cox \cite{schmidl}:
+\begin{equation}
+\hat{f}_{\Delta} = \frac{f_s}{2\pi L}\,\angle \sum_{m=0}^{L-1} r^*[m]\, r[m+L], \qquad |f_{\Delta}| < \frac{f_s}{2L}.
+\end{equation}
+Phần lệch còn dư sau khi bù làm pha trôi theo từng symbol. Máy thu bám và bù phần này sau cân bằng.
+
+\section{Giới hạn biên độ của DAC}
+Tín hiệu OFDM là tổng của nhiều sóng mang con nên có đỉnh cao hơn nhiều mức trung bình (PAPR lớn). DAC của bo chỉ nhận $|I|, |Q| \le 1$; mẫu vượt mức bị cắt, gây méo. Máy phát nhân tín hiệu với hệ số cố định $g$: $g$ nhỏ thì ít cắt nhưng SNR giảm $20\log_{10}(1/g)$ dB.
+
+\section{Chỉ số đánh giá}
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+    \item \textbf{BER}: số bit sai chia cho tổng số bit. Mọi BER của hệ SISO trong báo cáo là BER thô, chưa có mã sửa lỗi.
+    \item \textbf{EVM}: độ lệch hiệu dụng của ký hiệu sau cân bằng so với ký hiệu đã phát,
+    $\text{EVM} = \sqrt{\sum |\hat{X} - X|^2 / \sum |X|^2}$.
+    \item \textbf{SNR đo ở ô trống}: các ô FFT ngoài băng tín hiệu chỉ chứa nhiễu, nên cho phép đo SNR độc lập với kết quả giải mã.
+\end{itemize}
+
+% ============================================================================
+\chapter{Thiết kế hệ thống}
+% ============================================================================
+\section{Tham số}
+Mọi tham số nằm trong một hàm \texttt{nrParams.m} dùng chung cho máy phát, máy thu và mô phỏng. Bảng~\ref{tab:param} liệt kê các giá trị chính.
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Tham số của hệ thống SISO-OFDM}\label{tab:param}
+\begin{tabular}{@{}L{5.0cm}L{10.2cm}@{}}
+\toprule
+\textbf{Tham số} & \textbf{Giá trị} \\
+\midrule
+Lưới tài nguyên & 24 PRB = 288 sóng mang con, 14 symbol mỗi slot \\
+FFT & 512 điểm, bỏ trống ô DC \\
+CP & 40 mẫu ở symbol 1 và 8; 36 mẫu ở các symbol còn lại \\
+DMRS & Kiểu 1, symbol thứ 3: 144 ô DMRS xen kẽ 144 ô trống \\
+Dữ liệu mỗi slot & 3744 ô, tức 7488 bit (QPSK) hoặc 14\,976 bit (16QAM) \\
+Khung & Preamble 548 mẫu + slot 7680 mẫu = 8228 mẫu \\
+Hệ số biên độ phát & $g = 0{,}5$ \\
+Tốc độ mẫu, mô phỏng & 7,68 MS/s, $\Delta f = 15$ kHz \\
+Tốc độ mẫu, trên bo & $100/12 \approx 8{,}333$ MS/s, $\Delta f \approx 16{,}276$ kHz \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Khác biệt so với chuẩn.} Bo N210 chỉ cho tốc độ mẫu bằng 100 MHz chia cho số nguyên, không tạo được đúng 7,68 MS/s. Nhóm phát nguyên các mẫu ở 8,333 MS/s, nên khoảng cách sóng mang con thật là 16,276 kHz thay vì 15 kHz. Cấu trúc lưới, slot và DMRS vẫn theo 5G NR. Preamble Zadoff-Chu là thiết kế riêng của nhóm, thay cho tín hiệu đồng bộ PSS/SSS của chuẩn.
+
+\reportimage[0.72\textwidth]{buoc2b_luoi-dmrs.png}{Lưới tài nguyên của một slot: dữ liệu ở 13 symbol, DMRS xen kẽ ô trống ở symbol thứ 3.}{fig:luoi}
+
+\section{Chuỗi xử lý}
+Hình~\ref{fig:chuoi} là chuỗi phát -- thu. Máy phát và máy thu giữ nguyên trong mọi thí nghiệm; chỉ khối kênh ở giữa thay đổi, từ hàm mô phỏng sang bo thật. Đây là cơ sở để so sánh trực tiếp hai bên ở Chương~5.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    khoi/.style={draw, rounded corners=2pt, fill=blue!7, minimum width=2.45cm, minimum height=1.0cm, align=center, font=\footnotesize},
+    kenh/.style={draw, rounded corners=2pt, fill=orange!18, minimum width=8.4cm, minimum height=1.0cm, align=center, font=\footnotesize},
+    >=Stealth]
+    \node[khoi] (a1) {Bit $\to$\\QPSK/16QAM};
+    \node[khoi, right=of a1] (a2) {Xếp lưới,\\chèn DMRS};
+    \node[khoi, right=of a2] (a3) {IFFT,\\thêm CP};
+    \node[khoi, right=of a3] (a4) {Thêm preamble,\\nhân $g$};
+    \node[kenh, below=0.9cm of $(a2.south)!0.5!(a3.south)$] (k) {Kênh: hàm mô phỏng, \textbf{hoặc} bo USRP N210 và anten};
+    \node[khoi, below=3.0cm of a4] (b1) {Tìm khung,\\bù CFO};
+    \node[khoi, left=of b1] (b2) {Bỏ CP, FFT};
+    \node[khoi, left=of b2] (b3) {Ước lượng LS,\\cân bằng ZF};
+    \node[khoi, left=of b3] (b4) {Bù pha, giải\\điều chế};
+    \draw[->] (a1) -- (a2); \draw[->] (a2) -- (a3); \draw[->] (a3) -- (a4);
+    \draw[->] (a4.south) |- (k.east);
+    \draw[->] (k.south) -- ++(0,-0.45) -| (b1.north);
+    \draw[->] (b1) -- (b2); \draw[->] (b2) -- (b3); \draw[->] (b3) -- (b4);
+\end{tikzpicture}
+\caption{Chuỗi phát (hàng trên) và thu (hàng dưới) của hệ thống SISO-OFDM.}
+\label{fig:chuoi}
+\end{figure}
+
+\section{Phần cứng}
+Bo USRP N210 lắp card Basic TX và Basic RX. Hai card này không có bộ trộn, bộ khuếch đại hay bộ lọc chọn băng: DAC và ADC nối gần như trực tiếp ra đầu SMA. Vì vậy không thể phát ở dải GHz, và nhóm chọn \textbf{144 MHz}, băng tần thấp nhất mà anten VERT400 hỗ trợ.
+
+ADC lấy mẫu ở 100 MS/s nên không thu trực tiếp được 144 MHz theo điều kiện Nyquist. Nhóm dùng \textbf{lấy mẫu dưới}: thành phần ở 144 MHz gập về $144 - 100 = 44$ MHz mà không đảo phổ, nên phần thu đặt ở 44 MHz. Bảng~\ref{tab:hw} và Hình~\ref{fig:anhthat} là thiết lập thí nghiệm.
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Thiết lập thí nghiệm SISO qua anten}\label{tab:hw}
+\begin{tabular}{@{}L{4.2cm}L{11.0cm}@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Cấu hình} \\
+\midrule
+Bo & Một USRP N210 r4, card Basic TX và Basic RX \\
+Anten & Hai VERT400: RF1 phát, RF2 thu, cùng mặt bo, cách khoảng 10 cm \\
+Tần số & Phát 144 MHz; thu đặt 44 MHz \\
+Máy chạy bo & Ubuntu, GNU Radio 3.10.12, UHD 4.8.0, nối bo qua Ethernet \\
+Máy xử lý & Windows, MATLAB R2025a \\
+Tín hiệu & QPSK, 20 khung lặp liên tục; ghi $10^6$ mẫu (120 ms) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\fcolorbox{red}{white}{\parbox[c][5cm][c]{0.7\textwidth}{\centering\textcolor{red}{[CẦN BỔ SUNG: ảnh chụp thật bo N210,\\hai anten VERT400 và laptop]}}}
+\caption{Thiết lập thí nghiệm thực tế.}
+\label{fig:anhthat}
+\end{figure}
+
+\section{Kiểm thử}
+Mỗi khối có kế hoạch kiểm thử viết từ yêu cầu trước khi viết mã. Bộ test MATLAB hiện có 159 test, tất cả đều qua, gồm cả phần mở rộng MIMO ở Chương~6.
+
+% ============================================================================
+\chapter{Kết quả mô phỏng SISO}
+% ============================================================================
+Mô phỏng đi từ kênh lý tưởng rồi thêm từng lỗi một, để mỗi khối của máy thu được kiểm riêng. Với kênh lý tưởng, BER bằng 0 cho cả QPSK và 16QAM.
+
+\section{Nhiễu Gauss}
+Các điểm mô phỏng ở Hình~\ref{fig:b2a} nằm trên đường lý thuyết, lệch dưới 0,3 dB. Ở BER $10^{-3}$, QPSK cần khoảng 10 dB còn 16QAM cần khoảng 16,5 dB: tăng gấp đôi số bit mỗi ký hiệu phải trả thêm khoảng 7 dB.
+
+\reportimage[0.68\textwidth]{buoc2a_ber-theo-snr.png}{BER theo SNR trên kênh AWGN, so với lý thuyết.}{fig:b2a}
+
+\section{Kênh đa đường và ước lượng kênh}
+Kênh TDL-C của 3GPP \cite{tr38901} với trải trễ 100 ns được dùng để tạo fading chọn lọc tần số.
+
+\noindent Trước cân bằng (Hình~\ref{fig:b2bcs}), mỗi sóng mang con bị nhân với một $H_k$ khác nhau nên các điểm trải thành vòng tròn. Sau cân bằng, 16 cụm tách rõ. Trong Hình~\ref{fig:b2bber}, máy thu biết kênh khớp lý thuyết Rayleigh; ước lượng LS mất thêm khoảng 3 dB vì bản thân $\hat{H}_k$ cũng có nhiễu. Ở BER $10^{-3}$, QPSK qua đa đường cần khoảng 27 dB thay vì 10 dB, do các sóng mang con rơi vào fading sâu.
+
+\reportimage[0.82\textwidth]{buoc2b_chom-sao-truoc-sau.png}{Chòm sao 16QAM qua kênh TDL-C ở SNR 20 dB, trước và sau cân bằng.}{fig:b2bcs}
+
+\reportimage[0.68\textwidth]{buoc2b_ber-theo-snr.png}{BER qua kênh TDL-C: lý thuyết Rayleigh, máy thu biết kênh và máy thu ước lượng LS.}{fig:b2bber}
+
+\section{Đồng bộ thời gian và tần số}
+\reportimage[0.72\textwidth]{buoc2c_tuong-quan.png}{Tương quan với preamble qua kênh TDL-C ở SNR 10 dB; ô dưới phóng to quanh đỉnh.}{fig:b2c}
+
+\noindent Đỉnh tương quan ở Hình~\ref{fig:b2c} nằm đúng vị trí khung. Hai đỉnh phụ ở $\pm256$ mẫu sinh ra do $z$ lặp hai lần và thấp hơn đỉnh chính khoảng 5 dB. Trong 1000 lần thử ở mỗi mức SNR, máy thu bắt nhầm khung 2 lần ở 0 dB và không lần nào ở 10 và 20 dB. Các lần còn lại lệch không quá vài mẫu, nằm trong CP, nên BER không đổi so với khi biết trước vị trí.
+
+\reportimage[0.68\textwidth]{buoc2d_sai-so-cfo.png}{Sai số ước lượng CFO theo SNR, so với giới hạn Cramér-Rao.}{fig:b2dss}
+\reportimage[0.68\textwidth]{buoc2d_ber-cfo.png}{BER khi có CFO ngẫu nhiên $\pm14$ kHz, có và không bù pha theo symbol.}{fig:b2dber}
+
+\noindent Trên kênh AWGN, sai số CFO bám sát giới hạn Cramér-Rao từ 5 dB: 137 Hz ở 10 dB, trong khi giới hạn là 126 Hz (Hình~\ref{fig:b2dss}). Hình~\ref{fig:b2dber} cho thấy chỉ bù CFO là chưa đủ: ở 18 dB, BER của QPSK gấp khoảng 1,7 lần trường hợp không có CFO. Khi thêm bù pha theo symbol, tỉ số này còn khoảng 1,03.
+
+\section{Giới hạn của DAC}
+\noindent Với $g = 0{,}5$, chỉ khoảng 0,03\% mẫu bị DAC cắt và SNR giảm 6 dB. So với $g = 0{,}30$ (không bao giờ cắt), BER tốt hơn khoảng 2,3 lần (Hình~\ref{fig:b2e}). Mô phỏng cho thấy $g$ lớn hơn còn cho BER thấp hơn nữa, nhưng cắt nhiều làm phổ tràn ra ngoài băng, điều mà mô phỏng này không đánh giá. Nhóm chọn $g = 0{,}5$.
+
+\reportimage[0.68\textwidth]{buoc2e_ber-theo-g.png}{BER của 16QAM theo hệ số biên độ $g$, với nhiễu máy thu cố định.}{fig:b2e}
+
+\section{Phát -- thu liên tục qua ZeroMQ}
+Trước khi dùng bo, hai chương trình MATLAB độc lập phát và thu một dòng khung liên tục qua ZeroMQ. Máy thu bật sau máy phát, tự tìm khung và giải được 30/30 slot. BER là $3{,}6\times10^{-5}$ với SNR đặt 20 dB (còn 14 dB sau khi nhân $g$) và CFO 9 kHz.
+
+% ============================================================================
+\chapter{Thí nghiệm trên bo USRP N210}
+% ============================================================================
+Thí nghiệm thực hiện ngày 21/12/2026 với thiết lập ở Bảng~\ref{tab:hw}.
+
+\section{Kiểm tra đường truyền}
+\noindent Khi chưa phát (Hình~\ref{fig:sin}a), nền ở khoảng $-120$ dB và có hai vạch lạ ở khoảng 40,4 và 41,65 MHz. Khi phát sóng sin lệch 100 kHz so với 144 MHz (Hình~\ref{fig:sin}b), vạch xuất hiện ở 44,1 MHz, cao hơn nền khoảng 57 dB. Vạch nằm đúng phía cho thấy phổ không bị đảo và lấy mẫu dưới hoạt động như tính toán.
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{B2_pho-nen-44MHz.png}\caption{Chưa phát}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{B3_pho-sin-144MHz.png}\caption{Phát sóng sin}\end{subfigure}\\[4pt]
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{B3b_pho-thao-anten-RF2.png}\caption{Đang phát, tháo anten thu}\end{subfigure}
+\caption{Phổ thu quanh 44 MHz trong ba trường hợp.}
+\label{fig:sin}
+\end{figure}
+
+Khi tháo anten thu (Hình~\ref{fig:sin}c), vạch sin giảm ít nhất 50 dB, chứng tỏ tín hiệu đi qua anten chứ không rò bên trong bo. Hai vạch lạ cũng biến mất, nên chúng là nhiễu từ bên ngoài do anten bắt được.
+
+\section{Thu khung OFDM}
+Ở biên độ phát 0,1, ước lượng nhanh cho SNR chỉ khoảng 6,7 dB. Nhóm tăng biên độ lên 1,0, làm tín hiệu thu mạnh thêm 18 dB mà ADC vẫn không bão hoà. Mọi kết quả dưới đây dùng bản ghi này.
+
+\noindent Tín hiệu chiếm băng 41,656--46,344 MHz (Hình~\ref{fig:phothu}). Vạch 40,4 MHz nằm ngoài băng, còn vạch 41,65 MHz rơi đúng mép dưới. Máy thu tìm thấy 121 đỉnh preamble (Hình~\ref{fig:tq}), đỉnh trung vị 0,69, cao hơn nhiều ngưỡng 0,15. Trong đó, 119 slot được giải mã; các khung ở cuối bản ghi không đủ mẫu cho máy thu xử lý.
+
+\reportimage[0.78\textwidth]{B8_pho-tin-hieu-thu.png}{Phổ của tín hiệu OFDM thu được. Tam giác đánh dấu tần số của hai vạch nhiễu ngoài.}{fig:phothu}
+
+\reportimage[0.78\textwidth]{B8_tuong-quan-preamble.png}{Tương quan với preamble trên cả bản ghi (trên) và quanh một đỉnh (dưới).}{fig:tq}
+
+\section{Cân bằng kênh}
+\noindent Trước cân bằng, các điểm nằm trên một vòng tròn (Hình~\ref{fig:truocsau}). Bán kính gần như không đổi vì biên độ kênh gần phẳng, còn góc trải đủ $360^\circ$ vì pha kênh giảm tuyến tính theo tần số (Hình~\ref{fig:kenh}). Độ dốc pha gồm trễ của đường truyền và phần máy thu chủ động đọc sớm 8 mẫu trong CP. Sau cân bằng, bốn cụm QPSK tách rõ, EVM của slot này là 9,5\%.
+
+\reportimage[0.82\textwidth]{B8_chom-sao-truoc-sau.png}{Chòm sao QPSK của slot đầu tiên, trước và sau cân bằng.}{fig:truocsau}
+
+\reportimage[0.76\textwidth]{B8_dap-ung-kenh.png}{Đáp ứng kênh ước lượng từ DMRS của slot đầu tiên.}{fig:kenh}
+
+Biên độ kênh giảm khoảng 3 dB ở các sóng mang con thấp nhất. Nguyên nhân có thể là vạch nhiễu làm sai ước lượng, hoặc bộ lọc của bo; dữ liệu hiện có chưa phân biệt được.
+
+\section{EVM và BER}
+\noindent EVM từng slot nằm trong khoảng 8,0--14,7\%, trung bình 9,7\%, và không slot nào vượt ngưỡng 15\% (Hình~\ref{fig:evmslot}). Tổng cộng có 264 bit lỗi trên 891\,072 bit, tức BER $2{,}96\times10^{-4}$. Với QPSK ở mức EVM này, nhiễu Gauss gần như không gây lỗi, nên các bit lỗi phải có nguyên nhân khác.
+
+\reportimage[0.80\textwidth]{B8_evm-theo-slot.png}{EVM và số bit lỗi của từng slot.}{fig:evmslot}
+
+\section{Nguyên nhân bit lỗi}
+\noindent \textbf{Cả 264 bit lỗi nằm ở một sóng mang con duy nhất}, ô thấp nhất ở 41,656 MHz (Hình~\ref{fig:loisc}). EVM của ô này là 84,7\%; hai ô kế bên là 36,3\% và 13,6\% nhưng không lỗi bit nào. Tần số này trùng với vạch nhiễu ngoài đã thấy khi chưa phát. Hình~\ref{fig:csall} cho thấy các điểm của riêng ô này rải khắp mặt phẳng, còn 287 ô khác vẫn gọn trong bốn cụm.
+
+\reportimage[0.80\textwidth]{B7_loi-theo-song-mang.png}{Số bit lỗi và EVM theo từng sóng mang con.}{fig:loisc}
+
+\reportimage[0.52\textwidth]{B8_chom-sao-moi-slot.png}{Chòm sao gộp 119 slot. Màu cam: sóng mang con 41,656 MHz.}{fig:csall}
+
+Ngoài sóng mang con đó, không có bit lỗi nào trên khoảng 888\,000 bit. Con số này không có nghĩa BER đúng bằng 0; với độ tin cậy 95\%, nó cho biết BER của phần băng còn lại nhỏ hơn khoảng $3{,}4\times10^{-6}$.
+
+\section{Đối chiếu với mô phỏng}
+Để kiểm tra bo có hoạt động đúng như mô hình hay không, nhóm mô phỏng đúng khung đã phát qua kênh phẳng có nhiễu trắng, rồi giải bằng cùng một máy thu. Mức nhiễu được chỉnh để SNR đo ở ô trống bằng với bản ghi thật. SNR này không suy từ EVM, nên phép so sánh không bị vòng tròn.
+
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{8pt}
+\caption{Bo thật so với mô phỏng ở cùng SNR}\label{tab:doichieu}
+\begin{tabular}{@{}L{7.4cm}cc@{}}
+\toprule
+\textbf{Chỉ số} & \textbf{Bo thật} & \textbf{Mô phỏng} \\
+\midrule
+Số slot giải được & 119 & 119 \\
+SNR đo ở ô trống (dB) & 24,18 & 24,17 \\
+EVM trung bình & 9,68\% & 8,23\% \\
+BER & $2{,}96\times10^{-4}$ & 0 \\
+EVM của ba ô thấp nhất & 84,7 / 36,3 / 13,6\% & 8,7 / 7,6 / 8,5\% \\
+\textbf{EVM trung vị của 285 ô còn lại} & \textbf{8,13\%} & \textbf{8,27\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\reportimage[0.80\textwidth]{B2_doi-chieu-mo-phong.png}{EVM theo sóng mang con: bo thật và mô phỏng ở cùng SNR.}{fig:doichieu}
+
+\noindent Bỏ ba ô sát vạch nhiễu, EVM trung vị của bo và mô phỏng chỉ lệch 0,14 điểm phần trăm (Bảng~\ref{tab:doichieu}). Trong mô phỏng, ba ô này không xấu hơn các ô khác, nên lỗi ở mép dưới không phải do máy thu.
+
+Hai đường ở Hình~\ref{fig:doichieu} không trùng nhau hoàn toàn. Ở mép trên băng, khoảng 45,8--46,3 MHz, EVM của bo thấp hơn mô phỏng khoảng 2 điểm phần trăm. Có thể nhiễu thật không đều theo tần số do bộ lọc số của bo, nhưng nhóm chưa kiểm chứng giả thuyết này.
+
+% ============================================================================
+\chapter{Mở rộng: mô phỏng MIMO 2x2 và các nâng cấp}
+% ============================================================================
+Song song với hệ SISO, nhóm phát triển bản MIMO 2x2 để chuẩn bị cho thí nghiệm hai bo. \textbf{Mọi kết quả trong chương này là mô phỏng.} Các nâng cấp H1--H4, T1 và T2 chưa có trong phép đo ở Chương~5; riêng T3 nằm trong phần tìm khung dùng chung nên máy thu SISO cũng sử dụng.
+
+\section{MIMO 2x2}
+Hai anten phát gửi hai luồng dữ liệu khác nhau trên cùng tần số. Trên mỗi ô, $\mathbf{y} = \mathbf{H}\mathbf{x} + \mathbf{w}$ với $\mathbf{H}$ là ma trận $2\times2$, và máy thu tách hai luồng bằng ZF hoặc MMSE \cite{tse}:
+\begin{equation}
+\hat{\mathbf{x}}_{\text{ZF}} = (\mathbf{H}^H\mathbf{H})^{-1}\mathbf{H}^H \mathbf{y}, \qquad
+\hat{\mathbf{x}}_{\text{MMSE}} = (\mathbf{H}^H\mathbf{H} + \sigma^2 \mathbf{I})^{-1}\mathbf{H}^H \mathbf{y}.
+\end{equation}
+
+\reportimage[0.68\textwidth]{buoc2f_ber-zf-mmse.png}{BER của SISO và MIMO 2x2 qua kênh TDL-C, 16QAM (mô phỏng).}{fig:b2f}
+
+\noindent MIMO chở gấp đôi số bit mỗi slot, đổi lại BER cao hơn SISO 1,4--1,8 lần (Hình~\ref{fig:b2f}). MMSE có BER thấp hơn ZF 7--13\%.
+
+\section{Nâng cấp máy phát}
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption{Ảnh hưởng của biên độ phát (H1) và giảm PAPR (H2), mô phỏng MIMO}\label{tab:h1h2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Cấu hình} & \textbf{Mẫu bị DAC cắt} & \textbf{EVM chỉ do cắt} & \textbf{EVM có nhiễu} \\
+\midrule
+$g = 0{,}5$ (ban đầu) & 0,0000\% & 0,00\% & 11,08\% \\
+$g = 0{,}707$ (H1) & 0,0135\% & 0,30\% & 7,83\% \\
+$g = 0{,}85$, không giảm PAPR & 0,1396\% & 1,15\% & 6,60\% \\
+$g = 0{,}85$, giảm PAPR hai lần (H2) & 0,0098\% & 2,18\% & 6,85\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent H1 tăng biên độ 3 dB, đưa EVM từ 11,08\% xuống 7,83\% (Bảng~\ref{tab:h1h2}). H2 giảm số mẫu bị cắt khoảng 14 lần ở $g = 0{,}85$, nhưng bản thân việc giảm đỉnh cũng gây méo, nên EVM có nhiễu tăng nhẹ từ 6,60\% lên 6,85\%. H3 tạo bộ file 16QAM riêng.
+
+\reportimage[0.66\textwidth]{nangcap_h4_ldpc.png}{BER trước và sau giải mã LDPC (H4, mô phỏng MIMO, QPSK).}{fig:h4}
+
+\noindent H4 thêm mã LDPC của 5G NR \cite{ts38212} với tốc độ 0,5. Từ SNR 10 dB, không còn bit lỗi nào sau giải mã, dù BER thô vẫn ở $5{,}5\times10^{-2}$ (Hình~\ref{fig:h4}). Dưới 8 dB, mã không còn tác dụng.
+
+\section{Nâng cấp máy thu}
+\begin{table}[!htb]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption{Kết quả nâng cấp máy thu (mô phỏng)}\label{tab:t}
+\begin{tabular}{@{}L{5.6cm}L{4.4cm}L{4.6cm}@{}}
+\toprule
+\textbf{Nâng cấp} & \textbf{Trước} & \textbf{Sau} \\
+\midrule
+T1: bù lệch giờ hai anten thu, lệch 10 mẫu & EVM hai luồng 13,7 / 20,6\% & 11,2 / 10,8\%, bằng khi không lệch \\
+T2: lọc ước lượng kênh, kênh phẳng & EVM 11,07\% & 9,26\% \\
+T2: lọc ước lượng kênh, TDL-C & EVM trung vị 15,90\% & 13,48\% \\
+T3: loại đoạn không có khung & 6/19 slot sai nặng & 0/14 slot sai nặng \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\reportimage[0.66\textwidth]{nangcap_t2_loc-kenh.png}{EVM theo độ dài bộ lọc ước lượng kênh (T2, mô phỏng MIMO).}{fig:t2}
+\reportimage[0.66\textwidth]{nangcap_t3_loai-slot-rac.png}{Đỉnh tương quan của khung thật và của đoạn chỉ có nhiễu (T3, mô phỏng).}{fig:t3}
+
+\noindent Bảng~\ref{tab:t} tóm tắt ba nâng cấp. Với T2, lọc càng dài thì càng giảm nhiễu trên kênh phẳng, nhưng lại làm mờ đáp ứng của kênh đa đường (Hình~\ref{fig:t2}); độ dài 5 là điểm cân bằng. Với T3, đỉnh tương quan của đoạn chỉ có nhiễu không vượt 0,02, còn của khung thật thấp nhất là 0,18 qua kênh TDL-C ở 10 dB (Hình~\ref{fig:t3}). Ngưỡng 0,15 tách được hai nhóm.
+
+% ============================================================================
+\chapter{Kết luận}
+% ============================================================================
+\section{Kết quả đạt được}
+\begin{itemize}[itemsep=3pt]
+    \item Hệ thống SISO-OFDM theo cấu trúc khung 5G NR đã chạy trọn vẹn trên bo USRP N210, truyền qua anten ở 144 MHz bằng kỹ thuật lấy mẫu dưới.
+    \item EVM trung bình 9,7\%, đạt ngưỡng 15\%. BER thô $2{,}96\times10^{-4}$, và toàn bộ bit lỗi nằm ở một sóng mang con trùng vạch nhiễu bên ngoài.
+    \item Ngoài ba sóng mang con sát vạch nhiễu, EVM của bo khớp mô phỏng ở cùng SNR: 8,13\% so với 8,27\%.
+    \item Từng khối của máy thu đã được kiểm riêng bằng mô phỏng và khớp lý thuyết.
+\end{itemize}
+
+\section{Hạn chế}
+\begin{itemize}[itemsep=3pt]
+    \item \textbf{Phát và thu trên cùng một bo}, dùng chung bộ dao động. Phần bù CFO vì vậy mới được kiểm chứng bằng mô phỏng, chưa qua thử thách trên sóng thật.
+    \item \textbf{Hai anten chỉ cách khoảng 10 cm}, tức trong vùng gần ở bước sóng 2,08 m. Kết quả chưa đại diện cho đường truyền xa hay kênh đa đường.
+    \item \textbf{Mới giải mã một bản ghi}, với QPSK và một cấu hình. Chưa đo 16QAM trên bo.
+    \item Khoảng cách sóng mang con trên bo là 16,276 kHz, không đúng 15 kHz của chuẩn. Hệ SISO chưa dùng mã sửa lỗi.
+\end{itemize}
+
+\section{Hướng phát triển}
+\begin{itemize}[itemsep=3pt]
+    \item Đo lại với tần số dời lên 200 kHz (phát 144,2 MHz, thu 44,2 MHz) để đưa vạch nhiễu ra ngoài băng. Quy trình đo đã chuẩn bị sẵn.
+    \item Dùng hai bo đặt cách nhau để có CFO thật và khảo sát nhiều khoảng cách.
+    \item Đo 16QAM trên bo; đưa mã LDPC và bộ lọc ước lượng kênh vào hệ SISO.
+    \item Thực hiện MIMO 2x2 trên hai bo khi có cáp đồng bộ.
+\end{itemize}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibliographystyle{unsrt}
+\bibliography{ref}
+\end{document}
